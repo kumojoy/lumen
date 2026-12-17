@@ -2,6 +2,7 @@
 Description=Pull Lumen from GitHub every 5 minutes
 
 [Timer]
+OnActiveSec=1min
 OnBootSec=2min
 OnUnitActiveSec=5min
 Persistent=true
