@@ -1,0 +1,11 @@
+.env
+*.env
+env
+*.skey
+*.vkey
+secrets/
+__pycache__/
+*.pyc
+.venv/
+state/
+*.log
