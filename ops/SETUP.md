@@ -5,8 +5,7 @@
 ```
 Claude (cloud) --push/merge--> GitHub mjprater/lumen --pull every 5 min--> home server ~/lumen
                                       |                                         |
-                                      +--> GitHub Pages (docs/)                 +--LAN--> desktop 8B model
-                                                                                          (Claude API only as fallback)
+                                      +--> GitHub Pages (docs/)                 +--HTTPS--> Claude API (key in ~/.config/lumen/env)
 ```
 
 Claude never SSHes into the server. Merges to `main` arrive by the pull timer,
@@ -29,3 +28,9 @@ Claude then adds that key to the repo as a **read-only** deploy key.
 bash /tmp/lumen-setup.sh install
 loginctl enable-linger $USER        # optional: keep the timer running while logged out
 ```
+
+## Brain
+
+Lumen uses the Claude API (decided 2026-12-16). The desktop's 8B model stays
+dedicated to Ancilla. The API key lives only in `~/.config/lumen/env` on kumo
+(mode 600), never in this repo, with a monthly spend limit set in the console.
