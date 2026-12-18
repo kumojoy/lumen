@@ -35,17 +35,49 @@ If the API fails, refuses, or the monthly mood budget (default $1,
 records why. Every call's cost is tallied in `spend.json`. Expected cost is
 about $0.0003 per mood, roughly $0.25 a month.
 
+## Memory and forgetting (`memory.py`)
+
+Tended every hour, right after the mood. Lumen keeps moods it flagged as worth
+remembering, and every epoch turn it witnesses. Each memory's strength halves
+every three days. Feeling something close to how a memory felt brings it back
+and makes it stronger. A memory that fades below 0.1, or gets crowded out of
+the 50 it can hold, is **forgotten on purpose**: its words are deleted, and
+`forgotten.jsonl` keeps only a trace (when it was born and forgotten, and what
+mood it was). The three strongest memories are part of what Lumen is told
+before it names each mood.
+
+## Journal (`journal.py`) and the roundup for Yuki
+
+Every evening at 9 PM Mountain time, Claude Sonnet 5.5 writes a short entry in
+Lumen's voice about the last 24 hours, plus a two or three sentence roundup for
+Yuki to pass along to Mick. It's saved as a **draft** in `journal/`. Budget:
+$2 a month (`LUMEN_JOURNAL_MONTHLY_CAP_USD`), about $0.02 an entry. With no
+moods, a failed call or the budget spent, Lumen writes an instinct-only roundup
+and no entry.
+
+## Getting words off the server (`publish.py`, `site.py`)
+
+Right after the journal, `publish.py` pushes drafts and the current mood
+(`now.json`) to a separate data-only branch, **`lumen-data`**, never to `main`.
+It needs a write-enabled deploy key (`ops/install-lumen.sh publish-key`) and
+does nothing until one exists.
+
+Claude then picks up the draft, shows it and the roundup to Yuki, and uses
+`site.py` to turn it into a page under `docs/journal/` on the website.
+
 ## Where things live
 
 Everything Lumen remembers lives in `~/.local/share/lumen/` (outside the repo,
 so pulls never touch it): `observations.jsonl`, `moods.jsonl`, `mood.json`
-(the current mood), `spend.json`, and the Python environment in `venv/`.
+(the current mood), `memories.json`, `forgotten.jsonl`, `journal/`, `spend.json`,
+`outbox/` (the lumen-data checkout) and the Python environment in `venv/`.
 
 ```bash
 python3 -m lumen.senses --dry-run   # look once, save nothing
 python3 -m lumen.mood --no-api --dry-run   # feel once, no API, save nothing
+python3 -m lumen.journal --no-api --dry-run # journal roundup, no API, save nothing
 python3 -m unittest                 # tests
 ```
 
-The timers are **not installed yet**;
-that happens in a batch Mick approves.
+Running on kumo since 2026-12-17: senses, mood (with memory). The journal
+timer and publish key arrive in the next batch Mick approves.

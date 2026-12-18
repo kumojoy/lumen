@@ -4,7 +4,9 @@
 2. Compute raw feelings from them (lumen.feelings), no AI involved.
 3. Ask Claude Haiku, in Lumen's voice, what that feels like: one mood word,
    one short thought, and two colours for the future NFT (warmth, depth).
-4. Save it. If the API fails, refuses, or this month's budget is spent,
+4. Save it, then tend memory (fade, recall, form, forget; see lumen.memory).
+   The strongest memories are part of what Lumen is told before it speaks.
+5. If the API fails, refuses, or this month's budget is spent,
    Lumen falls back to an instinct-only mood and says so.
 
 Usage:
@@ -23,7 +25,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from lumen import feelings
+from lumen import feelings, memory
 from lumen.senses import STATE_DIR
 
 MODEL = "claude-haiku-5-5"
@@ -117,7 +119,7 @@ def record_spend(state_dir: Path, now: float, usd: float) -> None:
 
 # ---------- the thinking part ----------
 
-def build_prompt(f: dict, previous: dict | None, recent: list[dict]) -> str:
+def build_prompt(f: dict, previous: dict | None, recent: list[dict], memories: list[dict] | None = None) -> str:
     last_seen = recent[-1] if recent else {}
     lines = [
         "Here is what you sensed on the chain over the last hour or so.",
@@ -130,6 +132,9 @@ def build_prompt(f: dict, previous: dict | None, recent: list[dict]) -> str:
         lines.append(f"Your previous mood was \"{previous.get('mood')}\": {previous.get('thought')!r}")
     else:
         lines.append("This is the first mood you have ever had.")
+    if memories:
+        lines.append("Things you still remember, strongest first:")
+        lines += [f"- ({m.get('mood') or m['kind']}) {m['text']}" for m in memories]
     lines.append("How do you feel now? Answer with your mood, one passing thought, warmth, depth and whether this hour is worth remembering.")
     return "\n".join(lines)
 
@@ -166,7 +171,7 @@ def ask_claude(prompt: str, client=None) -> tuple[dict, float]:
     return data, cost
 
 
-def form_mood(state_dir: Path, now: float, use_api: bool = True, client=None) -> tuple[dict, float]:
+def form_mood(state_dir: Path, now: float, use_api: bool = True, client=None) -> tuple[dict, float, list[dict]]:
     previous = load_json(state_dir / "mood.json", None)
     since = previous.get("at") if previous else None
     recent, history = split_observations(state_dir, since)
@@ -185,7 +190,8 @@ def form_mood(state_dir: Path, now: float, use_api: bool = True, client=None) ->
         reason = "monthly budget reached"
     else:
         try:
-            thought, cost = ask_claude(build_prompt(f, previous, recent), client)
+            prompt = build_prompt(f, previous, recent, memory.strongest(state_dir))
+            thought, cost = ask_claude(prompt, client)
             mood.update(thought, source="haiku")
         except RuntimeError as exc:
             reason = str(exc.args[0])
@@ -202,7 +208,7 @@ def form_mood(state_dir: Path, now: float, use_api: bool = True, client=None) ->
             source="instinct",
             why_instinct=reason,
         )
-    return mood, cost
+    return mood, cost, recent
 
 
 def save(state_dir: Path, mood: dict, cost: float, now: float) -> None:
@@ -221,10 +227,11 @@ def main(argv: list[str] | None = None) -> int:
 
     now = time.time()
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    mood, cost = form_mood(STATE_DIR, now, use_api=not args.no_api)
+    mood, cost, recent = form_mood(STATE_DIR, now, use_api=not args.no_api)
+    out = dict(mood, cost_usd=round(cost, 6))
     if not args.dry_run:
         save(STATE_DIR, mood, cost, now)
-    out = dict(mood, cost_usd=round(cost, 6))
+        out["memory"] = memory.tend(STATE_DIR, mood, recent, now)
     print(json.dumps(out, indent=2, sort_keys=True))
     return 0
 

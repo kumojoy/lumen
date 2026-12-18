@@ -1,0 +1,9 @@
+[Unit]
+Description=Lumen writes in its journal every evening
+
+[Timer]
+OnCalendar=*-*-* 21:00:00 America/Boise
+Persistent=true
+
+[Install]
+WantedBy=timers.target

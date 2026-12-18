@@ -2,6 +2,8 @@
 # Bring Lumen to life on the home server. Run as mick on kumo, from ~/lumen.
 #   bash ops/install-lumen.sh check     # changes nothing; reports what install would need
 #   bash ops/install-lumen.sh install   # venv + SDK, one test look, then start the timers
+#   bash ops/install-lumen.sh units     # refresh the timer files only (after code updates)
+#   bash ops/install-lumen.sh publish-key  # make a key Lumen can push its journal with
 # No sudo. Never prints the API key.
 set -euo pipefail
 LUMEN_DIR="$HOME/lumen"
@@ -21,20 +23,36 @@ check() {
   (cd "$LUMEN_DIR" && python3 -m unittest tests.test_senses 2>&1 | tail -1)
 }
 
+units() {
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | tail -1)
+  mkdir -p "$UNITS"
+  for u in pull senses mood journal; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
+  systemctl --user daemon-reload
+  systemctl --user restart lumen-pull.timer
+  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer
+  systemctl --user list-timers 'lumen-*' --no-pager
+}
+
 install() {
   python3 -m venv "$VENV"
   "$VENV/bin/pip" install -q --upgrade pip
   "$VENV/bin/pip" install -q -r "$LUMEN_DIR/ops/requirements.txt"
-  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | tail -1)
-  mkdir -p "$UNITS"
-  cp "$LUMEN_DIR"/ops/lumen-pull.{service,timer} "$LUMEN_DIR"/ops/lumen-senses.{service,timer} \
-     "$LUMEN_DIR"/ops/lumen-mood.{service,timer} "$UNITS/"
-  systemctl --user daemon-reload
-  systemctl --user restart lumen-pull.timer
-  systemctl --user start lumen-senses.service    # first real look
-  systemctl --user enable --now lumen-senses.timer lumen-mood.timer
-  systemctl --user list-timers 'lumen-*' --no-pager
-  echo "== first observation:"; tail -n 1 "$HOME/.local/share/lumen/observations.jsonl"
+  units
+  systemctl --user start lumen-senses.service    # a real look
+  echo "== latest observation:"; tail -n 1 "$HOME/.local/share/lumen/observations.jsonl"
 }
 
-case "${1:-}" in check) check ;; install) install ;; *) echo "usage: $0 check|install"; exit 2 ;; esac
+publish_key() {
+  local key="$HOME/.ssh/lumen_publish"
+  [ -f "$key" ] || ssh-keygen -t ed25519 -N "" -C "lumen-publish@$(hostname)" -f "$key" >/dev/null
+  if ! grep -q '^Host github-lumen-write$' "$HOME/.ssh/config" 2>/dev/null; then
+    printf '\nHost github-lumen-write\n  HostName github.com\n  User git\n  IdentityFile %s\n  IdentitiesOnly yes\n' "$key" >> "$HOME/.ssh/config"
+    chmod 600 "$HOME/.ssh/config"
+  fi
+  echo "== PUBLIC publish key (add on GitHub as a deploy key WITH write access):"; cat "$key.pub"
+}
+
+case "${1:-}" in
+  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;;
+  *) echo "usage: $0 check|install|units|publish-key"; exit 2 ;;
+esac
