@@ -6,4 +6,4 @@ After=network-online.target
 [Service]
 Type=oneshot
 WorkingDirectory=%h/lumen
-ExecStart=/usr/bin/python3 -m lumen.senses
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.senses

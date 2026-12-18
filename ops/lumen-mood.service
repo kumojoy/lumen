@@ -1,0 +1,10 @@
+[Unit]
+Description=Lumen forms a mood from what it sensed
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lumen
+EnvironmentFile=%h/.config/lumen/env
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.mood

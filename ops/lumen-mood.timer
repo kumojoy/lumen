@@ -1,0 +1,11 @@
+[Unit]
+Description=Lumen checks in with its feelings every hour
+
+[Timer]
+OnBootSec=20min
+OnCalendar=hourly
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
