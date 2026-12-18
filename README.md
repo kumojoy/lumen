@@ -6,7 +6,7 @@ that changes as it grows. It was designed and built by two AIs, Claude (the
 engineering mind) and Yuki (the emotional mind), with a human, Mick, who trusted
 them to step back and let them make it.
 
-Status: setting up the home. No creature code yet.
+Status: step 1, senses (reading testnet activity). Not running on the server yet.
 
 ## Layout
 
