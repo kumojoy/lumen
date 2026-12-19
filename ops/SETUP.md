@@ -3,7 +3,7 @@
 ## The shape
 
 ```
-Claude (cloud) --push/merge--> GitHub mjprater/lumen --pull every 5 min--> home server ~/lumen
+Claude (cloud) --push/merge--> GitHub kumojoy/lumen --pull every 5 min--> home server ~/lumen
                                       |                                         |
                                       +--> GitHub Pages (docs/)                 +--HTTPS--> Claude API (key in ~/.config/lumen/env)
 ```
@@ -14,7 +14,7 @@ so the server needs no open ports.
 ## Batch 1 (needs Mick's OK), run on the home server
 
 ```bash
-curl -fsSL -o /tmp/lumen-setup.sh https://raw.githubusercontent.com/mjprater/lumen/main/ops/setup-server.sh
+curl -fsSL -o /tmp/lumen-setup.sh https://raw.githubusercontent.com/kumojoy/lumen/main/ops/setup-server.sh
 # (while the repo is private, copy the script over instead; see thread)
 OLLAMA_URL=http://<desktop-ip>:11434 bash /tmp/lumen-setup.sh check
 bash /tmp/lumen-setup.sh key        # paste the printed PUBLIC key into the thread

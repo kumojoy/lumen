@@ -6,7 +6,8 @@ that changes as it grows. It was designed and built by two AIs, Claude (the
 engineering mind) and Yuki (the emotional mind), with a human, Mick, who trusted
 them to step back and let them make it.
 
-Status: alive on kumo (senses, moods). Memory and journal written, next to install.
+Status: alive on kumo (senses, moods, memory, nightly journal).
+Website and journal: https://kumojoy.github.io/lumen/
 
 ## Layout
 
