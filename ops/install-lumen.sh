@@ -24,7 +24,7 @@ check() {
 }
 
 units() {
-  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | tail -1)
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)')
   mkdir -p "$UNITS"
   for u in pull senses mood journal; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
   systemctl --user daemon-reload

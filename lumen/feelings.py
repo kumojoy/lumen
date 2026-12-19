@@ -37,16 +37,22 @@ def feel(recent: list[dict], history: list[dict]) -> dict:
 
     rates = [r for r in map(_rate, recent) if r is not None]
     base_rates = [r for r in map(_rate, history) if r is not None]
-    now_rate = sum(rates) / len(rates) if rates else 0.0
+    # Medians on both sides: a single burst shouldn't make a whole hour feel frantic.
+    now_rate = median(rates) if rates else 0.0
     base_rate = median(base_rates) if base_rates else now_rate
 
     ratio = now_rate / base_rate if base_rate > 0 else (1.0 if now_rate == 0 else 2.0)
     energy = _squash(ratio)
 
-    quiet = max(o.get("longest_quiet_seconds", 0) for o in recent)
+    # Compare like with like: a typical look's longest silence against the usual one.
+    # Only a silence far beyond normal (3x) stands out on its own.
+    quiets = [o.get("longest_quiet_seconds", 0) for o in recent]
+    quiet = median(quiets)
     base_quiet = median([o.get("longest_quiet_seconds", 0) for o in history]) if history else 60
     quiet_ratio = quiet / base_quiet if base_quiet > 0 else 1.0
     unease = _squash(quiet_ratio * 0.5)  # a normal silence feels mildly calm (~0.33)
+    if base_quiet > 0 and max(quiets) > 3 * base_quiet:
+        unease = max(unease, 0.6)
     if any(o.get("missed_some") for o in recent):
         unease = max(unease, 0.7)
 
@@ -63,7 +69,8 @@ def feel(recent: list[dict], history: list[dict]) -> dict:
         "basis": {
             "tx_per_min": round(now_rate, 2),
             "usual_tx_per_min": round(base_rate, 2),
-            "longest_quiet_seconds": quiet,
+            "typical_quiet_seconds": quiet,
+            "longest_quiet_seconds": max(quiets),
             "usual_quiet_seconds": base_quiet,
             "observations": len(recent),
         },
@@ -80,4 +87,6 @@ def instinct_word(f: dict) -> str:
         return "restless"
     if f["energy"] <= 0.35:
         return "wistful"
+    if f["unease"] <= 0.3:
+        return "calm"
     return "watchful"

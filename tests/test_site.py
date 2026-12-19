@@ -1,3 +1,5 @@
+import contextlib
+import io
 import tempfile
 import unittest
 import json
@@ -13,7 +15,8 @@ class SiteTest(unittest.TestCase):
             draft = d / "2027-01-02.json"
             draft.write_text(json.dumps({"date": "2027-01-02", "title": 'a "quiet" one', "entry": "Words.",
                                          "moods": [{"mood": "wistful"}], "remembered": 2}))
-            site.main([str(draft), "--docs", str(d / "docs")])
+            with contextlib.redirect_stdout(io.StringIO()):
+                site.main([str(draft), "--docs", str(d / "docs")])
             page = (d / "docs/journal/2027-01-02.md").read_text()
             self.assertIn("Words.", page)
             self.assertIn('title: "a quiet one"', page)

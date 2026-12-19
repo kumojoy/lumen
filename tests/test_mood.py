@@ -28,6 +28,22 @@ class FeelingsTest(unittest.TestCase):
         self.assertGreater(f["energy"], 0.85)
         self.assertGreater(f["curiosity"], 0.9)
 
+    def test_one_long_silence_among_normal_looks_stays_calm(self):
+        hist = [obs(i, quiet=60) for i in range(20)]
+        recent = [obs(100, quiet=60), obs(101, quiet=60), obs(102, quiet=60), obs(103, quiet=110)]
+        f = feelings.feel(recent, hist)
+        self.assertLess(f["unease"], 0.4)
+
+    def test_very_long_silence_is_unsettling(self):
+        hist = [obs(i, quiet=60) for i in range(20)]
+        f = feelings.feel([obs(100, quiet=60), obs(101, quiet=300)], hist)
+        self.assertGreaterEqual(f["unease"], 0.6)
+
+    def test_one_burst_does_not_make_the_hour_frantic(self):
+        hist = [obs(i) for i in range(20)]
+        f = feelings.feel([obs(100), obs(101), obs(102, txs=300)], hist)
+        self.assertAlmostEqual(f["energy"], 0.5, places=2)
+
     def test_missed_blocks_cause_unease(self):
         f = feelings.feel([obs(100, missed=True)], [obs(1)])
         self.assertGreaterEqual(f["unease"], 0.7)
