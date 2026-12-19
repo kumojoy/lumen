@@ -71,7 +71,7 @@ class MoodTest(unittest.TestCase):
         reply = json.dumps({"mood": "Wistful", "thought": "Hardly anyone came by.",
                             "warmth": 1.7, "depth": 0.6, "notable": False})
         client = FakeClient(reply)
-        m, cost = mood.form_mood(self.d, now=20000, client=client)
+        m, cost, _ = mood.form_mood(self.d, now=20000, client=client)
         self.assertEqual(m["source"], "haiku")
         self.assertEqual(m["mood"], "wistful")
         self.assertEqual(m["warmth"], 1.0)  # clamped
@@ -84,25 +84,25 @@ class MoodTest(unittest.TestCase):
         self.assertEqual(recent, [])
 
     def test_falls_back_to_instinct_on_bad_reply(self):
-        m, cost = mood.form_mood(self.d, now=20000, client=FakeClient("not json"))
+        m, cost, _ = mood.form_mood(self.d, now=20000, client=FakeClient("not json"))
         self.assertEqual(m["source"], "instinct")
         self.assertIn("JSON", m["why_instinct"])
         self.assertGreater(cost, 0)  # the failed call still cost something
 
     def test_falls_back_on_refusal(self):
-        m, _ = mood.form_mood(self.d, now=20000, client=FakeClient("{}", stop="refusal"))
+        m, _, _ = mood.form_mood(self.d, now=20000, client=FakeClient("{}", stop="refusal"))
         self.assertEqual(m["source"], "instinct")
 
     def test_budget_cap_skips_api(self):
         mood.record_spend(self.d, 20000, mood.MONTHLY_CAP_USD)
         client = FakeClient("{}")
-        m, cost = mood.form_mood(self.d, now=20000, client=client)
+        m, cost, _ = mood.form_mood(self.d, now=20000, client=client)
         self.assertEqual(m["why_instinct"], "monthly budget reached")
         self.assertEqual(client.calls, [])
         self.assertEqual(cost, 0)
 
     def test_no_api(self):
-        m, _ = mood.form_mood(self.d, now=20000, use_api=False)
+        m, _, _ = mood.form_mood(self.d, now=20000, use_api=False)
         self.assertEqual(m["source"], "instinct")
 
 

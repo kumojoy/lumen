@@ -1,0 +1,112 @@
+"""Send Lumen's words off the server, to the `lumen-data` branch on GitHub.
+
+Lumen never writes to `main` (that is where its code lives). Instead the
+server keeps a separate checkout of a data-only branch, `lumen-data`, in
+~/.local/share/lumen/outbox, and pushes there:
+
+    journal/YYYY-MM-DD.json   daily entries, as drafts (Yuki previews before
+                              anything appears on the website)
+    now.json                  the current mood
+
+Pushing needs a write-enabled deploy key (ssh host alias `github-lumen-write`,
+set up by `ops/install-lumen.sh publish-key`). Until that exists this step
+says so and does nothing.
+
+Usage:
+    python3 -m lumen.publish             # copy and push
+    python3 -m lumen.publish --dry-run   # show what would change, push nothing
+"""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from lumen.senses import STATE_DIR
+
+REMOTE = "git@github-lumen-write:mjprater/lumen.git"
+BRANCH = "lumen-data"
+
+
+def git(outbox: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(outbox), *args], check=check, capture_output=True, text=True)
+
+
+def ready(state_dir: Path) -> bool:
+    return (state_dir / "outbox" / ".git").is_dir()
+
+
+def setup(state_dir: Path) -> None:
+    """Clone lumen-data, or start it as an empty branch if it doesn't exist yet."""
+    outbox = state_dir / "outbox"
+    if ready(state_dir):
+        return
+    probe = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", REMOTE, BRANCH],
+                           capture_output=True, text=True)
+    if probe.returncode == 0:
+        subprocess.run(["git", "clone", "--branch", BRANCH, "--single-branch", REMOTE, str(outbox)], check=True)
+        return
+    if probe.returncode != 2:  # 2 = reachable, branch absent; anything else is an access problem
+        raise SystemExit(f"cannot reach GitHub with the publish key: {probe.stderr.strip()}")
+    outbox.mkdir(parents=True, exist_ok=True)
+    git(outbox, "init", "-q", "-b", BRANCH)
+    git(outbox, "remote", "add", "origin", REMOTE)
+    (outbox / "README.md").write_text(
+        "# lumen-data\n\nWritten by Lumen from its home server. Code lives on `main`; "
+        "this branch only holds Lumen's journal drafts and current mood.\n")
+
+
+def stage(state_dir: Path, apply: bool = True) -> list[str]:
+    """Copy new or changed files into the outbox. Returns what changed."""
+    outbox = state_dir / "outbox"
+    if apply:
+        (outbox / "journal").mkdir(exist_ok=True)
+    pairs = [(p, outbox / "journal" / p.name) for p in sorted((state_dir / "journal").glob("*.json"))]
+    if (state_dir / "mood.json").exists():
+        pairs.append((state_dir / "mood.json", outbox / "now.json"))
+    changed = []
+    for src, dst in pairs:
+        if not dst.exists() or dst.read_bytes() != src.read_bytes():
+            if apply:
+                shutil.copyfile(src, dst)
+            changed.append(str(dst.relative_to(outbox)))
+    return changed
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Lumen sends its words to GitHub.")
+    p.add_argument("--dry-run", action="store_true")
+    args = p.parse_args(argv)
+
+    key = Path.home() / ".ssh" / "lumen_publish"
+    if not key.exists():
+        print("lumen publish: not set up yet (no write key). Skipping.")
+        return 0
+    if args.dry_run and not ready(STATE_DIR):
+        print("lumen publish: outbox not set up yet; a real run would create it.")
+        return 0
+    if not args.dry_run:
+        setup(STATE_DIR)
+    changed = stage(STATE_DIR, apply=not args.dry_run)
+    if not changed:
+        print("lumen publish: nothing new.")
+        return 0
+    print("lumen publish: " + ", ".join(changed))
+    if args.dry_run:
+        return 0
+    outbox = STATE_DIR / "outbox"
+    git(outbox, "add", "-A")
+    git(outbox, "-c", "user.name=Lumen", "-c", "user.email=lumen@kumo.invalid",
+        "commit", "-q", "-m", "Lumen: " + ", ".join(changed))
+    push = git(outbox, "push", "-q", "-u", "origin", BRANCH, check=False)
+    if push.returncode != 0:
+        print(f"lumen publish: push failed: {push.stderr.strip()}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
