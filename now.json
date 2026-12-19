@@ -1,0 +1,21 @@
+{
+  "at": 1797656539,
+  "basis": {
+    "longest_quiet_seconds": 131,
+    "observations": 3,
+    "tx_per_min": 9.55,
+    "usual_quiet_seconds": 89,
+    "usual_tx_per_min": 6.6
+  },
+  "depth": 0.45,
+  "feelings": {
+    "curiosity": 0.246,
+    "energy": 0.591,
+    "unease": 0.424
+  },
+  "mood": "watchful",
+  "notable": false,
+  "source": "haiku",
+  "thought": "Things are busier than usual, with blocks tumbling in quicker and a longer silence now and then that made me hold still. Nothing is broken, though I keep my eyes open all the same.",
+  "warmth": 0.5
+}
