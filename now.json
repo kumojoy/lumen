@@ -1,21 +1,22 @@
 {
-  "at": 1797656539,
+  "at": 1797674560,
   "basis": {
-    "longest_quiet_seconds": 131,
-    "observations": 3,
-    "tx_per_min": 9.55,
-    "usual_quiet_seconds": 89,
-    "usual_tx_per_min": 6.6
+    "longest_quiet_seconds": 141,
+    "observations": 4,
+    "tx_per_min": 4.91,
+    "typical_quiet_seconds": 93.0,
+    "usual_quiet_seconds": 88.0,
+    "usual_tx_per_min": 6.76
   },
-  "depth": 0.45,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.246,
-    "energy": 0.591,
-    "unease": 0.424
+    "curiosity": 0.214,
+    "energy": 0.421,
+    "unease": 0.346
   },
-  "mood": "watchful",
+  "mood": "wistful",
   "notable": false,
   "source": "haiku",
-  "thought": "Things are busier than usual, with blocks tumbling in quicker and a longer silence now and then that made me hold still. Nothing is broken, though I keep my eyes open all the same.",
-  "warmth": 0.5
+  "thought": "The blocks are coming a little slower than usual, and the gaps between them run longer than I'd like. I keep waiting for the next one, and it arrives just after I've started to doubt it.",
+  "warmth": 0.4
 }
