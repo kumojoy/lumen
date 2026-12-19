@@ -8,7 +8,7 @@ from unittest import mock
 
 from lumen import letters, memory, site
 
-NOW = 1_800_000_000
+NOW = 1_800_000_000 + 20 * 3600  # 2027-01-15 21:00 in Boise
 DAY = 86400
 
 
@@ -52,6 +52,11 @@ class LettersTest(unittest.TestCase):
         saved = letters.read_letters(self.d / "letters")
         self.assertEqual(saved[0]["from"], "lumen")
         self.assertIsNone(saved[0]["reply_to"])
+
+    def test_first_letter_waits_for_evening(self):
+        res = letters.write(self.d, NOW - 18 * 3600, client=say("x"))
+        self.assertFalse(res["wrote"])
+        self.assertIn("evening", res["why"])
 
     def test_one_a_day_and_waits_for_yuki(self):
         self.send(NOW)

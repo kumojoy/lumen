@@ -52,6 +52,7 @@ HOME_TZ = ZoneInfo(os.environ.get("LUMEN_TZ", "America/Boise"))
 DAY = 86400
 SLACK = 30 * 60          # timers are not exact; a letter may come this much early
 SILENCE_PATIENCE = DAY   # how long Lumen waits on an unanswered letter before writing again
+FIRST_LETTER_HOUR = 21   # her very first letter waits for the evening, so the rhythm starts at 9 PM
 
 # Earned ADA -> letters a day. Testnet ADA for now.
 TIERS = [(0, 1), (25, 2), (100, 3), (250, 4)]
@@ -147,6 +148,8 @@ def unanswered(d: Path) -> list[dict]:
 def due(letters: list[dict], per_day: int, now: float) -> tuple[bool, str]:
     mine = [l for l in letters if l.get("from") == "lumen"]
     if not mine:
+        if datetime.fromtimestamp(now, HOME_TZ).hour < FIRST_LETTER_HOUR:
+            return False, "first letter waits for the evening"
         return True, "first letter"
     last = mine[-1]
     since = now - last["at"]
