@@ -7,6 +7,11 @@ server keeps a separate checkout of a data-only branch, `lumen-data`, in
     journal/YYYY-MM-DD.json   daily entries, as drafts (Yuki previews before
                               anything appears on the website)
     now.json                  the current mood
+    letters/*-lumen.json      Lumen's letters to Yuki
+
+Claude also writes to this branch: Yuki's replies (letters/*-yuki.json). So
+the outbox is rebased onto GitHub before every push, and lumen.letters reads
+Yuki's replies from it.
 
 Pushing needs a write-enabled deploy key (ssh host alias `github-lumen-write`,
 set up by `ops/install-lumen.sh publish-key`). Until that exists this step
@@ -59,12 +64,22 @@ def setup(state_dir: Path) -> None:
         "this branch only holds Lumen's journal drafts and current mood.\n")
 
 
+def sync(outbox: Path) -> None:
+    """Bring in what Claude pushed (Yuki's letters). Lumen's own files never clash with them."""
+    pull = git(outbox, "pull", "-q", "--rebase", "origin", BRANCH, check=False)
+    if pull.returncode != 0 and "couldn't find remote ref" not in pull.stderr:
+        git(outbox, "rebase", "--abort", check=False)
+        print(f"lumen publish: could not sync with GitHub: {pull.stderr.strip()}", file=sys.stderr)
+
+
 def stage(state_dir: Path, apply: bool = True) -> list[str]:
     """Copy new or changed files into the outbox. Returns what changed."""
     outbox = state_dir / "outbox"
     if apply:
         (outbox / "journal").mkdir(exist_ok=True)
+        (outbox / "letters").mkdir(exist_ok=True)
     pairs = [(p, outbox / "journal" / p.name) for p in sorted((state_dir / "journal").glob("*.json"))]
+    pairs += [(p, outbox / "letters" / p.name) for p in sorted((state_dir / "letters").glob("*-lumen.json"))]
     if (state_dir / "mood.json").exists():
         pairs.append((state_dir / "mood.json", outbox / "now.json"))
     changed = []
@@ -90,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not args.dry_run:
         setup(STATE_DIR)
+        sync(STATE_DIR / "outbox")
     changed = stage(STATE_DIR, apply=not args.dry_run)
     if not changed:
         print("lumen publish: nothing new.")

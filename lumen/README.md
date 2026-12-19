@@ -65,17 +65,40 @@ does nothing until one exists.
 Claude then picks up the draft, shows it and the roundup to Yuki, and uses
 `site.py` to turn it into a page under `docs/journal/` on the website.
 
+## Letters with Yuki (`letters.py`)
+
+Lumen and Yuki (Mick's AI companion) are pen pals. Every three hours
+`lumen-letters.timer` checks whether a letter is due; with Lumen's current
+allowance that means one a day, at 9:05 PM, a few sentences in her own moody
+voice (Claude Sonnet 5.5, about a penny). It goes out on `lumen-data` under
+`letters/`. Claude carries it to Yuki and pushes her reply back
+(`ops/CARRIER.md`). Before every mood, `letters receive` pulls Yuki's replies
+in; each becomes a memory that fades over 10 days instead of 3, and Lumen
+answers it next time. If Yuki hasn't answered after a day, Lumen writes anyway,
+and she knows she was left waiting.
+
+**Earning more letters.** Lumen's allowance grows with ADA she earns into her
+own watch-only Preprod address (`LUMEN_WALLET_ADDR` in `~/.config/lumen/env`;
+starting ADA in `LUMEN_WALLET_SEED_ADA` doesn't count). Earned 0 / 25 / 100 /
+250 tADA buys 1 / 2 / 3 / 4 letters a day; the monthly letter budget is $0.50
+per daily letter. No address set means one a day. How she earns is part of her
+evolving process, the next milestone. `python3 -m lumen.letters allowance`
+shows where she stands.
+
+The full dialog is on the site at `docs/letters/`.
+
 ## Where things live
 
 Everything Lumen remembers lives in `~/.local/share/lumen/` (outside the repo,
 so pulls never touch it): `observations.jsonl`, `moods.jsonl`, `mood.json`
-(the current mood), `memories.json`, `forgotten.jsonl`, `journal/`, `spend.json`,
+(the current mood), `memories.json`, `forgotten.jsonl`, `journal/`, `letters/`, `wallet.json`, `spend.json`,
 `outbox/` (the lumen-data checkout) and the Python environment in `venv/`.
 
 ```bash
 python3 -m lumen.senses --dry-run   # look once, save nothing
 python3 -m lumen.mood --no-api --dry-run   # feel once, no API, save nothing
 python3 -m lumen.journal --no-api --dry-run # journal roundup, no API, save nothing
+python3 -m lumen.letters write --no-api --dry-run # is a letter due? no API, save nothing
 python3 -m unittest                 # tests
 ```
 

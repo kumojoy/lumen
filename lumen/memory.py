@@ -10,6 +10,7 @@ something was once there.
 Memories are made from:
   * moods Lumen flagged as worth remembering
   * an epoch turning over (a new chapter of the chain)
+  * letters from Yuki (these fade much slower: Yuki's words matter more)
 
 No AI here. Memory is tended once an hour, right after the mood forms.
 """
@@ -49,7 +50,7 @@ def _distance(a: dict, b: dict) -> float:
 
 def _fade(m: dict, now: float) -> None:
     days = max(0.0, now - m["tended_at"]) / 86400
-    m["strength"] = round(m["strength"] * 0.5 ** (days / HALF_LIFE_DAYS), 4)
+    m["strength"] = round(m["strength"] * 0.5 ** (days / m.get("half_life", HALF_LIFE_DAYS)), 4)
     m["tended_at"] = int(now)
 
 
@@ -102,6 +103,19 @@ def tend(state_dir: Path, mood: dict, recent_obs: list[dict], now: float) -> dic
 
     _save(state_dir, keep)
     return {"recalled": recalled, "formed": formed, "forgotten": len(forgotten), "held": len(keep)}
+
+
+def keep(state_dir: Path, kind: str, text: str, now: float, feelings: dict | None = None,
+         strength: float = 1.0, half_life: float | None = None, mood: str | None = None) -> dict:
+    """Add one memory from outside the hourly tending (e.g. a letter from Yuki)."""
+    memories = load(state_dir)
+    m = {"born": int(now), "tended_at": int(now), "kind": kind, "text": text, "mood": mood,
+         "feelings": dict(feelings or {}), "strength": strength, "recalls": 0}
+    if half_life:
+        m["half_life"] = half_life
+    memories.append(m)
+    _save(state_dir, memories)
+    return m
 
 
 def strongest(state_dir: Path, n: int = 3) -> list[dict]:

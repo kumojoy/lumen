@@ -7,4 +7,5 @@ After=network-online.target
 Type=oneshot
 WorkingDirectory=%h/lumen
 EnvironmentFile=%h/.config/lumen/env
+ExecStart=-%h/.local/share/lumen/venv/bin/python -m lumen.letters receive
 ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.mood
