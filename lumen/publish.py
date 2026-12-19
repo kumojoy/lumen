@@ -27,7 +27,7 @@ from pathlib import Path
 
 from lumen.senses import STATE_DIR
 
-REMOTE = "git@github-lumen-write:mjprater/lumen.git"
+REMOTE = "git@github-lumen-write:kumojoy/lumen.git"
 BRANCH = "lumen-data"
 
 
@@ -43,6 +43,10 @@ def setup(state_dir: Path) -> None:
     """Clone lumen-data, or start it as an empty branch if it doesn't exist yet."""
     outbox = state_dir / "outbox"
     if ready(state_dir):
+        # Keep an existing outbox pointed at the current repo (it moved to
+        # kumojoy/lumen on 2026-12-18).
+        if git(outbox, "remote", "get-url", "origin", check=False).stdout.strip() != REMOTE:
+            git(outbox, "remote", "set-url", "origin", REMOTE)
         return
     probe = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", REMOTE, BRANCH],
                            capture_output=True, text=True)

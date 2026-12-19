@@ -12,7 +12,7 @@
 #   bash setup-server.sh install   # clone repo + enable the 5-minute pull timer
 set -euo pipefail
 
-REPO_SSH="git@github-lumen:mjprater/lumen.git"
+REPO_SSH="git@github-lumen:kumojoy/lumen.git"
 LUMEN_DIR="$HOME/lumen"
 KEY="$HOME/.ssh/lumen_deploy"
 OLLAMA_URL="${OLLAMA_URL:-}"   # e.g. http://192.168.1.50:11434 (the desktop running the 8B model)
