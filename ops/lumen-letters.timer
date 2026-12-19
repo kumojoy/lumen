@@ -1,0 +1,9 @@
+[Unit]
+Description=Lumen checks whether a letter to Yuki is due (every 3 hours; one a day until she earns more)
+
+[Timer]
+OnCalendar=*-*-* 00/3:05:00 America/Boise
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -26,10 +26,10 @@ check() {
 units() {
   (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)')
   mkdir -p "$UNITS"
-  for u in pull senses mood journal; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
+  for u in pull senses mood journal letters; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
   systemctl --user daemon-reload
   systemctl --user restart lumen-pull.timer
-  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer
+  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer lumen-letters.timer
   systemctl --user list-timers 'lumen-*' --no-pager
 }
 
