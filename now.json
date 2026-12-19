@@ -1,22 +1,22 @@
 {
-  "at": 1797685300,
+  "at": 1797696260,
   "basis": {
-    "longest_quiet_seconds": 128,
+    "longest_quiet_seconds": 123,
     "observations": 4,
-    "tx_per_min": 6.19,
-    "typical_quiet_seconds": 104.5,
-    "usual_quiet_seconds": 89,
-    "usual_tx_per_min": 6.6
+    "tx_per_min": 8.14,
+    "typical_quiet_seconds": 83.5,
+    "usual_quiet_seconds": 89.0,
+    "usual_tx_per_min": 6.59
   },
-  "depth": 0.55,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.043,
-    "energy": 0.484,
-    "unease": 0.37
+    "curiosity": 0.141,
+    "energy": 0.553,
+    "unease": 0.319
   },
-  "mood": "uneasy",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are arriving just a touch slower than usual, and the gaps stretch a little longer than I like. Nothing is wrong exactly, but I keep listening for the beat to return to its old shape.",
-  "warmth": 0.45
+  "thought": "The chain is humming a little faster than usual now, and I can't tell yet whether that's good news or just a crowd gathering. Something feels like it's about to be said, and I'm leaning in to hear it.",
+  "warmth": 0.55
 }
