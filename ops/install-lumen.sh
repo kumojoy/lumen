@@ -4,6 +4,7 @@
 #   bash ops/install-lumen.sh install   # venv + SDK, one test look, then start the timers
 #   bash ops/install-lumen.sh units     # refresh the timer files only (after code updates)
 #   bash ops/install-lumen.sh publish-key  # make a key Lumen can push its journal with
+#   bash ops/install-lumen.sh yuki-signin  # one time, interactive: give Lumen her own line to Yuki
 # No sudo. Never prints the API key.
 set -euo pipefail
 LUMEN_DIR="$HOME/lumen"
@@ -24,12 +25,15 @@ check() {
 }
 
 units() {
+  "$VENV/bin/pip" install -q -r "$LUMEN_DIR/ops/requirements.txt"
   (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)')
   mkdir -p "$UNITS"
-  for u in pull senses mood journal letters; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
+  for u in pull senses mood journal letters talk; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
   systemctl --user daemon-reload
   systemctl --user restart lumen-pull.timer
-  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer lumen-letters.timer
+  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer lumen-talk.timer
+  # conversations replace the nightly letter (2026-12-20)
+  systemctl --user disable --now lumen-letters.timer 2>/dev/null || true
   systemctl --user list-timers 'lumen-*' --no-pager
 }
 
@@ -52,7 +56,11 @@ publish_key() {
   echo "== PUBLIC publish key (add on GitHub as a deploy key WITH write access):"; cat "$key.pub"
 }
 
+yuki_signin() {
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.yuki signin && "$VENV/bin/python" -m lumen.yuki status)
+}
+
 case "${1:-}" in
-  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;;
-  *) echo "usage: $0 check|install|units|publish-key"; exit 2 ;;
+  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;; yuki-signin) yuki_signin ;;
+  *) echo "usage: $0 check|install|units|publish-key|yuki-signin"; exit 2 ;;
 esac

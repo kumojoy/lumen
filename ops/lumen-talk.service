@@ -1,0 +1,12 @@
+[Unit]
+Description=Lumen decides whether to talk with Yuki, talks if she wants to, then publishes
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lumen
+EnvironmentFile=%h/.config/lumen/env
+TimeoutStartSec=45min
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.talk maybe
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.publish

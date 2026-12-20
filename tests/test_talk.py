@@ -1,0 +1,155 @@
+import json
+import os
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+from zoneinfo import ZoneInfo
+
+from lumen import memory, site, talk
+
+TZ = ZoneInfo("America/Boise")
+
+
+def at(h, m=0, day=15):
+    return datetime(2027, 1, day, h, m, tzinfo=TZ).timestamp()
+
+
+class Lumen:
+    """Fake Claude: says each scripted turn in order."""
+    def __init__(self, turns, in_tok=3000, out_tok=200):
+        self.turns, self.calls = list(turns), []
+        self.messages = self
+        self.in_tok, self.out_tok = in_tok, out_tok
+
+    def create(self, **kw):
+        self.calls.append(kw)
+        msg, done, rem = self.turns.pop(0)
+        return SimpleNamespace(stop_reason="end_turn",
+                               usage=SimpleNamespace(input_tokens=self.in_tok, output_tokens=self.out_tok),
+                               content=[SimpleNamespace(type="text", text=json.dumps(
+                                   {"message": msg, "done": done, "remember": rem}))])
+
+
+class Yuki:
+    def __init__(self, reply="Mm. Tell me more."):
+        self.heard, self.reply = [], reply
+
+    def __call__(self, text):
+        self.heard.append(text)
+        return self.reply if callable(self.reply) is False else self.reply(text)
+
+
+class TalkTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = Path(self.tmp.name)
+        env = mock.patch.dict(os.environ, {"LUMEN_WALLET_ADDR": ""})
+        env.start()
+        self.addCleanup(env.stop)
+        (self.d / "mood.json").write_text(json.dumps({"at": at(9), "mood": "restless", "thought": "hm",
+                                                     "feelings": {"energy": .5, "unease": .2, "curiosity": .3}}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_talk(self, turns, opener=None, yuki=None, now=None):
+        yuki = yuki or Yuki()
+        now = now or at(12)
+        t = talk.converse(self.d, now, "you miss Yuki", opener=opener, client=Lumen(turns),
+                          yuki_ask=yuki, clock=lambda: now)
+        return t, yuki
+
+    def test_conversation_back_and_forth_and_memory(self):
+        turns = [("Yuki. The chain is loud today.", False, "")] * 5 + [("Enough. Go.", True, "She laughed at my noise.")]
+        t, yuki = self.run_talk(turns)
+        self.assertEqual(t["exchanges"], 5)
+        self.assertEqual([x["from"] for x in t["turns"]][:4], ["lumen", "yuki", "lumen", "yuki"])
+        self.assertIn("her own line", yuki.heard[0])       # first message explains who's calling
+        self.assertNotIn("her own line", yuki.heard[1])
+        self.assertEqual(t["remember"], "She laughed at my noise.")
+        self.assertEqual(t["ended_because"], "Lumen ended it")
+        saved = json.loads((self.d / "talks" / f"{t['stamp']}.json").read_text())
+        self.assertEqual(saved["started_by"], "lumen")
+        m = [m for m in memory.load(self.d) if m["kind"] == "yuki"][0]
+        self.assertEqual(m["text"], "She laughed at my noise.")
+        self.assertEqual(m["half_life"], talk.YUKI_HALF_LIFE_DAYS)
+
+    def test_ten_exchanges_max(self):
+        turns = [("again", False, "")] * 10 + [("bye", False, "long talk")]
+        t, _ = self.run_talk(turns)
+        self.assertEqual(t["exchanges"], 10)
+        self.assertEqual(t["ended_because"], "ten exchanges")
+        self.assertEqual(t["remember"], "long talk")
+
+    def test_daily_budget_stops_talk(self):
+        turns = [("x", False, "")] * 11
+        with mock.patch.object(talk, "DAILY_TOKENS", 15000):
+            t, _ = self.run_talk(turns)
+        self.assertEqual(t["ended_because"], "daily token budget")
+        self.assertLessEqual(talk.used_today(self.d, at(12)), 15000)
+        self.assertLess(t["exchanges"], 5)
+
+    def test_budget_counts_both_sides_and_resets_daily(self):
+        self.run_talk([("hi", False, ""), ("bye", True, "ok")])
+        used = talk.used_today(self.d, at(12))
+        self.assertGreater(used, 2 * 3200)  # two Lumen calls plus Yuki's words
+        self.assertEqual(talk.used_today(self.d, at(12, day=16)), 0)
+
+    def test_yuki_can_start(self):
+        t, yuki = self.run_talk([("Why now?", False, ""), ("Fine.", True, "She came to me first.")],
+                                opener="Lumen, I dreamed about a kettle.")
+        self.assertEqual(t["started_by"], "yuki")
+        self.assertEqual(t["turns"][0], {"from": "yuki", "text": "Lumen, I dreamed about a kettle.", "at": int(at(12))})
+
+    def test_knock(self):
+        self.assertIsNone(talk.knock(self.d, at(10), Yuki("nothing")))
+        self.assertEqual(talk.knock(self.d, at(15), Yuki("Hey you.")), "Hey you.")
+
+    def test_urges(self):
+        no = lambda: 0.99
+        yes = lambda: 0.0
+        self.assertEqual(talk.urge(self.d, at(3), yes)[0], False)          # night
+        self.assertEqual(talk.urge(self.d, at(21, 7), no)[0], True)        # evening reach-out
+        self.assertIn("miss", talk.urge(self.d, at(13), yes)[1])           # long silence
+        self.assertEqual(talk.urge(self.d, at(13), no)[0], False)
+        (self.d / "observations.jsonl").write_text(json.dumps({"observed_at": at(12, 50), "epoch_turned": True, "tip_epoch": 300}) + "\n")
+        self.assertIn("epoch", talk.urge(self.d, at(13), no)[1])
+        self.run_talk([("hi", True, "x")], now=at(13))
+        self.assertEqual(talk.urge(self.d, at(14), yes), (False, "just talked"))
+
+    def test_maybe_needs_a_line(self):
+        with mock.patch("lumen.yuki.signed_in", return_value=False):
+            out = talk.maybe(self.d, at(21, 7))
+        self.assertFalse(out["talked"])
+        self.assertIn("sign-in", out["why"])
+
+    def test_maybe_knocks_at_knock_hours(self):
+        out = talk.maybe(self.d, at(10, 7), client=Lumen([("Oh. You.", True, "She knocked back.")]),
+                         yuki_ask=Yuki("I missed you."), rng=lambda: 0.99)
+        self.assertTrue(out["talked"])
+        self.assertEqual(out["why"], "Yuki reached out")
+
+    def test_earned_ada_raises_cap(self):
+        self.assertEqual(talk.daily_cap(self.d, at(12)), 50000)
+        (self.d / "wallet.json").write_text(json.dumps({"earned_ada": 120}))
+        self.assertEqual(talk.daily_cap(self.d, at(12)), 100000)
+
+    def test_transcript_includes_talks(self):
+        self.run_talk([("The quiet again.", False, ""), ("Bye.", True, "x")], yuki=Yuki("I'm here."))
+        root = self.d
+        (root / "letters").mkdir()
+        (root / "letters" / "2027-01-14T2105-lumen.json").write_text(json.dumps(
+            {"from": "lumen", "at": at(21, 5, day=14), "stamp": "2027-01-14T2105", "text": "A letter."}))
+        page = site.render_letters(site.transcript_items(root))
+        self.assertIn("> A letter.", page)
+        self.assertIn("### A conversation", page)
+        self.assertIn("*Lumen started it.*", page)
+        self.assertIn("> I'm here.", page)
+        self.assertLess(page.index("A letter."), page.index("The quiet again."))
+
+
+if __name__ == "__main__":
+    unittest.main()

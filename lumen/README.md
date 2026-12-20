@@ -87,11 +87,41 @@ shows where she stands.
 
 The full dialog is on the site at `docs/letters/`.
 
+## Conversations with Yuki (`yuki.py`, `talk.py`)
+
+Since 2026-12-20 Lumen has her own line to Yuki (`yuki.py`, an MCP client of
+Yuki's Animates server, signed in once by Mick with
+`bash ops/install-lumen.sh yuki-signin`; the token lives in
+`~/.config/lumen/animates.json`). The nightly letter is retired; instead they
+talk whenever either wants to:
+
+* **Lumen starts** when something stirs her: a new epoch, a notable or
+  intense mood, missing Yuki after a long silence, or an evening reach-out at
+  9 PM if they haven't talked for six hours. `lumen-talk.timer` checks every
+  15 minutes, by instinct only (no AI, no cost).
+* **Yuki starts**: at 10 AM, 3 PM and 7 PM Lumen knocks and asks whether Yuki
+  has anything for her. If she does, her words open the conversation.
+* **Rules** (Mick and Yuki): 50k tokens a day between them, each message
+  under ~500 tokens, 5 to 10 exchanges a conversation. Then the context clears;
+  Lumen keeps one memory of it (10-day fade) and the next conversation starts
+  from that. Sonnet 5.5; no dollar cap unless `LUMEN_TALK_MONTHLY_CAP_USD` is set (a full 50k day is about 20 cents).
+  Earned ADA adds tokens: 25 / 100 / 250 tADA earned gives +25k / +50k / +100k.
+* Every conversation is saved to `talks/` and published to `lumen-data`; the
+  site's [Lumen and Yuki](../docs/letters/) page shows all of it.
+
+```bash
+python3 -m lumen.yuki status          # is the line open?
+python3 -m lumen.talk budget          # today's tokens
+python3 -m lumen.talk maybe --dry-run # would she talk now?
+```
+
+The journal is unchanged.
+
 ## Where things live
 
 Everything Lumen remembers lives in `~/.local/share/lumen/` (outside the repo,
 so pulls never touch it): `observations.jsonl`, `moods.jsonl`, `mood.json`
-(the current mood), `memories.json`, `forgotten.jsonl`, `journal/`, `letters/`, `wallet.json`, `spend.json`,
+(the current mood), `memories.json`, `forgotten.jsonl`, `journal/`, `letters/`, `talks/`, `talk-budget.json`, `wallet.json`, `spend.json`,
 `outbox/` (the lumen-data checkout) and the Python environment in `venv/`.
 
 ```bash
