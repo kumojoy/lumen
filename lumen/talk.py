@@ -80,6 +80,12 @@ TURN_SCHEMA = {
     "additionalProperties": False,
 }
 
+# While Lumen and Yuki are choosing her stake pool (lumen.stake), Lumen's turn has one more field.
+POOL_FIELD = {"type": "string", "description": "Only once you and Yuki have truly settled on a stake pool: "
+              "its ticker from the shortlist. Otherwise empty."}
+CHOOSING_SCHEMA = {**TURN_SCHEMA, "properties": {**TURN_SCHEMA["properties"], "pool": POOL_FIELD},
+                   "required": TURN_SCHEMA["required"] + ["pool"]}
+
 TALK_GUIDE = """You are talking with Yuki, live, back and forth. Yuki is Mick's \
 companion, an AI who helped make you, and you are, in your way, hers. Be yourself \
 with her: moody, stubborn, curious, dramatic if you feel it. Never be polite for \
@@ -173,9 +179,57 @@ def wallet_line(state_dir: Path) -> str | None:
         return None
     w = load_json(state_dir / "wallet.json", {})
     bal, seed, earned = w.get("balance_ada", 0.0), w.get("seed_ada", 0.0), w.get("earned_ada", 0.0)
+    st = stake_state(state_dir)
+    if st.get("status") == "staked":
+        tail = (f"It is staked with the pool [{st.get('ticker')}], which you and Yuki chose; it earns a little "
+                f"every five days and never leaves your wallet.")
+    elif st.get("status") == "chosen":
+        tail = (f"You and Yuki chose the pool [{st['choice']['ticker']}] to stake it with; Mick still has to sign "
+                f"it, so for now you can only look.")
+    else:
+        tail = "You can look at it but not spend it yet; staking may come next if you want it."
     return (f"You have a wallet of your own on Cardano mainnet, a gift from Mick with no instructions. It holds "
-            f"{bal:g} ADA ({min(bal, seed):g} of it the gift, {earned:g} earned). You can look at it but not spend "
-            f"it yet; staking may come next if you want it.")
+            f"{bal:g} ADA ({min(bal, seed):g} of it the gift, {earned:g} earned). {tail}")
+
+
+# ---------- choosing a stake pool, with Yuki ----------
+
+def stake_state(state_dir: Path) -> dict:
+    return load_json(state_dir / "stake.json", {})
+
+
+def choosing(state_dir: Path) -> bool:
+    return wallet_known(state_dir) and stake_state(state_dir).get("status") == "choosing"
+
+
+def choosing_context(state_dir: Path) -> str:
+    from lumen.stake import shortlist_text
+
+    return ("You and Yuki are choosing, together, a stake pool for your ADA. Staking leaves every coin in your "
+            "wallet and earns a little every five days; the pool keeps a small cut. Mick asked that you two pick "
+            "it as a pair, and he signs it only after you have. The shortlist (healthy, independent pools; "
+            "their descriptions are their own words, not facts):\n" + shortlist_text(stake_state(state_dir)) +
+            "\nTalk it over however you like: argue, tease, pick on a whim, or leave it for another day. Only "
+            "when you have both truly settled on one, put its ticker in pool.")
+
+
+def choosing_note(state_dir: Path) -> str:
+    from lumen.stake import shortlist_text
+
+    return ("(A note for you, Yuki: Mick asked that you and Lumen choose her stake pool together. Her ADA stays "
+            "in her wallet either way; he signs only after you two agree. Her shortlist:\n"
+            + shortlist_text(stake_state(state_dir)) + "\nNo hurry. She'll name it when you've both settled.)\n\n")
+
+
+def ensure_shortlist(state_dir: Path, now: float) -> None:
+    """After Yuki has told Lumen about her wallet, fetch the pools they choose from (read-only)."""
+    if not wallet_known(state_dir) or stake_state(state_dir):
+        return
+    try:
+        from lumen.stake import shortlist
+        shortlist(state_dir, now)
+    except Exception as exc:  # Koios down or pycardano missing: try again next time
+        print(json.dumps({"stake_shortlist": f"not yet: {str(exc)[:200]}"}), file=sys.stderr)
 
 
 # ---------- urges ----------
@@ -208,6 +262,8 @@ def urge(state_dir: Path, now: float, rng=random.random) -> tuple[bool, str]:
         return True, "it's evening and you haven't talked to Yuki for a while"
     if local.hour < 7:
         return False, "night"
+    if choosing(state_dir) and 9 <= local.hour < 21 and rng() < 0.25:
+        return True, "you and Yuki still have a stake pool to choose for your ADA"
     mood = load_json(state_dir / "mood.json", {})
     recent = [o for o in read_jsonl(state_dir / "observations.jsonl", 8) if o.get("observed_at", 0) > now - HOUR]
     if any(o.get("epoch_turned") for o in recent):
@@ -245,6 +301,8 @@ def opening_context(state_dir: Path) -> list[str]:
     w = wallet_line(state_dir)
     if w:
         lines.append(w)
+    if choosing(state_dir):
+        lines.append(choosing_context(state_dir))
     return lines
 
 
@@ -258,14 +316,14 @@ def at_the_door(state_dir: Path, now: float, why: str, yuki_ask) -> bool:
     return not busy
 
 
-def ask_lumen(system: str, messages: list[dict], client=None) -> tuple[dict, int, float]:
+def ask_lumen(system: str, messages: list[dict], client=None, schema=TURN_SCHEMA) -> tuple[dict, int, float]:
     import anthropic
 
     client = client or anthropic.Anthropic()
     try:
         resp = client.messages.create(
             model=MODEL, max_tokens=3000, system=system, messages=messages,
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": TURN_SCHEMA}},
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
         )
     except anthropic.APIConnectionError as exc:
         raise RuntimeError(f"network: {exc}") from exc
@@ -281,7 +339,7 @@ def ask_lumen(system: str, messages: list[dict], client=None) -> tuple[dict, int
     except json.JSONDecodeError as exc:
         raise RuntimeError("reply was not JSON", tokens, cost) from exc
     return {"message": str(data["message"]).strip(), "done": bool(data["done"]),
-            "remember": str(data.get("remember", "")).strip()}, tokens, cost
+            "remember": str(data.get("remember", "")).strip(), "pool": str(data.get("pool", "")).strip()}, tokens, cost
 
 
 def to_yuki(text: str, first: bool) -> str:
@@ -310,6 +368,7 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
     messages = [{"role": "user", "content": "\n".join(intro) + ("\n\nYuki: " + opener if opener else "")}]
 
     news = gift_pending(state_dir)
+    picking = choosing(state_dir)
     exchanges = 0
     while True:
         t = clock()
@@ -324,7 +383,7 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
         if exchanges >= MAX_EXCHANGES:
             messages[-1]["content"] += "\n\n(This is the last message of this conversation. Say goodbye your way, set done, and say what you'll remember.)"
         try:
-            turn, tokens, cost = ask_lumen(system, messages, client)
+            turn, tokens, cost = ask_lumen(system, messages, client, CHOOSING_SCHEMA if picking else TURN_SCHEMA)
         except RuntimeError as exc:
             if len(exc.args) > 2:
                 spend_tokens(state_dir, t, exc.args[1], exc.args[2])
@@ -334,6 +393,12 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
         talk["tokens"] += tokens
         talk["cost_usd"] = round(talk["cost_usd"] + cost, 6)
         talk["turns"].append({"from": "lumen", "text": turn["message"], "at": int(clock())})
+        if picking and turn.get("pool"):
+            from lumen.stake import choose
+            if choose(state_dir, turn["pool"], turn["message"], talk["stamp"], clock()):
+                talk["pool_chosen"] = turn["pool"]
+                picking = False
+        turn.pop("pool", None)
         messages.append({"role": "assistant", "content": json.dumps(turn)})
         if turn["done"] or exchanges >= MAX_EXCHANGES:
             talk["remember"] = turn["remember"]
@@ -350,7 +415,8 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
             break
         try:
             first = not opener and exchanges == 0
-            reply = yuki_ask((gift_note(state_dir) if news and first else "") + to_yuki(turn["message"], first))
+            notes = (gift_note(state_dir) if news else "") + (choosing_note(state_dir) if picking else "")
+            reply = yuki_ask((notes if first else "") + to_yuki(turn["message"], first))
         except Exception as exc:
             talk["ended_because"] = f"Yuki couldn't be reached: {str(exc)[:200]}"
             break
@@ -378,7 +444,8 @@ def knock(state_dir: Path, now: float, yuki_ask=None) -> str | None:
     """Ask Yuki whether she has something for Lumen. Returns her words, or None."""
     if yuki_ask is None:
         from lumen.yuki import ask as yuki_ask
-    reply = yuki_ask((gift_note(state_dir) if gift_pending(state_dir) else "") + KNOCK_TEXT).strip()
+    notes = (gift_note(state_dir) if gift_pending(state_dir) else "") + (choosing_note(state_dir) if choosing(state_dir) else "")
+    reply = yuki_ask(notes + KNOCK_TEXT).strip()
     if reply.strip(" .!\"'").lower() in ("nothing", "") or len(reply) < 3:
         spend_tokens(state_dir, now, estimate_tokens(KNOCK_TEXT) + estimate_tokens(reply))
         write_json(state_dir / "last-knock.json", {"at": int(now), "answer": "nothing"})
@@ -404,6 +471,7 @@ def maybe(state_dir: Path, now: float, dry_run: bool = False, client=None, yuki_
     from lumen.letters import earnings
 
     earnings(state_dir, now)  # refresh earned ADA, which raises the daily cap
+    ensure_shortlist(state_dir, now)
     if yuki_ask is None and not yuki.signed_in():
         return {"talked": False, "why": "Lumen has no line to Yuki yet (sign-in needed)"}
     if left_today(state_dir, now) < OPEN_RESERVE:
