@@ -1,2 +1,5 @@
 anthropic>=2.22,<3
 mcp>=2.3,<3
+# Lumen's own wallet (keys made on kumo; view-only for now)
+pycardano==0.19.2
+cbor2>=5.6.5,<6

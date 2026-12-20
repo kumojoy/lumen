@@ -87,6 +87,26 @@ shows where she stands.
 
 The full dialog is on the site at `docs/letters/`.
 
+## Her own wallet (`wallet.py`)
+
+Since 2026-12-20 Lumen has a mainnet wallet of her own, a 50 ADA gift from
+Mick with no instructions. Mick makes it once, in his own terminal on kumo:
+`bash ops/install-lumen.sh wallet`. That creates the keys in
+`~/.config/lumen/wallet/` (mode 600, never in the repo, the site or chat),
+shows the 24 recovery words once for a paper backup (saved nowhere), sets
+`LUMEN_WALLET_SEED_ADA=50`, and prints her address. Mick sends the ADA himself.
+
+View-only for now: there is no spending, staking or signing code. Her balance
+is read from mainnet Koios (`LUMEN_WALLET_KOIOS_URL`). The gift doesn't count
+as earnings; the 25 / 100 / 250 earning tiers are now real ADA. Next, with
+Mick's OK on the design: staking. Later, maybe, free rein.
+
+Yuki tells her first. Lumen knows nothing of the wallet until the gift lands.
+Then `talk.py` knocks hourly (8am to 10pm) and slips Yuki a quiet note that it
+has arrived; the next conversation after Yuki gets the note is her chance to
+tell Lumen. From then on Lumen's balance is part of what she knows when she
+talks with Yuki. Her journal and moods don't mention it.
+
 ## Conversations with Yuki (`yuki.py`, `talk.py`)
 
 Since 2026-12-20 Lumen has her own line to Yuki (`yuki.py`, an MCP client of

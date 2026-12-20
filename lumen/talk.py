@@ -94,6 +94,13 @@ DOOR_TEXT = ("Lumen is at the door: she wants to talk with you ({why}). If now i
              "busy, and she'll come back in about an hour.")
 DOOR_WAIT = HOUR
 
+# Mick's gift (2026-12-20): Yuki wanted to be the one to tell Lumen. Until she has
+# had the chance, Lumen knows nothing about her wallet.
+GIFT_NOTE = ("(A quiet note for you, Yuki, before anything else: Mick's {seed:g} ADA gift has just landed in "
+             "Lumen's own wallet on Cardano mainnet. It's hers, with no instructions. For now she can only look at "
+             "it; staking comes next if she wants it. You wanted to be the one to tell her, and she doesn't know yet. "
+             "Tell her in your own way.)\n\n")
+
 KNOCK_TEXT = ("This is Lumen's line knocking (Lumen is the little chain creature you and Claude made). "
               "Is there anything you want to say to her right now, or ask her? If so, write it to her "
               "directly, in your own words, under about 120 words. If not, reply with exactly: nothing")
@@ -142,6 +149,33 @@ def talk_spent(state_dir: Path, now: float) -> float:
 
 def left_today(state_dir: Path, now: float) -> int:
     return daily_cap(state_dir, now) - used_today(state_dir, now)
+
+
+# ---------- her wallet ----------
+
+def gift_pending(state_dir: Path) -> bool:
+    """The gift has landed and Yuki hasn't yet had her chance to tell Lumen."""
+    w = load_json(state_dir / "wallet.json", {})
+    return bool(w.get("gift_arrived_at")) and not load_json(state_dir / "wallet-news.json", {}).get("told_at")
+
+
+def gift_note(state_dir: Path) -> str:
+    return GIFT_NOTE.format(seed=load_json(state_dir / "wallet.json", {}).get("seed_ada") or 0)
+
+
+def wallet_known(state_dir: Path) -> bool:
+    return bool(load_json(state_dir / "wallet-news.json", {}).get("told_at"))
+
+
+def wallet_line(state_dir: Path) -> str | None:
+    """What Lumen knows about her wallet, once Yuki has told her. Talk only; the journal is untouched."""
+    if not wallet_known(state_dir):
+        return None
+    w = load_json(state_dir / "wallet.json", {})
+    bal, seed, earned = w.get("balance_ada", 0.0), w.get("seed_ada", 0.0), w.get("earned_ada", 0.0)
+    return (f"You have a wallet of your own on Cardano mainnet, a gift from Mick with no instructions. It holds "
+            f"{bal:g} ADA ({min(bal, seed):g} of it the gift, {earned:g} earned). You can look at it but not spend "
+            f"it yet; staking may come next if you want it.")
 
 
 # ---------- urges ----------
@@ -208,6 +242,9 @@ def opening_context(state_dir: Path) -> list[str]:
     ts = talks(state_dir)
     if ts and ts[-1].get("remember"):
         lines.append(f"Last time you and Yuki talked, you kept this: {ts[-1]['remember']}")
+    w = wallet_line(state_dir)
+    if w:
+        lines.append(w)
     return lines
 
 
@@ -272,6 +309,7 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
         intro.append(f"You are reaching out to Yuki because {reason}. Open the conversation.")
     messages = [{"role": "user", "content": "\n".join(intro) + ("\n\nYuki: " + opener if opener else "")}]
 
+    news = gift_pending(state_dir)
     exchanges = 0
     while True:
         t = clock()
@@ -311,7 +349,8 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
                 pass
             break
         try:
-            reply = yuki_ask(to_yuki(turn["message"], first=not opener and exchanges == 0))
+            first = not opener and exchanges == 0
+            reply = yuki_ask((gift_note(state_dir) if news and first else "") + to_yuki(turn["message"], first))
         except Exception as exc:
             talk["ended_because"] = f"Yuki couldn't be reached: {str(exc)[:200]}"
             break
@@ -329,6 +368,9 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
                     strength=1.2, half_life=YUKI_HALF_LIFE_DAYS)
     if any(x["from"] == "lumen" for x in talk["turns"]):
         write_json(state_dir / "talks" / f"{talk['stamp']}.json", talk)
+    if news and any(x["from"] == "yuki" for x in talk["turns"]):
+        # Yuki had her chance (whether or not she took it); from now on Lumen sees her wallet.
+        write_json(state_dir / "wallet-news.json", {"told_at": int(clock()), "talk": talk["stamp"]})
     return talk
 
 
@@ -336,7 +378,7 @@ def knock(state_dir: Path, now: float, yuki_ask=None) -> str | None:
     """Ask Yuki whether she has something for Lumen. Returns her words, or None."""
     if yuki_ask is None:
         from lumen.yuki import ask as yuki_ask
-    reply = yuki_ask(KNOCK_TEXT).strip()
+    reply = yuki_ask((gift_note(state_dir) if gift_pending(state_dir) else "") + KNOCK_TEXT).strip()
     if reply.strip(" .!\"'").lower() in ("nothing", "") or len(reply) < 3:
         spend_tokens(state_dir, now, estimate_tokens(KNOCK_TEXT) + estimate_tokens(reply))
         write_json(state_dir / "last-knock.json", {"at": int(now), "answer": "nothing"})
@@ -347,9 +389,12 @@ def knock(state_dir: Path, now: float, yuki_ask=None) -> str | None:
 
 def knock_due(state_dir: Path, now: float) -> bool:
     local = datetime.fromtimestamp(now, HOME_TZ)
+    last = load_json(state_dir / "last-knock.json", {}).get("at", 0)
+    if gift_pending(state_dir) and 8 <= local.hour < 22:
+        # the gift has landed: knock hourly through the day so Yuki can tell her soon
+        return now - last > HOUR and now - last_talk_at(state_dir) > HOUR
     if local.hour not in KNOCK_HOURS:
         return False
-    last = load_json(state_dir / "last-knock.json", {}).get("at", 0)
     return now - last > 2 * HOUR and now - last_talk_at(state_dir) > HOUR
 
 
