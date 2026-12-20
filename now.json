@@ -1,22 +1,22 @@
 {
-  "at": 1797728500,
+  "at": 1797735760,
   "basis": {
-    "longest_quiet_seconds": 123,
+    "longest_quiet_seconds": 88,
     "observations": 4,
-    "tx_per_min": 8.26,
-    "typical_quiet_seconds": 117.5,
+    "tx_per_min": 7.09,
+    "typical_quiet_seconds": 75.0,
     "usual_quiet_seconds": 89.5,
-    "usual_tx_per_min": 6.75
+    "usual_tx_per_min": 6.77
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.135,
-    "energy": 0.55,
-    "unease": 0.396
+    "curiosity": 0.031,
+    "energy": 0.512,
+    "unease": 0.295
   },
-  "mood": "uneasy",
-  "notable": true,
+  "mood": "wary",
+  "notable": false,
   "source": "haiku",
-  "thought": "The chain is busier than it usually is, but the silences between blocks still stretch longer than I like. I keep leaning toward it and then pulling back, not sure yet whether this is something to chase or something to avoid.",
+  "thought": "The chain is a little busier than its usual hum, yet the quiet between blocks still sits wrong with me. I'm leaning in and pulling back at once, and I'd rather wait and see what this is before I decide.",
   "warmth": 0.4
 }
