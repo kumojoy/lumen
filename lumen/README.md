@@ -104,7 +104,7 @@ talk whenever either wants to:
 * **Rules** (Mick and Yuki): 50k tokens a day between them, each message
   under ~500 tokens, 5 to 10 exchanges a conversation. Then the context clears;
   Lumen keeps one memory of it (10-day fade) and the next conversation starts
-  from that. Sonnet 5.5, monthly cap $6 (`LUMEN_TALK_MONTHLY_CAP_USD`).
+  from that. Sonnet 5.5; no dollar cap unless `LUMEN_TALK_MONTHLY_CAP_USD` is set (a full 50k day is about 20 cents).
   Earned ADA adds tokens: 25 / 100 / 250 tADA earned gives +25k / +50k / +100k.
 * Every conversation is saved to `talks/` and published to `lumen-data`; the
   site's [Lumen and Yuki](../docs/letters/) page shows all of it.

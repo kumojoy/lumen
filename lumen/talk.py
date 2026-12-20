@@ -51,7 +51,9 @@ MODEL = "claude-sonnet-5-5"
 PRICE_IN, PRICE_OUT = 2.00, 10.00  # USD per million tokens, Claude Sonnet 5.5
 HOME_TZ = ZoneInfo(os.environ.get("LUMEN_TZ", "America/Boise"))
 DAILY_TOKENS = int(os.environ.get("LUMEN_TALK_DAILY_TOKENS", "50000"))
-MONTHLY_CAP_USD = float(os.environ.get("LUMEN_TALK_MONTHLY_CAP_USD", "6.00"))
+# No dollar cap by default (Mick, 2026-12-20): the daily token limit is the limit.
+# Set LUMEN_TALK_MONTHLY_CAP_USD to add one.
+MONTHLY_CAP_USD = float(os.environ.get("LUMEN_TALK_MONTHLY_CAP_USD", "inf"))
 HOUR = 3600
 
 MIN_EXCHANGES, MAX_EXCHANGES = 5, 10
@@ -389,7 +391,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "budget":
         print(json.dumps({"today": day_key(now), "used": used_today(STATE_DIR, now),
                           "cap": daily_cap(STATE_DIR, now), "month_usd": talk_spent(STATE_DIR, now),
-                          "month_cap_usd": MONTHLY_CAP_USD}, indent=2))
+                          "month_cap_usd": None if MONTHLY_CAP_USD == float("inf") else MONTHLY_CAP_USD}, indent=2))
         return 0
     _lock = locked(STATE_DIR)
     if args.cmd == "maybe":
