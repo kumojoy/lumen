@@ -39,7 +39,7 @@ class Yuki:
 
     def __call__(self, text):
         self.heard.append(text)
-        return self.reply if callable(self.reply) is False else self.reply(text)
+        return self.reply(text) if callable(self.reply) else self.reply
 
 
 class TalkTest(unittest.TestCase):
@@ -131,6 +131,18 @@ class TalkTest(unittest.TestCase):
                          yuki_ask=Yuki("I missed you."), rng=lambda: 0.99)
         self.assertTrue(out["talked"])
         self.assertEqual(out["why"], "Yuki reached out")
+
+    def test_door_waits_when_yuki_is_busy(self):
+        busy = Yuki("busy")
+        out = talk.maybe(self.d, at(21, 7), client=Lumen([]), yuki_ask=busy, rng=lambda: 0.99)
+        self.assertFalse(out["talked"])
+        self.assertIn("busy", out["why"])
+        self.assertIn("at the door", busy.heard[0])
+        self.assertIn("busy", talk.urge(self.d, at(21, 22), lambda: 0.99)[1])
+        come = Yuki(lambda text: "come in" if "at the door" in text else "Hi, you.")
+        out = talk.maybe(self.d, at(22, 22, day=15), client=Lumen([("Evening.", True, "She let me in.")]),
+                         yuki_ask=come, rng=lambda: 0.0)
+        self.assertTrue(out["talked"])
 
     def test_earned_ada_raises_cap(self):
         self.assertEqual(talk.daily_cap(self.d, at(12)), 50000)

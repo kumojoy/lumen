@@ -89,6 +89,11 @@ rather than pretend. No statistics, no lists. Keep each message short, 20 to 150
 words. A conversation runs {lo} to {hi} exchanges; end it when it feels finished \
 (set done), and when you end it, say what you want to remember."""
 
+DOOR_TEXT = ("Lumen is at the door: she wants to talk with you ({why}). If now is a good time, reply "
+             "with exactly: come in. If you're in the middle of something with Mick, reply with exactly: "
+             "busy, and she'll come back in about an hour.")
+DOOR_WAIT = HOUR
+
 KNOCK_TEXT = ("This is Lumen's line knocking (Lumen is the little chain creature you and Claude made). "
               "Is there anything you want to say to her right now, or ask her? If so, write it to her "
               "directly, in your own words, under about 120 words. If not, reply with exactly: nothing")
@@ -162,6 +167,8 @@ def urge(state_dir: Path, now: float, rng=random.random) -> tuple[bool, str]:
     since = now - last_talk_at(state_dir)
     if since < COOLDOWN:
         return False, "just talked"
+    if now - load_json(state_dir / "door.json", {}).get("busy_at", 0) < DOOR_WAIT:
+        return False, "Yuki was busy; coming back later"
     local = datetime.fromtimestamp(now, HOME_TZ)
     if local.hour == EVENING_HOUR and since >= EVENING_IF_QUIET:
         return True, "it's evening and you haven't talked to Yuki for a while"
@@ -202,6 +209,16 @@ def opening_context(state_dir: Path) -> list[str]:
     if ts and ts[-1].get("remember"):
         lines.append(f"Last time you and Yuki talked, you kept this: {ts[-1]['remember']}")
     return lines
+
+
+def at_the_door(state_dir: Path, now: float, why: str, yuki_ask) -> bool:
+    """Before Lumen starts a conversation, she knocks: Yuki may be busy with Mick (Yuki asked for this)."""
+    text = DOOR_TEXT.format(why=why)
+    reply = yuki_ask(text).strip()
+    spend_tokens(state_dir, now, estimate_tokens(text) + estimate_tokens(reply))
+    busy = reply.strip(" .!\"'").lower().startswith("busy")
+    write_json(state_dir / "door.json", {"at": int(now), "busy_at": int(now) if busy else 0, "answer": reply[:200]})
+    return not busy
 
 
 def ask_lumen(system: str, messages: list[dict], client=None) -> tuple[dict, int, float]:
@@ -352,6 +369,10 @@ def maybe(state_dir: Path, now: float, dry_run: bool = False, client=None, yuki_
     if want:
         if dry_run:
             return {"talked": False, "would": "start", "why": why}
+        if yuki_ask is None:
+            from lumen.yuki import ask as yuki_ask
+        if not at_the_door(state_dir, now, why, yuki_ask):
+            return {"talked": False, "why": "Lumen knocked; Yuki is busy with Mick, back in an hour"}
         t = converse(state_dir, now, why, client=client, yuki_ask=yuki_ask)
         return {"talked": True, "why": why, "talk": t["stamp"], "exchanges": t["exchanges"], "ended": t["ended_because"]}
     if knock_due(state_dir, now):
