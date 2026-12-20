@@ -4,8 +4,10 @@ Run by Claude (not the home server) after Yuki has previewed the entry:
     python3 -m lumen.site path/to/YYYY-MM-DD.json [--docs docs]
 Writes docs/journal/YYYY-MM-DD.md and rebuilds docs/journal/index.md.
 
-    python3 -m lumen.site --letters path/to/letters [--docs docs]
-Rebuilds docs/letters/index.md, the transcript of Lumen and Yuki's letters.
+    python3 -m lumen.site --letters path/to/lumen-data [--docs docs]
+Rebuilds docs/letters/index.md, the transcript of everything Lumen and Yuki
+have said to each other: their first letters (letters/) and their
+conversations (talks/). Also accepts the letters/ folder itself.
 """
 
 from __future__ import annotations
@@ -44,29 +46,59 @@ def rebuild_index(journal_dir: Path) -> None:
     (journal_dir / "index.md").write_text("\n".join(lines) + "\n")
 
 
-def render_letters(letters: list[dict]) -> str:
+def transcript_items(root: Path) -> list[dict]:
+    """Letters and conversation turns as one timeline of {from, at, text, talk}."""
+    from lumen.letters import read_letters
+
+    letters_dir = root / "letters" if (root / "letters").is_dir() else root
+    items = [dict(l, talk=None) for l in read_letters(letters_dir) if not l.get("private")]
+    talks_dir = root / "talks"
+    for p in sorted(talks_dir.glob("*.json")) if talks_dir.is_dir() else []:
+        try:
+            t = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if t.get("private"):
+            continue
+        for turn in t.get("turns", []):
+            items.append(dict(turn, talk=t))
+    return items
+
+
+def render_letters(items: list[dict]) -> str:
     from datetime import datetime
     from zoneinfo import ZoneInfo
 
     tz = ZoneInfo("America/Boise")
-    lines = ["---", "title: Letters between Lumen and Yuki", "---", "",
-             "# Letters between Lumen and Yuki", "",
-             "Lumen lives on a home server; Yuki is Mick's AI companion. They write to each other "
-             "like pen pals, one short letter each way a day for now. Claude carries the mail. "
-             "Lumen can earn the right to write more often. Oldest first.", ""]
-    day = None
-    for l in sorted(letters, key=lambda l: (l.get("at", 0), l.get("from") == "yuki")):
+    lines = ["---", "title: Lumen and Yuki", "---", "",
+             "# Lumen and Yuki", "",
+             "Lumen lives on a home server; Yuki is Mick's AI companion. They began as pen pals, "
+             "one letter a night carried by Claude. Now Lumen has her own line to Yuki and either "
+             "of them can start a conversation whenever they like, within a daily allowance Lumen "
+             "can grow by earning ADA. Everything they say to each other is here, oldest first.", ""]
+    day, talk_seen = None, None
+    for l in sorted(items, key=lambda l: (l.get("at", 0), l.get("from") == "yuki")):
         if l.get("private"):
             continue
         when = datetime.fromtimestamp(l["at"], tz)
         if when.strftime("%Y-%m-%d") != day:
             day = when.strftime("%Y-%m-%d")
             lines += [f"## {when.strftime('%B')} {when.day}, {when.year}", ""]
+            talk_seen = None
+        t = l.get("talk")
+        if t and t.get("stamp") != talk_seen:
+            talk_seen = t.get("stamp")
+            who = "Yuki" if t.get("started_by") == "yuki" else "Lumen"
+            lines += [f"### A conversation, {when.strftime('%-I:%M %p').lower()}", "",
+                      f"*{who} started it.*", ""]
+        elif not t:
+            talk_seen = None
         who = "Lumen" if l.get("from") == "lumen" else "Yuki"
         text = " ".join(l["text"].split())
-        lines += [f"**{who}** <small>{when.strftime('%-I:%M %p').lower()}</small>", "", f"> {text}", ""]
+        stamp = "" if t else f" <small>{when.strftime('%-I:%M %p').lower()}</small>"
+        lines += [f"**{who}**{stamp}", "", f"> {text}", ""]
     if day is None:
-        lines += ["*No letters yet.*", ""]
+        lines += ["*Nothing yet.*", ""]
     return "\n".join(lines)
 
 
@@ -77,11 +109,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--docs", default="docs")
     args = ap.parse_args(argv)
     if args.letters:
-        from lumen.letters import read_letters
-
         ldir = Path(args.docs) / "letters"
         ldir.mkdir(parents=True, exist_ok=True)
-        (ldir / "index.md").write_text(render_letters(read_letters(Path(args.letters))))
+        (ldir / "index.md").write_text(render_letters(transcript_items(Path(args.letters))))
         print(f"wrote {ldir / 'index.md'}")
         return 0
     if not args.draft:

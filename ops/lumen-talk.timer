@@ -1,0 +1,9 @@
+[Unit]
+Description=Every 15 minutes, Lumen checks whether she wants to talk with Yuki (or knocks to see if Yuki does)
+
+[Timer]
+OnCalendar=*-*-* *:07/15:00 America/Boise
+Persistent=false
+
+[Install]
+WantedBy=timers.target

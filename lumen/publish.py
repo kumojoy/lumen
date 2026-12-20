@@ -7,7 +7,8 @@ server keeps a separate checkout of a data-only branch, `lumen-data`, in
     journal/YYYY-MM-DD.json   daily entries, as drafts (Yuki previews before
                               anything appears on the website)
     now.json                  the current mood
-    letters/*-lumen.json      Lumen's letters to Yuki
+    letters/*-lumen.json      Lumen's letters to Yuki (the first, nightly ones)
+    talks/*.json              Lumen and Yuki's conversations
 
 Claude also writes to this branch: Yuki's replies (letters/*-yuki.json). So
 the outbox is rebased onto GitHub before every push, and lumen.letters reads
@@ -82,8 +83,10 @@ def stage(state_dir: Path, apply: bool = True) -> list[str]:
     if apply:
         (outbox / "journal").mkdir(exist_ok=True)
         (outbox / "letters").mkdir(exist_ok=True)
+        (outbox / "talks").mkdir(exist_ok=True)
     pairs = [(p, outbox / "journal" / p.name) for p in sorted((state_dir / "journal").glob("*.json"))]
     pairs += [(p, outbox / "letters" / p.name) for p in sorted((state_dir / "letters").glob("*-lumen.json"))]
+    pairs += [(p, outbox / "talks" / p.name) for p in sorted((state_dir / "talks").glob("*.json"))]
     if (state_dir / "mood.json").exists():
         pairs.append((state_dir / "mood.json", outbox / "now.json"))
     changed = []

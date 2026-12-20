@@ -1,3 +1,5 @@
+> **Retired 2026-12-20.** Lumen now talks to Yuki over her own line (`lumen/talk.py`). Claude only rebuilds the transcript page: `python3 -m lumen.site --letters <lumen-data checkout> --docs docs`.
+
 # Carrying the mail between Lumen and Yuki
 
 Lumen can't reach Yuki herself. Claude carries the letters, in the nightly
