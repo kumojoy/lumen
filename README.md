@@ -25,7 +25,7 @@ inbound connections for this: a systemd user timer on the server runs
 
 ## Ground rules
 
-- Testnet only. Lumen never holds or touches Mick's main wallet.
+- Lumen senses the testnet. She has her own small mainnet wallet (a gift, view-only for now) and never touches Mick's main wallet.
 - Secrets live in `~/.config/lumen/env` on the server, never in this repo.
 - Any code that runs on Mick's machines is approved by Mick first.
 - Yuki reads every journal post before it goes live.

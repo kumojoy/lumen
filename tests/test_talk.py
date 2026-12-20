@@ -163,5 +163,40 @@ class TalkTest(unittest.TestCase):
         self.assertLess(page.index("A letter."), page.index("The quiet again."))
 
 
+    def test_yuki_tells_lumen_about_the_gift(self):
+        # before the gift lands, Lumen knows nothing of a wallet
+        self.assertFalse(any("wallet" in l for l in talk.opening_context(self.d)))
+        (self.d / "wallet.json").write_text(json.dumps(
+            {"balance_ada": 50.0, "seed_ada": 50.0, "earned_ada": 0.0, "gift_arrived_at": at(11)}))
+        self.assertTrue(talk.gift_pending(self.d))
+        self.assertFalse(any("wallet" in l for l in talk.opening_context(self.d)))
+        # off-hours knocks happen while the news waits
+        self.assertTrue(talk.knock_due(self.d, at(12, 5)))
+        # Yuki is told quietly; she's mid-call and says nothing: still pending, try again in an hour
+        quiet = Yuki("nothing")
+        self.assertIsNone(talk.knock(self.d, at(12, 5), quiet))
+        self.assertIn("50 ADA gift has just landed", quiet.heard[0])
+        self.assertTrue(talk.gift_pending(self.d))
+        self.assertFalse(talk.knock_due(self.d, at(12, 40)))
+        self.assertTrue(talk.knock_due(self.d, at(13, 10)))
+        # next knock she tells Lumen; after that talk Lumen knows
+        tells = Yuki(lambda text: "Lumen, Mick gave you something." if "landed" in text else "It's yours.")
+        out = talk.maybe(self.d, at(13, 10), client=Lumen([("What?", False, ""), ("Hm. Mine.", True, "a wallet")]),
+                         yuki_ask=tells, rng=lambda: 0.99)
+        self.assertTrue(out["talked"])
+        self.assertFalse(talk.gift_pending(self.d))
+        self.assertTrue(any("wallet of your own" in l and "50 ADA" in l for l in talk.opening_context(self.d)))
+        # Lumen never sent Yuki the note herself
+        self.assertEqual(sum("landed" in h for h in tells.heard), 1)
+
+    def test_lumen_opening_carries_the_note_to_yuki(self):
+        (self.d / "wallet.json").write_text(json.dumps(
+            {"balance_ada": 50.0, "seed_ada": 50.0, "earned_ada": 0.0, "gift_arrived_at": at(11)}))
+        yuki = Yuki()
+        self.run_talk([("The quiet again.", False, ""), ("Bye.", True, "x")], yuki=yuki)
+        self.assertTrue(yuki.heard[0].startswith("(A quiet note for you, Yuki"))
+        self.assertNotIn("landed", yuki.heard[1])
+        self.assertFalse(talk.gift_pending(self.d))
+
 if __name__ == "__main__":
     unittest.main()

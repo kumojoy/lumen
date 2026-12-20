@@ -116,6 +116,29 @@ class LettersTest(unittest.TestCase):
             self.assertEqual(info["letters_a_day"], 3)  # keeps the last good reading
             self.assertIn("stale", info)
 
+    def test_mainnet_wallet_and_gift(self):
+        self.assertTrue(letters.koios_for("addr1qxyz").startswith("https://api.koios.rest"))
+        self.assertEqual(letters.koios_for("addr_test1xyz"), letters.KOIOS_URL)
+        with mock.patch.dict(os.environ, {"LUMEN_WALLET_ADDR": "addr1qxyz", "LUMEN_WALLET_SEED_ADA": "50"}):
+            info = letters.earnings(self.d, NOW, fetch=lambda a: 2.0)  # Mick's test send
+            self.assertIsNone(info["gift_arrived_at"])
+            info = letters.earnings(self.d, NOW + 60, fetch=lambda a: 50.0)
+            self.assertEqual(info["gift_arrived_at"], int(NOW + 60))
+            self.assertEqual(info["earned_ada"], 0.0)  # a gift isn't earnings
+            info = letters.earnings(self.d, NOW + 120, fetch=lambda a: 53.0)
+            self.assertEqual(info["gift_arrived_at"], int(NOW + 60))
+            self.assertEqual(info["earned_ada"], 3.0)
+
+    def test_wallet_file_used_when_env_unset(self):
+        from lumen import wallet
+        (self.d / "w").mkdir()
+        (self.d / "w" / "address").write_text("addr1qfromkumo\n")
+        env = {k: v for k, v in os.environ.items() if k != "LUMEN_WALLET_ADDR"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(wallet, "WALLET_DIR", self.d / "w"), \
+                mock.patch("lumen.wallet.address", lambda: "addr1qfromkumo"):
+            info = letters.earnings(self.d, NOW, fetch=lambda a: 50.0)
+            self.assertEqual(info["wallet"], "addr1qfromkumo")
+
     def test_two_a_day_when_earned(self):
         with mock.patch.dict(os.environ, {"LUMEN_WALLET_ADDR": "addr_test1xyz"}):
             for t in (NOW, NOW + 12 * 3600):

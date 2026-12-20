@@ -89,11 +89,20 @@ def allowance_for(earned_ada: float) -> int:
     return max(n for floor, n in TIERS if earned_ada >= floor)
 
 
+# Lumen senses Preprod, but her own wallet is on mainnet (Mick's gift, 2026-12-20).
+MAINNET_KOIOS_URL = os.environ.get("LUMEN_WALLET_KOIOS_URL", "https://api.koios.rest/api/v1")
+
+
+def koios_for(addr: str) -> str:
+    """Mainnet addresses start addr1; testnet ones addr_test1."""
+    return MAINNET_KOIOS_URL if addr.startswith("addr1") else KOIOS_URL
+
+
 def fetch_balance_ada(addr: str, timeout: float = 20.0) -> float:
     import urllib.request
 
     req = urllib.request.Request(
-        f"{KOIOS_URL}/address_info",
+        f"{koios_for(addr)}/address_info",
         data=json.dumps({"_addresses": [addr]}).encode(),
         headers={"Accept": "application/json", "Content-Type": "application/json", "User-Agent": USER_AGENT},
     )
@@ -104,7 +113,11 @@ def fetch_balance_ada(addr: str, timeout: float = 20.0) -> float:
 
 def earnings(state_dir: Path, now: float, fetch=fetch_balance_ada) -> dict:
     """Lumen's earned ADA and the letters a day it buys. Remembers the last good reading."""
-    addr = os.environ.get("LUMEN_WALLET_ADDR", "").strip()
+    addr = os.environ.get("LUMEN_WALLET_ADDR")
+    if addr is None:  # not set: use the wallet made on kumo, if there is one
+        from lumen.wallet import address
+        addr = address() or ""
+    addr = addr.strip()
     seed = float(os.environ.get("LUMEN_WALLET_SEED_ADA", "0") or 0)
     path = state_dir / "wallet.json"
     last = load_json(path, {})
@@ -114,7 +127,9 @@ def earnings(state_dir: Path, now: float, fetch=fetch_balance_ada) -> dict:
         try:
             bal = fetch(addr)
             info = {"wallet": addr, "balance_ada": round(bal, 6), "earned_ada": round(max(0.0, bal - seed), 6),
-                    "checked_at": int(now)}
+                    "seed_ada": seed, "checked_at": int(now)}
+            # The moment the gift lands. Yuki tells Lumen about it (lumen.talk), not the other way round.
+            info["gift_arrived_at"] = last.get("gift_arrived_at") or (int(now) if seed > 0 and bal >= seed else None)
             write_json(path, info)
         except Exception as exc:  # Koios down: keep the last reading
             info = dict(last or {"wallet": addr, "balance_ada": 0.0, "earned_ada": 0.0}, stale=str(exc)[:200])

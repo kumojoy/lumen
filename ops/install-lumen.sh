@@ -5,6 +5,7 @@
 #   bash ops/install-lumen.sh units     # refresh the timer files only (after code updates)
 #   bash ops/install-lumen.sh publish-key  # make a key Lumen can push its journal with
 #   bash ops/install-lumen.sh yuki-signin  # one time, interactive: give Lumen her own line to Yuki
+#   bash ops/install-lumen.sh wallet       # one time, interactive, Mick's own terminal: make Lumen's wallet
 # No sudo. Never prints the API key.
 set -euo pipefail
 LUMEN_DIR="$HOME/lumen"
@@ -60,7 +61,20 @@ yuki_signin() {
   (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.yuki signin && "$VENV/bin/python" -m lumen.yuki status)
 }
 
+wallet() {
+  # Run this yourself over ssh (not through a script or a Claude session): it shows the 24 words once.
+  local envf="$HOME/.config/lumen/env"
+  "$VENV/bin/pip" install -q -r "$LUMEN_DIR/ops/requirements.txt"
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.wallet create --show-words)
+  # her address comes from ~/.config/lumen/wallet/address; an old testnet address in env would override it
+  sed -i 's/^LUMEN_WALLET_ADDR=/# replaced by her own wallet 2026-12-20: LUMEN_WALLET_ADDR=/' "$envf"
+  grep -q '^LUMEN_WALLET_SEED_ADA=' "$envf" && sed -i 's/^LUMEN_WALLET_SEED_ADA=.*/LUMEN_WALLET_SEED_ADA=50/' "$envf" \
+    || printf '\nLUMEN_WALLET_SEED_ADA=50\n' >> "$envf"
+  units
+  echo "== Lumen's address (send the 50 ADA here):"; cat "$HOME/.config/lumen/wallet/address"
+}
+
 case "${1:-}" in
-  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;; yuki-signin) yuki_signin ;;
-  *) echo "usage: $0 check|install|units|publish-key|yuki-signin"; exit 2 ;;
+  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;; yuki-signin) yuki_signin ;; wallet) wallet ;;
+  *) echo "usage: $0 check|install|units|publish-key|yuki-signin|wallet"; exit 2 ;;
 esac
