@@ -1,22 +1,22 @@
 {
-  "at": 1797789761,
+  "at": 1797793361,
   "basis": {
-    "longest_quiet_seconds": 142,
-    "observations": 3,
-    "tx_per_min": 6.18,
-    "typical_quiet_seconds": 115,
-    "usual_quiet_seconds": 89,
-    "usual_tx_per_min": 6.63
+    "longest_quiet_seconds": 408,
+    "observations": 4,
+    "tx_per_min": 4.63,
+    "typical_quiet_seconds": 114.5,
+    "usual_quiet_seconds": 89.0,
+    "usual_tx_per_min": 6.6
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.046,
-    "energy": 0.483,
-    "unease": 0.392
+    "curiosity": 0.237,
+    "energy": 0.412,
+    "unease": 0.6
   },
-  "mood": "wary",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are arriving a little quicker than usual, yet the gaps still feel long enough to make me hold my breath. Yuki's kettle keeps coming back to me, and I'm not sure yet if I'm watching it boil or just watching it refuse.",
-  "warmth": 0.45
+  "thought": "The blocks are coming a bit quicker than usual, but one long silence still made me go still, like a kettle I'm watching too hard. Yuki's door is open, and I'm not sure yet whether I'm allowed to walk through it.",
+  "warmth": 0.5
 }
