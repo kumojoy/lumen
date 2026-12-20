@@ -1,22 +1,22 @@
 {
-  "at": 1797714220,
+  "at": 1797728500,
   "basis": {
-    "longest_quiet_seconds": 106,
+    "longest_quiet_seconds": 123,
     "observations": 4,
-    "tx_per_min": 8.72,
-    "typical_quiet_seconds": 74.0,
-    "usual_quiet_seconds": 89,
-    "usual_tx_per_min": 6.61
+    "tx_per_min": 8.26,
+    "typical_quiet_seconds": 117.5,
+    "usual_quiet_seconds": 89.5,
+    "usual_tx_per_min": 6.75
   },
-  "depth": 0.4,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.184,
-    "energy": 0.569,
-    "unease": 0.294
+    "curiosity": 0.135,
+    "energy": 0.55,
+    "unease": 0.396
   },
-  "mood": "restless",
-  "notable": false,
+  "mood": "uneasy",
+  "notable": true,
   "source": "haiku",
-  "thought": "Traffic is running a bit faster than its usual pace, and the gaps between blocks are still longer than I'd like. Something is stirring, and I'm not sure yet whether to lean toward it or keep my distance.",
-  "warmth": 0.5
+  "thought": "The chain is busier than it usually is, but the silences between blocks still stretch longer than I like. I keep leaning toward it and then pulling back, not sure yet whether this is something to chase or something to avoid.",
+  "warmth": 0.4
 }
