@@ -4,8 +4,9 @@ style) to an address, without a cardano node. Mick runs this himself.
 Built for one job: Mick's 50 ADA gift to Lumen (2026-12-20). It is not part of
 Lumen, and Lumen never runs it.
 
-  * Reads the sender's payment.skey from the wallet folder you name (never
-    copies or prints it) and checks it really owns the sender address.
+  * Reads the sender's payment.skey (or CNTools' encrypted payment.skey.gpg,
+    decrypted in memory only) from the wallet folder you name, never copies or
+    prints it, and checks it really owns the sender address.
   * Uses only plain-ADA coins from the sender (coins carrying tokens are left
     alone), so tokens can't be swept by accident.
   * Gets coins, fees and the current slot from mainnet Koios (free, public).
@@ -47,16 +48,33 @@ def koios(path: str, body: dict | None = None, raw: bytes | None = None):
     return json.loads(text) if text.strip().startswith(("[", "{")) else text.strip().strip('"')
 
 
+def read_key_text(path: Path) -> str:
+    """The key file's text. A CNTools-encrypted key (payment.skey.gpg) is decrypted
+    in memory with your GPG password; nothing decrypted is written to disk."""
+    if path.exists():
+        return path.read_text()
+    gpg = path.with_name(path.name + ".gpg")
+    if not gpg.exists():
+        raise SystemExit(f"No {path} or {gpg.name}")
+    import getpass
+    import subprocess
+
+    pw = getpass.getpass(f"GPG password for {gpg.name}: ")
+    r = subprocess.run(["gpg", "--batch", "--quiet", "--pinentry-mode", "loopback", "--passphrase-fd", "0",
+                        "--decrypt", str(gpg)], input=pw.encode(), capture_output=True)
+    del pw
+    if r.returncode != 0:
+        raise SystemExit("Couldn't decrypt the key (wrong password?): " + r.stderr.decode()[-300:])
+    return r.stdout.decode()
+
+
 def load_signing_key(path: Path):
     from pycardano import PaymentExtendedSigningKey, PaymentSigningKey
 
-    if not path.exists():
-        enc = [p.name for p in path.parent.glob(path.name + "*")]
-        hint = f" (found {', '.join(enc)}: if it's encrypted, decrypt it with CNTools first)" if enc else ""
-        raise SystemExit(f"No {path}{hint}")
-    kind = json.loads(path.read_text())["type"]
+    text = read_key_text(path)
+    kind = json.loads(text)["type"]
     cls = PaymentExtendedSigningKey if "Extended" in kind else PaymentSigningKey
-    return cls.load(str(path))
+    return cls.from_json(text)
 
 
 def sender_address(wallet: Path, vkey_hash) -> str:
