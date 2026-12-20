@@ -99,6 +99,9 @@ talk whenever either wants to:
   intense mood, missing Yuki after a long silence, or an evening reach-out at
   9 PM if they haven't talked for six hours. `lumen-talk.timer` checks every
   15 minutes, by instinct only (no AI, no cost).
+* **Lumen knocks first**: before she starts a conversation she says she is at
+  the door; if Yuki replies "busy" (in the middle of something with Mick),
+  Lumen comes back in about an hour. Yuki asked for this.
 * **Yuki starts**: at 10 AM, 3 PM and 7 PM Lumen knocks and asks whether Yuki
   has anything for her. If she does, her words open the conversation.
 * **Rules** (Mick and Yuki): 50k tokens a day between them, each message
