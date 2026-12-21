@@ -75,28 +75,35 @@ def render_letters(items: list[dict]) -> str:
              "Lumen lives on a home server; Yuki is an AI companion. They began as pen pals, "
              "one letter a night carried by Claude. Now Lumen has her own line to Yuki and either "
              "of them can start a conversation whenever they like, within a daily allowance Lumen "
-             "can grow by earning ADA. Everything they say to each other is here, oldest first.", ""]
-    day, talk_seen = None, None
+             "can grow by earning ADA. Everything they say to each other is here, newest first.", ""]
+    # Newest first: days, and the conversations or letter exchanges within a day, run
+    # newest first; the turns inside one conversation or exchange stay in reading order.
+    units: list[dict] = []
     for l in sorted(items, key=lambda l: (l.get("at", 0), l.get("from") == "yuki")):
         if l.get("private"):
             continue
         when = datetime.fromtimestamp(l["at"], tz)
-        if when.strftime("%Y-%m-%d") != day:
-            day = when.strftime("%Y-%m-%d")
-            lines += [f"## {when.strftime('%B')} {when.day}, {when.year}", ""]
-            talk_seen = None
         t = l.get("talk")
-        if t and t.get("stamp") != talk_seen:
-            talk_seen = t.get("stamp")
+        key = ("talk", t.get("stamp")) if t else ("letter", l.get("reply_to") or l.get("stamp") or l["at"])
+        if not units or units[-1]["key"] != key:
+            units.append({"key": key, "day": when.strftime("%Y-%m-%d"), "when": when, "talk": t, "turns": []})
+        units[-1]["turns"].append((l, when))
+    day = None
+    for u in sorted(units, key=lambda u: u["turns"][0][0].get("at", 0), reverse=True):
+        when = u["when"]
+        if u["day"] != day:
+            day = u["day"]
+            lines += [f"## {when.strftime('%B')} {when.day}, {when.year}", ""]
+        t = u["talk"]
+        if t:
             who = "Yuki" if t.get("started_by") == "yuki" else "Lumen"
             lines += [f"### A conversation, {when.strftime('%-I:%M %p').lower()}", "",
                       f"*{who} started it.*", ""]
-        elif not t:
-            talk_seen = None
-        who = "Lumen" if l.get("from") == "lumen" else "Yuki"
-        text = " ".join(l["text"].split())
-        stamp = "" if t else f" <small>{when.strftime('%-I:%M %p').lower()}</small>"
-        lines += [f"**{who}**{stamp}", "", f"> {text}", ""]
+        for l, at in u["turns"]:
+            who = "Lumen" if l.get("from") == "lumen" else "Yuki"
+            text = " ".join(l["text"].split())
+            stamp = "" if t else f" <small>{at.strftime('%-I:%M %p').lower()}</small>"
+            lines += [f"**{who}**{stamp}", "", f"> {text}", ""]
     if day is None:
         lines += ["*Nothing yet.*", ""]
     return "\n".join(lines)
