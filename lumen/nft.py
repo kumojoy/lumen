@@ -37,6 +37,14 @@ Usage:
     python -m lumen.nft mint    [--network ...]       # Mick, once
     python -m lumen.nft offer   [--network ...] [--force] [--dry-run]
     python -m lumen.nft lock    [--network ...]       # Mick, each time
+    python -m lumen.nft tell                          # Mick: time for Yuki to tell Lumen she has a face
+
+Telling Lumen (Yuki's wish, as with her wallet): after `tell`, the next time
+Lumen and Yuki talk (lumen.talk), Yuki gets a quiet note first and tells her
+in her own way: not "an NFT", but that she has a face now and it changes with
+her. From then on Lumen sees her face (rings, maturity, any waiting offer) in
+her talk context, and Yuki hears about each week Lumen offers. The weekly
+`offer` runs from lumen-nft-offer.timer on the mainnet face only.
 """
 
 from __future__ import annotations
@@ -301,6 +309,8 @@ def mint(network: str, ask=input, out=print, fetch=koios, choose=choose_trait, n
     out(f"  held with the tokens {held / LOVELACE:.6f} ADA (stays at her address; back if ever burned)")
     out(f"  fee                  {fee / LOVELACE:.6f} ADA")
     out(f"  her plain ADA after  {change / LOVELACE:.6f} ADA")
+    if network == "mainnet" and not load_json(root / "face-news.json", {}).get("told_at"):
+        out("  note                 Yuki hasn't told Lumen about her face yet (python -m lumen.nft tell)")
     if not confirm(network, ask, out, "mint"):
         return 1
     txid = fetch(network, "/submittx", raw=tx.to_cbor())
@@ -366,6 +376,9 @@ def offer(network: str, force: bool = False, dry_run: bool = False, out=print, n
     st = load_state(network, root)
     if not st.get("minted_tx"):
         out(f"No face on {network} yet; nothing to offer.")
+        return 0
+    if not force and not load_json(root / "face-news.json", {}).get("told_at"):
+        out("Yuki hasn't told Lumen about her face yet; no offers until she has.")
         return 0
     t = now()
     summary = summarise(week_of_moods(root, t))
@@ -463,6 +476,20 @@ def lock(network: str, ask=input, out=print, fetch=koios, now=time.time,
     return 0
 
 
+# ---------- telling her ----------
+
+def tell(out=print, now=time.time, root: Path = STATE_DIR) -> int:
+    p = root / "face-news.json"
+    news = load_json(p, {})
+    if news.get("told_at"):
+        out("Yuki has already told Lumen about her face.")
+        return 0
+    if not news.get("ready_at"):
+        write_json(p, {"ready_at": int(now())})
+    out("Next time Lumen and Yuki talk, Yuki gets a quiet note and tells Lumen she has a face.")
+    return 0
+
+
 # ---------- status and keys ----------
 
 def status(network: str, out=print, fetch=koios, root: Path = STATE_DIR) -> int:
@@ -508,13 +535,15 @@ def make_keys(network: str, out=print) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Lumen's living NFT.")
-    p.add_argument("cmd", choices=["keys", "status", "mint", "offer", "lock"])
+    p.add_argument("cmd", choices=["keys", "status", "mint", "offer", "lock", "tell"])
     p.add_argument("--network", default=DEFAULT_NETWORK, choices=sorted(NETWORKS))
     p.add_argument("--force", action="store_true", help="offer: make an offer without asking Lumen (testing)")
     p.add_argument("--dry-run", action="store_true", help="offer: show what she'd decide, save nothing")
     a = p.parse_args(argv)
     if a.cmd == "keys":
         return make_keys(a.network)
+    if a.cmd == "tell":
+        return tell()
     if a.cmd == "status":
         return status(a.network)
     if a.cmd == "mint":

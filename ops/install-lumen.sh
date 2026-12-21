@@ -30,10 +30,10 @@ units() {
   "$VENV/bin/pip" install -q -r "$LUMEN_DIR/ops/requirements.txt"
   (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)')
   mkdir -p "$UNITS"
-  for u in pull senses mood journal letters talk; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
+  for u in pull senses mood journal letters talk nft-offer; do cp "$LUMEN_DIR/ops/lumen-$u.service" "$LUMEN_DIR/ops/lumen-$u.timer" "$UNITS/"; done
   systemctl --user daemon-reload
   systemctl --user restart lumen-pull.timer
-  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer lumen-talk.timer
+  systemctl --user enable --now lumen-senses.timer lumen-mood.timer lumen-journal.timer lumen-talk.timer lumen-nft-offer.timer
   # conversations replace the nightly letter (2026-12-20)
   systemctl --user disable --now lumen-letters.timer 2>/dev/null || true
   systemctl --user list-timers 'lumen-*' --no-pager

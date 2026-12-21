@@ -198,6 +198,44 @@ class TalkTest(unittest.TestCase):
         self.assertNotIn("landed", yuki.heard[1])
         self.assertFalse(talk.gift_pending(self.d))
 
+    def test_yuki_tells_lumen_about_her_face(self):
+        from lumen import nft
+        self.assertFalse(any("face" in l for l in talk.opening_context(self.d)))
+        nft.tell(out=lambda *_: None, now=lambda: at(10), root=self.d)
+        self.assertTrue(talk.face_pending(self.d))
+        self.assertFalse(any("face" in l for l in talk.opening_context(self.d)))
+        yuki = Yuki()
+        self.run_talk([("The quiet again.", False, ""), ("Bye.", True, "x")], yuki=yuki)
+        self.assertIn("she has a face now", yuki.heard[0])
+        self.assertNotIn("face", yuki.heard[1])
+        self.assertFalse(talk.face_pending(self.d))
+        self.assertTrue(any("getting a face" in l for l in talk.opening_context(self.d)))
+        # once minted, she sees her rings and that a secret is sealed
+        d = nft.state_dir("mainnet", self.d)
+        d.mkdir(parents=True)
+        (d / "face.json").write_text(json.dumps({"minted_tx": "t", "layers": [{"name": "the kettle week"}]}))
+        line = next(l for l in talk.opening_context(self.d) if "You have a face" in l)
+        self.assertIn("\"the kettle week\"", line)
+        self.assertIn("emotional maturity is 1", line)
+        self.assertIn("sealed one secret", line)
+        # a week she offers reaches Yuki once, in a knock
+        (d / "offer.json").write_text(json.dumps({"layer": {"name": "grey tide"}, "why": "it held."}))
+        quiet = Yuki("nothing")
+        talk.knock(self.d, at(15), quiet)
+        self.assertIn("\"grey tide\"", quiet.heard[0])
+        talk.knock(self.d, at(19), quiet)
+        self.assertNotIn("grey tide", quiet.heard[1])
+        self.assertTrue(any("offered \"grey tide\"" in l for l in talk.opening_context(self.d)))
+
+    def test_no_face_offers_before_she_knows(self):
+        from lumen import nft
+        d = nft.state_dir("mainnet", self.d)
+        d.mkdir(parents=True)
+        (d / "face.json").write_text(json.dumps({"minted_tx": "t", "layers": []}))
+        out = []
+        nft.offer("mainnet", out=out.append, root=self.d, decide=lambda s, k: self.fail("must not ask her"))
+        self.assertIn("hasn't told", out[0])
+
     def test_choosing_a_pool_together(self):
         from lumen import stake
         (self.d / "wallet.json").write_text(json.dumps({"balance_ada": 50.0, "seed_ada": 50.0, "earned_ada": 0.0,

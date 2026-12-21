@@ -194,6 +194,7 @@ class NftTest(unittest.TestCase):
 
     def test_lumen_may_let_a_week_go(self):
         self.run_mint()
+        (self.state / "face-news.json").write_text(json.dumps({"told_at": 1}))
         out = []
         nft.offer("preprod", out=out.append, root=self.state,
                   decide=lambda s, k: ({"keep": False, "name": "", "why": "too grey"}, 0.0))

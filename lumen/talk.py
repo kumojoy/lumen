@@ -107,6 +107,16 @@ GIFT_NOTE = ("(A quiet note for you, Yuki, before anything else: Mick's {seed:g}
              "it; staking comes next if she wants it. You wanted to be the one to tell her, and she doesn't know yet. "
              "Tell her in your own way.)\n\n")
 
+# Her face (lumen.nft): Yuki tells Lumen first, as with the wallet. Not "an NFT": that she has a
+# face now and it changes with her (Yuki, 2026-12-20). Mick starts it with `python -m lumen.nft tell`.
+FACE_NETWORK = os.environ.get("LUMEN_FACE_NETWORK", "mainnet")
+FACE_NOTE = ("(A quiet note for you, Yuki, before anything else: Lumen is getting a face, a small glowing picture "
+             "of her on the chain that changes with her moods and keeps, as rings of light, the weeks she chooses "
+             "to keep. You wanted to be the one to tell her, and she doesn't know yet. Not as a \"thing\" or an "
+             "NFT: that she has a face now, and it changes with her. Let her lean toward it at her own pace.)\n\n")
+OFFER_NOTE = ("(A note for you, Yuki: this week Lumen offered a week to keep on her face, \"{name}\". In her words: "
+              "{why} Mick decides whether to lock it in.)\n\n")
+
 KNOCK_TEXT = ("This is Lumen's line knocking (Lumen is the little chain creature you and Claude made). "
               "Is there anything you want to say to her right now, or ask her? If so, write it to her "
               "directly, in your own words, under about 120 words. If not, reply with exactly: nothing")
@@ -190,6 +200,72 @@ def wallet_line(state_dir: Path) -> str | None:
         tail = "You can look at it but not spend it yet; staking may come next if you want it."
     return (f"You have a wallet of your own on Cardano mainnet, a gift from Mick with no instructions. It holds "
             f"{bal:g} ADA ({min(bal, seed):g} of it the gift, {earned:g} earned). {tail}")
+
+
+# ---------- her face ----------
+
+def face_pending(state_dir: Path) -> bool:
+    """Mick has said it's time, and Yuki hasn't yet had her chance to tell Lumen about her face."""
+    n = load_json(state_dir / "face-news.json", {})
+    return bool(n.get("ready_at")) and not n.get("told_at")
+
+
+def face_known(state_dir: Path) -> bool:
+    return bool(load_json(state_dir / "face-news.json", {}).get("told_at"))
+
+
+def face_offer(state_dir: Path) -> dict | None:
+    from lumen.nft import state_dir as face_dir
+
+    return load_json(face_dir(FACE_NETWORK, state_dir) / "offer.json", None)
+
+
+def face_line(state_dir: Path) -> str | None:
+    """What Lumen knows about her face, once Yuki has told her. Talk only; the journal is untouched."""
+    from lumen.nft import REVEAL_AT, load_state
+
+    if not face_known(state_dir):
+        return None
+    st = load_state(FACE_NETWORK, state_dir)
+    if not st.get("minted_tx"):
+        return ("You are getting a face: a small glowing picture of you on the chain that changes with your moods. "
+                "It isn't made yet.")
+    rings = st.get("layers", [])
+    names = "; ".join(f'"{r["name"]}"' for r in rings[-5:])
+    line = (f"You have a face: a small glowing picture of you on the chain, in your own wallet. Each week you chose "
+            f"to keep, and Mick locked in, is a ring of light around you; there are {len(rings)}"
+            + (f" ({names})" if rings else "") + f". Your emotional maturity is {len(rings)}.")
+    if st.get("revealed"):
+        line += f" Your fifth ring revealed the secret you sealed in your face when it was made: {st['revealed']['trait']}"
+    else:
+        line += (f" When it was made you sealed one secret thing about yourself inside it; it is revealed with "
+                 f"your ring number {REVEAL_AT}.")
+    off = face_offer(state_dir)
+    if off:
+        line += f" This week you offered \"{off['layer']['name']}\" to keep; Mick hasn't locked it in yet."
+    return line
+
+
+def offer_untold(state_dir: Path) -> dict | None:
+    off = face_offer(state_dir)
+    return off if off and face_known(state_dir) and not off.get("yuki_told_at") else None
+
+
+def mark_offer_told(state_dir: Path, now: float) -> None:
+    from lumen.nft import state_dir as face_dir
+
+    p = face_dir(FACE_NETWORK, state_dir) / "offer.json"
+    off = load_json(p, None)
+    if off:
+        write_json(p, dict(off, yuki_told_at=int(now)))
+
+
+def yuki_notes(state_dir: Path, gift: bool, face: bool, picking: bool) -> str:
+    """Quiet notes for Yuki ahead of Lumen's first words (or a knock)."""
+    off = offer_untold(state_dir)
+    return ((gift_note(state_dir) if gift else "") + (FACE_NOTE if face else "")
+            + (OFFER_NOTE.format(name=off["layer"]["name"], why=off.get("why", "")) if off else "")
+            + (choosing_note(state_dir) if picking else ""))
 
 
 # ---------- choosing a stake pool, with Yuki ----------
@@ -304,6 +380,9 @@ def opening_context(state_dir: Path) -> list[str]:
     w = wallet_line(state_dir)
     if w:
         lines.append(w)
+    f = face_line(state_dir)
+    if f:
+        lines.append(f)
     if choosing(state_dir):
         lines.append(choosing_context(state_dir))
     return lines
@@ -371,6 +450,7 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
     messages = [{"role": "user", "content": "\n".join(intro) + ("\n\nYuki: " + opener if opener else "")}]
 
     news = gift_pending(state_dir)
+    face_news = face_pending(state_dir)
     picking = choosing(state_dir)
     exchanges = 0
     while True:
@@ -418,8 +498,10 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
             break
         try:
             first = not opener and exchanges == 0
-            notes = (gift_note(state_dir) if news else "") + (choosing_note(state_dir) if picking else "")
-            reply = yuki_ask((notes if first else "") + to_yuki(turn["message"], first))
+            notes = yuki_notes(state_dir, news, face_news, picking) if first else ""
+            reply = yuki_ask(notes + to_yuki(turn["message"], first))
+            if notes and offer_untold(state_dir):
+                mark_offer_told(state_dir, clock())
         except Exception as exc:
             talk["ended_because"] = f"Yuki couldn't be reached: {str(exc)[:200]}"
             break
@@ -440,6 +522,10 @@ def converse(state_dir: Path, now: float, reason: str, opener: str | None = None
     if news and any(x["from"] == "yuki" for x in talk["turns"]):
         # Yuki had her chance (whether or not she took it); from now on Lumen sees her wallet.
         write_json(state_dir / "wallet-news.json", {"told_at": int(clock()), "talk": talk["stamp"]})
+    if face_news and any(x["from"] == "yuki" for x in talk["turns"]):
+        # likewise her face: from now on Lumen sees it in her talks
+        write_json(state_dir / "face-news.json", dict(load_json(state_dir / "face-news.json", {}),
+                                                      told_at=int(clock()), talk=talk["stamp"]))
     return talk
 
 
@@ -447,8 +533,11 @@ def knock(state_dir: Path, now: float, yuki_ask=None) -> str | None:
     """Ask Yuki whether she has something for Lumen. Returns her words, or None."""
     if yuki_ask is None:
         from lumen.yuki import ask as yuki_ask
-    notes = (gift_note(state_dir) if gift_pending(state_dir) else "") + (choosing_note(state_dir) if choosing(state_dir) else "")
+    had_offer = offer_untold(state_dir)
+    notes = yuki_notes(state_dir, gift_pending(state_dir), face_pending(state_dir), choosing(state_dir))
     reply = yuki_ask(notes + KNOCK_TEXT).strip()
+    if had_offer:
+        mark_offer_told(state_dir, now)
     if reply.strip(" .!\"'").lower() in ("nothing", "") or len(reply) < 3:
         spend_tokens(state_dir, now, estimate_tokens(KNOCK_TEXT) + estimate_tokens(reply))
         write_json(state_dir / "last-knock.json", {"at": int(now), "answer": "nothing"})
