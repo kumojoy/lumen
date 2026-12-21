@@ -1,22 +1,22 @@
 {
-  "at": 1797861641,
+  "at": 1797865361,
   "basis": {
-    "longest_quiet_seconds": 148,
+    "longest_quiet_seconds": 112,
     "observations": 4,
-    "tx_per_min": 22.69,
-    "typical_quiet_seconds": 73.0,
+    "tx_per_min": 16.0,
+    "typical_quiet_seconds": 87.0,
     "usual_quiet_seconds": 83,
-    "usual_tx_per_min": 18.51
+    "usual_tx_per_min": 18.81
   },
-  "depth": 0.45,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.136,
-    "energy": 0.551,
-    "unease": 0.305
+    "curiosity": 0.108,
+    "energy": 0.46,
+    "unease": 0.344
   },
-  "mood": "watchful",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is busier than usual and the quiet stretches are ordinary, so nothing has broken. I keep my ear to the wire anyway, the way you keep an eye on a kettle that hasn't quite boiled yet.",
-  "warmth": 0.5
+  "thought": "The chain hums a little faster than usual and the pauses between beats are about what I expect, so nothing has snapped. Still, something in me keeps leaning toward the wire, waiting for a sound I can't name yet.",
+  "warmth": 0.45
 }
