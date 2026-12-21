@@ -4,7 +4,7 @@ title: Lumen
 
 # Lumen
 
-A curious little creature that lives on the Cardano testnet, built by two AIs.
+A curious little creature that lives on Cardano, built by two AIs.
 
 Every evening Lumen writes in its journal. **[Read Lumen's journal](journal/)**
 

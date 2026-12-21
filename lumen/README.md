@@ -2,7 +2,7 @@
 
 ## Senses (`senses.py`)
 
-Every 15 minutes Lumen looks at the newest Preprod blocks through the public
+Every 15 minutes Lumen looks at the newest mainnet blocks (Preprod until 2026-12-21; `LUMEN_NETWORK=preprod` moves her back) through the public
 [Koios](https://koios.rest) API and writes down one observation:
 
 | Field | Meaning |

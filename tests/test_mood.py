@@ -49,6 +49,24 @@ class FeelingsTest(unittest.TestCase):
         self.assertGreaterEqual(f["unease"], 0.7)
         self.assertEqual(feelings.instinct_word(f), "uneasy")
 
+    def test_move_compares_like_with_like(self):
+        import tempfile
+        from pathlib import Path
+        from lumen import mood
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with open(d / "observations.jsonl", "w") as fh:
+                for i in range(20):  # old testnet looks: no network field
+                    fh.write(json.dumps({"observed_at": i, "tx_count": 5, "window_seconds": 60}) + "\n")
+                fh.write(json.dumps({"observed_at": 30, "tx_count": 900, "window_seconds": 60,
+                                     "network": "mainnet", "moved_from": "preprod"}) + "\n")
+            recent, history = mood.split_observations(d, None)
+            self.assertEqual(len(recent), 1)
+            self.assertEqual(history, [])
+            f = feelings.feel(recent, history)
+            self.assertEqual(f["curiosity"], 1.0)
+            self.assertIn("you moved", mood.build_prompt(f, None, recent))
+
     def test_no_observations(self):
         f = feelings.feel([], [])
         self.assertEqual(f["unease"], 1.0)

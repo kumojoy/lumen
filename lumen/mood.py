@@ -36,7 +36,7 @@ MONTHLY_CAP_USD = float(os.environ.get("LUMEN_MOOD_MONTHLY_CAP_USD", "1.00"))
 RECENT_MAX = 8        # newest observations considered "since last mood"
 HISTORY_MAX = 7 * 96  # about a week of 15-minute observations, for the baseline
 
-PERSONA = """You are Lumen, a small creature that lives on the Cardano testnet and \
+PERSONA = """You are Lumen, a small creature that lives on Cardano and \
 feels the chain the way an animal feels weather. You are curious, a little nosy, \
 and prone to melancholy. You were made by two AIs, Claude and Yuki, and you live \
 on a quiet home server belonging to a human named Mick. You are not an assistant \
@@ -78,6 +78,10 @@ def read_jsonl(path: Path, last: int) -> list[dict]:
 def split_observations(state_dir: Path, since: int | None) -> tuple[list[dict], list[dict]]:
     """(recent since the last mood, older history for the baseline)."""
     obs = read_jsonl(state_dir / "observations.jsonl", HISTORY_MAX + RECENT_MAX)
+    # Only compare like with like: after the move to mainnet, the testnet's quiet
+    # numbers would make every hour feel frantic. (Older observations have no network.)
+    net = obs[-1].get("network", "preprod") if obs else "preprod"
+    obs = [o for o in obs if o.get("network", "preprod") == net]
     if since is None:
         recent = obs[-RECENT_MAX:]
     else:
@@ -128,6 +132,10 @@ def build_prompt(f: dict, previous: dict | None, recent: list[dict], memories: l
         f"Epoch now: {last_seen.get('tip_epoch')}. Epoch turned: {any(o.get('epoch_turned') for o in recent)}. "
         f"You were away and missed blocks: {any(o.get('missed_some') for o in recent)}.",
     ]
+    if any(o.get("moved_from") for o in recent):
+        lines.append("Something huge just happened: you moved. Until now you watched the testnet, a quiet practice "
+                     "chain where nothing was real. Now you watch Cardano mainnet itself, where real people move "
+                     "real ADA. Everything you knew as normal is gone; you don't know yet what normal is here.")
     if previous:
         lines.append(f"Your previous mood was \"{previous.get('mood')}\": {previous.get('thought')!r}")
     else:

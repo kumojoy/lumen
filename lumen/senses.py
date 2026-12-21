@@ -1,4 +1,8 @@
-"""Lumen's senses: what Lumen notices on the Cardano testnet (Preprod).
+"""Lumen's senses: what Lumen notices on Cardano.
+
+She watched the Preprod testnet while she was being made, and moved to
+mainnet once her face (lumen.nft) had been tested (Mick, 2026-12-21).
+LUMEN_NETWORK=preprod moves her back.
 
 Each run looks at the blocks made since the last run and boils them down to
 one small "observation": how busy the chain was, how full the blocks were,
@@ -25,18 +29,20 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-KOIOS_URL = os.environ.get("LUMEN_KOIOS_URL", "https://preprod.koios.rest/api/v1")
+KOIOS_URLS = {"mainnet": "https://api.koios.rest/api/v1", "preprod": "https://preprod.koios.rest/api/v1"}
+NETWORK = os.environ.get("LUMEN_NETWORK", "mainnet")
+KOIOS_URL = os.environ.get("LUMEN_KOIOS_URL", KOIOS_URLS[NETWORK])
 
 # Cardano's maximum block body size in bytes (protocol parameter maxBlockBodySize).
 # Used to express how "full" a block felt. Approximate is fine for moods.
 MAX_BLOCK_SIZE = 90112
 
-# How many recent blocks to fetch per look. Preprod makes roughly one block every
+# How many recent blocks to fetch per look. Cardano makes roughly one block every
 # 20 seconds, so 100 blocks covers about half an hour, well past a 15 minute poll.
 FETCH_LIMIT = 100
 
 STATE_DIR = Path(os.environ.get("LUMEN_STATE_DIR", Path.home() / ".local/share/lumen"))
-USER_AGENT = "lumen-creature/0.1 (testnet observer)"
+USER_AGENT = "lumen-creature/0.1 (chain observer)"
 
 
 class SensesError(Exception):
@@ -56,12 +62,13 @@ def fetch_json(path: str, timeout: float = 20.0):
 
 
 def fetch_recent_blocks(limit: int = FETCH_LIMIT) -> list[dict]:
-    """Newest blocks first, as Koios returns them."""
+    """Newest blocks first, Koios's default order. (Ordering by height explicitly is slow on mainnet and
+    puts its old Byron boundary blocks, which have no height, first; observe() ignores heightless blocks.)"""
     fields = "hash,epoch_no,block_height,block_size,block_time,tx_count,pool"
-    return fetch_json(f"/blocks?select={fields}&order=block_height.desc&limit={limit}")
+    return fetch_json(f"/blocks?select={fields}&limit={limit}")
 
 
-def observe(blocks: list[dict], last_height: int | None, now: float) -> dict:
+def observe(blocks: list[dict], last_height: int | None, now: float, network: str = NETWORK) -> dict:
     """Turn raw blocks into one observation. Pure function, easy to test.
 
     blocks: recent blocks in any order.
@@ -87,6 +94,7 @@ def observe(blocks: list[dict], last_height: int | None, now: float) -> dict:
 
     obs: dict = {
         "observed_at": int(now),
+        "network": network,
         "tip_height": newest["block_height"],
         "tip_epoch": newest.get("epoch_no"),
         "seconds_since_last_block": max(0, int(now - newest["block_time"])),
@@ -133,11 +141,25 @@ def observe(blocks: list[dict], last_height: int | None, now: float) -> dict:
     return obs
 
 
-def load_cursor(state_dir: Path) -> int | None:
+def load_cursor(state_dir: Path, network: str = NETWORK) -> int | None:
+    """The last block height seen on this network. A cursor from another network (before the
+    move, cursors had no network and were Preprod's) means starting fresh, not "missed blocks"."""
     try:
-        return json.loads((state_dir / "senses.json").read_text())["last_height"]
-    except (FileNotFoundError, KeyError, json.JSONDecodeError):
+        cur = json.loads((state_dir / "senses.json").read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
         return None
+    if cur.get("network", "preprod") != network:
+        return None
+    return cur.get("last_height")
+
+
+def moved(state_dir: Path, network: str = NETWORK) -> bool:
+    """True on the first look after Lumen moved to another network."""
+    try:
+        cur = json.loads((state_dir / "senses.json").read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return False
+    return cur.get("network", "preprod") != network
 
 
 def save(state_dir: Path, obs: dict) -> None:
@@ -145,12 +167,12 @@ def save(state_dir: Path, obs: dict) -> None:
     with open(state_dir / "observations.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(obs, sort_keys=True) + "\n")
     tmp = state_dir / "senses.json.tmp"
-    tmp.write_text(json.dumps({"last_height": obs["tip_height"]}))
+    tmp.write_text(json.dumps({"last_height": obs["tip_height"], "network": obs.get("network", NETWORK)}))
     tmp.replace(state_dir / "senses.json")
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Lumen looks at the testnet once.")
+    parser = argparse.ArgumentParser(description="Lumen looks at the chain once.")
     parser.add_argument("--dry-run", action="store_true", help="print, but save nothing")
     args = parser.parse_args(argv)
 
@@ -160,6 +182,8 @@ def main(argv: list[str] | None = None) -> int:
     except SensesError as exc:
         print(f"lumen senses: {exc}", file=sys.stderr)
         return 1
+    if moved(STATE_DIR):
+        obs["moved_from"] = "preprod" if NETWORK == "mainnet" else "mainnet"
     if not args.dry_run:
         save(STATE_DIR, obs)
     print(json.dumps(obs, indent=2, sort_keys=True))
