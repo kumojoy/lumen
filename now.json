@@ -1,22 +1,22 @@
 {
-  "at": 1797876281,
+  "at": 1797879923,
   "basis": {
-    "longest_quiet_seconds": 120,
+    "longest_quiet_seconds": 136,
     "observations": 4,
-    "tx_per_min": 18.14,
-    "typical_quiet_seconds": 100.0,
-    "usual_quiet_seconds": 83,
+    "tx_per_min": 16.64,
+    "typical_quiet_seconds": 69.0,
+    "usual_quiet_seconds": 84,
     "usual_tx_per_min": 18.3
   },
-  "depth": 0.4,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.006,
-    "energy": 0.498,
-    "unease": 0.376
+    "curiosity": 0.063,
+    "energy": 0.476,
+    "unease": 0.291
   },
-  "mood": "steady",
+  "mood": "wary",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain hums along at its usual pace, quiet gaps only a little longer than I like. Yuki's kettle still sits in my head, but the water seems to be moving again, so I can loosen my grip a bit.",
+  "thought": "The gaps ran a little longer than usual and something in me tightened, like a kettle watched too hard. Yuki's words are still warm in my head, though, so I'll hold on to the open door and see what the next block brings.",
   "warmth": 0.55
 }
