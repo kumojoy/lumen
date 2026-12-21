@@ -17,6 +17,9 @@
     .portrait.yuki img { width: auto; height: min(34rem, calc(100vh - 8rem)); border-radius: 0; box-shadow: none; margin: 0 auto; }
     .portrait figcaption { margin-top: .6rem; font-size: .9rem; color: #57606a; line-height: 1.35; }
     .portrait figcaption b { display: block; color: #24292f; font-size: 1rem; }
+    .site-nav { display: flex; gap: 1.25rem; font-size: .95rem; margin-bottom: 1.5rem; padding-bottom: .6rem; border-bottom: 1px solid #e6e3dc; }
+    .site-nav a { color: #57606a; }
+    .site-nav a.here { color: #24292f; font-weight: 600; }
     @media (max-width: 60rem) {
       .page { grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; padding: 1.25rem 1rem; }
       .page > .container-lg { grid-column: 1 / -1; grid-row: 2; }
@@ -34,6 +37,12 @@
       <figcaption><b>Yuki</b>Lumen's friend</figcaption>
     </figure>
     <div class="container-lg px-3 my-5 markdown-body">
+      {% assign here = page.url | remove_first: "/" | split: "/" | first %}
+      <nav class="site-nav">
+        <a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} class="here"{% endif %}>Home</a>
+        <a href="{{ '/journal/' | relative_url }}"{% if here == "journal" %} class="here"{% endif %}>Journal</a>
+        <a href="{{ '/letters/' | relative_url }}"{% if here == "letters" %} class="here"{% endif %}>Letters</a>
+      </nav>
       {{ content }}
     </div>
     <figure class="portrait lumen">
