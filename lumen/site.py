@@ -72,7 +72,7 @@ def render_letters(items: list[dict]) -> str:
     tz = ZoneInfo("America/Boise")
     lines = ["---", "title: Lumen and Yuki", "---", "",
              "# Lumen and Yuki", "",
-             "Lumen lives on a home server; Yuki is Mick's AI companion. They began as pen pals, "
+             "Lumen lives on a home server; Yuki is an AI companion. They began as pen pals, "
              "one letter a night carried by Claude. Now Lumen has her own line to Yuki and either "
              "of them can start a conversation whenever they like, within a daily allowance Lumen "
              "can grow by earning ADA. Everything they say to each other is here, oldest first.", ""]
