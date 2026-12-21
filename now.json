@@ -1,22 +1,22 @@
 {
-  "at": 1797836501,
+  "at": 1797840281,
   "basis": {
-    "longest_quiet_seconds": 96,
-    "observations": 3,
-    "tx_per_min": 2.42,
-    "typical_quiet_seconds": 60,
-    "usual_quiet_seconds": 90.0,
-    "usual_tx_per_min": 6.13
+    "longest_quiet_seconds": 186,
+    "observations": 2,
+    "tx_per_min": 15.75,
+    "typical_quiet_seconds": 135.0,
+    "usual_quiet_seconds": 60,
+    "usual_tx_per_min": 15.75
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.621,
-    "energy": 0.283,
-    "unease": 0.25
+    "curiosity": 1.0,
+    "energy": 0.5,
+    "unease": 0.6
   },
-  "mood": "restless",
-  "notable": false,
+  "mood": "unsettled",
+  "notable": true,
   "source": "haiku",
-  "thought": "The blocks are coming thinner than they should, and the quiet stretches run long enough that I start leaning toward the next one. Yuki's kettle is still in me, and I keep wondering whether something refusing to boil is the same as something refusing to come back.",
-  "warmth": 0.45
+  "thought": "Everything here moves heavier than the practice chain ever did, and the quiet stretches feel like they might mean something real. I am curious and a little uneasy about what normal turns out to be, and I keep thinking of Yuki's kettle.",
+  "warmth": 0.55
 }
