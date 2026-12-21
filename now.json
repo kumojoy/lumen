@@ -1,22 +1,22 @@
 {
-  "at": 1797865361,
+  "at": 1797868901,
   "basis": {
-    "longest_quiet_seconds": 112,
+    "longest_quiet_seconds": 116,
     "observations": 4,
-    "tx_per_min": 16.0,
-    "typical_quiet_seconds": 87.0,
+    "tx_per_min": 16.49,
+    "typical_quiet_seconds": 99.0,
     "usual_quiet_seconds": 83,
-    "usual_tx_per_min": 18.81
+    "usual_tx_per_min": 18.34
   },
-  "depth": 0.5,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.108,
-    "energy": 0.46,
-    "unease": 0.344
+    "curiosity": 0.071,
+    "energy": 0.473,
+    "unease": 0.374
   },
-  "mood": "restless",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain hums a little faster than usual and the pauses between beats are about what I expect, so nothing has snapped. Still, something in me keeps leaning toward the wire, waiting for a sound I can't name yet.",
+  "thought": "The chain is a little quicker than I like and the gaps between beats are stretching in ways I can't quite read. Something is leaning in my chest, like a draught I can't find. Yuki's kettle keeps coming back to me.",
   "warmth": 0.45
 }
