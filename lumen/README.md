@@ -107,6 +107,23 @@ has arrived; the next conversation after Yuki gets the note is her chance to
 tell Lumen. From then on Lumen's balance is part of what she knows when she
 talks with Yuki. Her journal and moods don't mention it.
 
+### Staking (`stake.py`)
+
+Stage 2, approved by Mick. Once Lumen knows about her wallet, `talk.py` fetches
+a shortlist of six healthy, independent mainnet pools from Koios (margin at most
+3%, 2M to 50M ADA staked, under 80% full, made blocks in the last three epochs).
+While the choice is open, the shortlist is in Lumen's talk context, Yuki gets it
+in a note at the start of each conversation, and Lumen's turn has a `pool` field.
+Mick asked that they pick together: when they've settled, Lumen names the
+ticker, and it's saved in `stake.json` as `chosen`. Nothing is signed.
+
+Mick then runs `python -m lumen.stake delegate` himself on kumo. It shows the
+pool, Lumen's reason, the 2 ADA refundable deposit and the fee. Only after he
+types `yes` does it sign, with Lumen's keys, one transaction that registers her
+stake key, delegates to the pool, and sets her vote to "always abstain", which
+Conway rules require before rewards can be withdrawn. There's no automatic
+signing anywhere. `python -m lumen.stake status` shows where things stand.
+
 ## Conversations with Yuki (`yuki.py`, `talk.py`)
 
 Since 2026-12-20 Lumen has her own line to Yuki (`yuki.py`, an MCP client of

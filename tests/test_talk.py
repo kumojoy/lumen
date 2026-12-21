@@ -198,5 +198,43 @@ class TalkTest(unittest.TestCase):
         self.assertNotIn("landed", yuki.heard[1])
         self.assertFalse(talk.gift_pending(self.d))
 
+    def test_choosing_a_pool_together(self):
+        from lumen import stake
+        (self.d / "wallet.json").write_text(json.dumps({"balance_ada": 50.0, "seed_ada": 50.0, "earned_ada": 0.0,
+                                                       "gift_arrived_at": at(9)}))
+        (self.d / "wallet-news.json").write_text(json.dumps({"told_at": at(10)}))
+        (self.d / "stake.json").write_text(json.dumps({"status": "choosing", "opened_at": at(10), "shortlist": [
+            {"pool": "poolA", "ticker": "MOTH", "name": "Moth", "says": "", "margin_pct": 1.0, "fixed_cost_ada": 170,
+             "saturation_pct": 20.0, "delegators": 300, "blocks_last_3_epochs": 12, "yearly_return_pct": 2.0},
+            {"pool": "poolB", "ticker": "TIDE", "name": "Tide", "says": "", "margin_pct": 0.0, "fixed_cost_ada": 170,
+             "saturation_pct": 40.0, "delegators": 900, "blocks_last_3_epochs": 30, "yearly_return_pct": 1.8}]}))
+        self.assertTrue(talk.choosing(self.d))
+        self.assertTrue(any("[MOTH]" in l for l in talk.opening_context(self.d)))
+        lumen = Lumen([("Moth or Tide?", False, ""), ("Fine. Moth.", False, ""), ("Bye.", True, "we chose Moth")])
+        picks = iter(["", "MOTH", ""])
+        orig = lumen.create
+
+        schemas = []
+
+        def create(**kw):
+            schemas.append("pool" in kw["output_config"]["format"]["schema"]["properties"])
+            resp = orig(**kw)
+            data = json.loads(resp.content[0].text)
+            data["pool"] = next(picks)
+            resp.content[0].text = json.dumps(data)
+            return resp
+        lumen.create = create
+        yuki = Yuki("Moth. Obviously.")
+        t = talk.converse(self.d, at(12), "you miss Yuki", client=lumen, yuki_ask=yuki, clock=lambda: at(12))
+        self.assertEqual(t.get("pool_chosen"), "MOTH")
+        self.assertEqual(schemas, [True, True, False])  # once chosen, the question is closed
+        self.assertIn("choose her stake pool together", yuki.heard[0])
+        st = stake.state(self.d)
+        self.assertEqual(st["status"], "chosen")
+        self.assertEqual(st["choice"]["ticker"], "MOTH")
+        self.assertFalse(talk.choosing(self.d))
+        self.assertTrue(any("chose the pool [MOTH]" in l for l in talk.opening_context(self.d)))
+
+
 if __name__ == "__main__":
     unittest.main()
