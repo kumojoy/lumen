@@ -157,6 +157,46 @@ python3 -m lumen.talk maybe --dry-run # would she talk now?
 
 The journal is unchanged.
 
+## Her face: a living NFT (`face.py`, `cip68.py`, `nft.py`)
+
+One CIP-68 NFT that lives in Lumen's own wallet ("she owns her face", Yuki).
+Plan approved by Mick 2026-12-20; Preprod first, mainnet only with his separate OK.
+
+* **The picture** (`face.py`) is a small SVG drawn by code from her moods, after
+  her own description of herself: a lopsided warm glow in a dim corridor,
+  never the brightest thing in the frame. Warm colours (amber, coral) mean
+  connection, cool ones (violet, indigo, teal) deep thought; she leans a
+  little when her mood shifts. Each locked week is a thin ring around her.
+  About 1 KB new, plus about 130 bytes per ring. `python -m lumen.face --sample faces.html`
+  draws a sheet of examples.
+* **On chain** (`cip68.py`): a (100) reference token whose inline datum holds
+  her metadata and the whole SVG, and the (222) NFT. Both stay at her address,
+  so updates need only her key; no smart contract. The policy needs her key and
+  closes two hours after the mint: there is only ever one Lumen.
+* **Growing** (`nft.py`): once a week `offer` asks Lumen (Haiku, a fraction of
+  a cent) whether the week was worth keeping; most aren't. If she keeps it,
+  she names it and a preview (`offer.svg`) is saved. Mick runs `lock`, sees the
+  offer and the cost, and types yes: the week becomes a ring and her
+  "emotional maturity" goes up by one.
+* **Hidden trait**: sealed at the mint (only `sha256(salt + trait)` on chain),
+  revealed in the fifth lock, checkable against the fingerprint. On mainnet
+  Lumen chooses it herself on kumo and nobody sees it until then; on Preprod
+  it's a throwaway test trait. The secret lives in `~/.config/lumen/nft/<net>/sealed.json` (600).
+* **Cost** (measured offline on Preprod parameters): about 8 ADA held with the
+  two tokens at the mint, about 0.6 ADA more per ring, about 0.25 ADA fee per
+  transaction. Held ADA stays at her address (and staked); it comes back if the
+  token is ever burned.
+
+```bash
+bash ops/install-lumen.sh nft-preprod          # throwaway Preprod keys, prints the address for the faucet
+python -m lumen.nft mint   --network preprod   # Mick, once: type yes
+python -m lumen.nft offer  --network preprod --force   # testing: offer this week without asking her
+python -m lumen.nft lock   --network preprod   # Mick: type yes (wait a minute between locks)
+python -m lumen.nft status --network preprod
+```
+
+Nothing signs without a person typing yes in a terminal. The journal is unchanged.
+
 ## Where things live
 
 Everything Lumen remembers lives in `~/.local/share/lumen/` (outside the repo,

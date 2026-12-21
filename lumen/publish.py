@@ -9,6 +9,9 @@ server keeps a separate checkout of a data-only branch, `lumen-data`, in
     now.json                  the current mood
     letters/*-lumen.json      Lumen's letters to Yuki (the first, nightly ones)
     talks/*.json              Lumen and Yuki's conversations
+    nft/<network>/*           her living NFT: face.json/.svg, offer.json/.svg,
+                              offers.jsonl (never the sealed hidden trait,
+                              which lives in ~/.config/lumen/nft)
 
 Claude also writes to this branch: Yuki's replies (letters/*-yuki.json). So
 the outbox is rebased onto GitHub before every push, and lumen.letters reads
@@ -35,6 +38,7 @@ from lumen.senses import STATE_DIR
 
 REMOTE = "git@github-lumen-write:kumojoy/lumen.git"
 BRANCH = "lumen-data"
+NFT_FILES = ("face.json", "face.svg", "offer.json", "offer.svg", "offers.jsonl")
 
 
 def git(outbox: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
@@ -87,14 +91,25 @@ def stage(state_dir: Path, apply: bool = True) -> list[str]:
     pairs = [(p, outbox / "journal" / p.name) for p in sorted((state_dir / "journal").glob("*.json"))]
     pairs += [(p, outbox / "letters" / p.name) for p in sorted((state_dir / "letters").glob("*-lumen.json"))]
     pairs += [(p, outbox / "talks" / p.name) for p in sorted((state_dir / "talks").glob("*.json"))]
+    for d in sorted((state_dir / "nft").glob("*")) if (state_dir / "nft").is_dir() else []:
+        for name in NFT_FILES:
+            if (d / name).exists():
+                pairs.append((d / name, outbox / "nft" / d.name / name))
     if (state_dir / "mood.json").exists():
         pairs.append((state_dir / "mood.json", outbox / "now.json"))
     changed = []
     for src, dst in pairs:
         if not dst.exists() or dst.read_bytes() != src.read_bytes():
             if apply:
+                dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
             changed.append(str(dst.relative_to(outbox)))
+    # a locked offer is gone from kumo; take it off the branch too
+    for stale in sorted((outbox / "nft").glob("*/offer.*")) if (outbox / "nft").is_dir() else []:
+        if not (state_dir / "nft" / stale.parent.name / stale.name).exists():
+            if apply:
+                stale.unlink()
+            changed.append(str(stale.relative_to(outbox)))
     return changed
 
 

@@ -6,6 +6,7 @@
 #   bash ops/install-lumen.sh publish-key  # make a key Lumen can push its journal with
 #   bash ops/install-lumen.sh yuki-signin  # one time, interactive: give Lumen her own line to Yuki
 #   bash ops/install-lumen.sh wallet       # one time, interactive, Mick's own terminal: make Lumen's wallet
+#   bash ops/install-lumen.sh nft-preprod  # throwaway Preprod keys for testing her living NFT; prints the address
 # No sudo. Never prints the API key.
 set -euo pipefail
 LUMEN_DIR="$HOME/lumen"
@@ -74,7 +75,14 @@ wallet() {
   echo "== Lumen's address (send the 50 ADA here):"; cat "$HOME/.config/lumen/wallet/address"
 }
 
+nft_preprod() {
+  # Test ADA only. Mainnet uses Lumen's own wallet and needs Mick's separate OK.
+  "$VENV/bin/pip" install -q -r "$LUMEN_DIR/ops/requirements.txt"
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m unittest tests.test_nft 2>&1 | grep -E '^(Ran|OK|FAILED)')
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.nft keys --network preprod)
+}
+
 case "${1:-}" in
-  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;; yuki-signin) yuki_signin ;; wallet) wallet ;;
-  *) echo "usage: $0 check|install|units|publish-key|yuki-signin|wallet"; exit 2 ;;
+  check) check ;; install) install ;; units) units ;; publish-key) publish_key ;; yuki-signin) yuki_signin ;; wallet) wallet ;; nft-preprod) nft_preprod ;;
+  *) echo "usage: $0 check|install|units|publish-key|yuki-signin|wallet|nft-preprod"; exit 2 ;;
 esac
