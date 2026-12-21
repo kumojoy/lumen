@@ -61,6 +61,8 @@ def feel(recent: list[dict], history: list[dict]) -> dict:
     curiosity = min(1.0, surprise / 1.5)
     if any(o.get("epoch_turned") for o in recent):
         curiosity = max(curiosity, 0.8)
+    if any(o.get("moved_from") for o in recent):
+        curiosity = 1.0
 
     return {
         "energy": energy,

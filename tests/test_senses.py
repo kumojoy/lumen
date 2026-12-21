@@ -62,6 +62,21 @@ class StateTest(unittest.TestCase):
             lines = (d / "observations.jsonl").read_text().splitlines()
             self.assertEqual([json.loads(l)["x"] for l in lines], [1, 2])
 
+    def test_moving_to_mainnet_starts_fresh(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "senses.json").write_text(json.dumps({"last_height": 5_550_000}))  # an old Preprod cursor
+            self.assertTrue(senses.moved(d, "mainnet"))
+            self.assertIsNone(senses.load_cursor(d, "mainnet"))       # no "missed blocks" panic
+            self.assertEqual(senses.load_cursor(d, "preprod"), 5_550_000)
+            senses.save(d, {"tip_height": 13_000_000, "network": "mainnet"})
+            self.assertFalse(senses.moved(d, "mainnet"))
+            self.assertEqual(senses.load_cursor(d, "mainnet"), 13_000_000)
+
+    def test_observation_names_its_network(self):
+        blocks = [{"block_height": 1, "block_time": 100, "tx_count": 1, "epoch_no": 1}]
+        self.assertEqual(senses.observe(blocks, None, now=110, network="mainnet")["network"], "mainnet")
+
 
 if __name__ == "__main__":
     unittest.main()

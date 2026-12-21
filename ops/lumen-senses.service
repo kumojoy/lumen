@@ -1,5 +1,5 @@
 [Unit]
-Description=Lumen looks at the Cardano testnet once (read-only)
+Description=Lumen looks at Cardano once (read-only)
 Wants=network-online.target
 After=network-online.target
 

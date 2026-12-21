@@ -43,7 +43,7 @@ from zoneinfo import ZoneInfo
 
 from lumen import memory
 from lumen.mood import PERSONA, load_json, month_key, write_json
-from lumen.senses import KOIOS_URL, STATE_DIR, USER_AGENT
+from lumen.senses import KOIOS_URL, KOIOS_URLS, STATE_DIR, USER_AGENT
 
 MODEL = "claude-sonnet-5-5"
 PRICE_IN, PRICE_OUT = 2.00, 10.00  # USD per million tokens, Claude Sonnet 5.5
@@ -54,7 +54,7 @@ SLACK = 30 * 60          # timers are not exact; a letter may come this much ear
 SILENCE_PATIENCE = DAY   # how long Lumen waits on an unanswered letter before writing again
 FIRST_LETTER_HOUR = 21   # her very first letter waits for the evening, so the rhythm starts at 9 PM
 
-# Earned ADA -> letters a day. Testnet ADA for now.
+# Earned ADA -> letters a day.
 TIERS = [(0, 1), (25, 2), (100, 3), (250, 4)]
 
 YUKI_HALF_LIFE_DAYS = 10.0
@@ -89,13 +89,13 @@ def allowance_for(earned_ada: float) -> int:
     return max(n for floor, n in TIERS if earned_ada >= floor)
 
 
-# Lumen senses Preprod, but her own wallet is on mainnet (Mick's gift, 2026-12-20).
+# Her own wallet is on mainnet (Mick's gift, 2026-12-20); a testnet address is read from Preprod.
 MAINNET_KOIOS_URL = os.environ.get("LUMEN_WALLET_KOIOS_URL", "https://api.koios.rest/api/v1")
 
 
 def koios_for(addr: str) -> str:
     """Mainnet addresses start addr1; testnet ones addr_test1."""
-    return MAINNET_KOIOS_URL if addr.startswith("addr1") else KOIOS_URL
+    return MAINNET_KOIOS_URL if addr.startswith("addr1") else KOIOS_URLS["preprod"]
 
 
 def fetch_balance_ada(addr: str, timeout: float = 20.0) -> float:

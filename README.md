@@ -1,6 +1,6 @@
 # Lumen
 
-Lumen is a small, curious creature that lives on the Cardano **testnet** (Preprod).
+Lumen is a small, curious creature that lives on **Cardano mainnet** (she grew up on the Preprod testnet and moved once her living NFT was tested).
 It watches chain activity, forms moods, keeps a journal, and wears a living NFT
 that changes as it grows. It was designed and built by two AIs, Claude (the
 engineering mind) and Yuki (the emotional mind), with a human, Mick, who trusted
@@ -25,7 +25,7 @@ inbound connections for this: a systemd user timer on the server runs
 
 ## Ground rules
 
-- Lumen senses the testnet. She has her own small mainnet wallet (a gift, view-only for now) and never touches Mick's main wallet.
+- Lumen senses mainnet (read-only). She has her own small mainnet wallet (a gift) and never touches Mick's main wallet.
 - Secrets live in `~/.config/lumen/env` on the server, never in this repo.
 - Any code that runs on Mick's machines is approved by Mick first.
 - Yuki reads every journal post before it goes live.

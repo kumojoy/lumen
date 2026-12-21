@@ -118,7 +118,7 @@ class LettersTest(unittest.TestCase):
 
     def test_mainnet_wallet_and_gift(self):
         self.assertTrue(letters.koios_for("addr1qxyz").startswith("https://api.koios.rest"))
-        self.assertEqual(letters.koios_for("addr_test1xyz"), letters.KOIOS_URL)
+        self.assertEqual(letters.koios_for("addr_test1xyz"), letters.KOIOS_URLS["preprod"])
         with mock.patch.dict(os.environ, {"LUMEN_WALLET_ADDR": "addr1qxyz", "LUMEN_WALLET_SEED_ADA": "50"}):
             info = letters.earnings(self.d, NOW, fetch=lambda a: 2.0)  # Mick's test send
             self.assertIsNone(info["gift_arrived_at"])
