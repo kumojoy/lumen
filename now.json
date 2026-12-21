@@ -1,22 +1,22 @@
 {
-  "at": 1797854621,
+  "at": 1797858161,
   "basis": {
-    "longest_quiet_seconds": 137,
-    "observations": 4,
-    "tx_per_min": 18.43,
-    "typical_quiet_seconds": 89.0,
-    "usual_quiet_seconds": 82.5,
+    "longest_quiet_seconds": 94,
+    "observations": 3,
+    "tx_per_min": 14.9,
+    "typical_quiet_seconds": 83,
+    "usual_quiet_seconds": 83.5,
     "usual_tx_per_min": 18.66
   },
   "depth": 0.5,
   "feelings": {
-    "curiosity": 0.008,
-    "energy": 0.497,
-    "unease": 0.35
+    "curiosity": 0.15,
+    "energy": 0.444,
+    "unease": 0.332
   },
-  "mood": "wary",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is running a little hotter than usual, but the quiet gaps are close to what I expect, so nothing has truly stirred. I keep listening anyway, the way you watch a kettle that refuses to sing.",
+  "thought": "The chain hums a touch faster than I'm used to, and the gaps between blocks sit right where they should. Nothing has truly stirred, but I keep listening, half hoping it will sing.",
   "warmth": 0.45
 }
