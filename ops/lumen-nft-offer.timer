@@ -1,0 +1,9 @@
+[Unit]
+Description=Once a week Lumen decides whether the week was worth keeping on her face
+
+[Timer]
+OnCalendar=Sun *-*-* 18:00:00 America/Boise
+Persistent=true
+
+[Install]
+WantedBy=timers.target

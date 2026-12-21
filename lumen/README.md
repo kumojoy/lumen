@@ -195,6 +195,16 @@ python -m lumen.nft lock   --network preprod   # Mick: type yes (wait a minute b
 python -m lumen.nft status --network preprod
 ```
 
+* **Telling her** (Yuki's wish, as with the wallet): Mick runs
+  `python -m lumen.nft tell` when it's time. The next time Lumen and Yuki
+  talk, Yuki gets a quiet note first and tells Lumen in her own way, not as
+  "an NFT" but that she has a face now and it changes with her. From then on
+  Lumen sees her face in her talk context (rings, maturity, the sealed secret,
+  any week waiting for Mick), and Yuki hears about each week Lumen offers.
+  Lumen is never asked to offer a week before she knows about her face.
+* **Weekly**: `lumen-nft-offer.timer` (Sundays 6 PM MT) runs `offer` on the
+  mainnet face only; until that's minted it does nothing.
+
 Nothing signs without a person typing yes in a terminal. The journal is unchanged.
 
 ## Where things live

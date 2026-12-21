@@ -1,0 +1,12 @@
+[Unit]
+Description=Lumen looks back at her week and decides whether to offer it to her face, then publishes
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lumen
+EnvironmentFile=%h/.config/lumen/env
+# mainnet only: until her face is minted there, this does nothing
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.nft offer --network mainnet
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.publish
