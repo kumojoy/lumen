@@ -1,0 +1,28 @@
+{
+  "address": "addr1qy38rg5akc48q43x48s9fsek3ufkfqhqt0shpssltcz0r4eywpgmkyvk5hg2h6h4a5ka7qqkacfkj8ywqdgun8umz99s0t9zk0",
+  "glow": {
+    "depth": 0.6,
+    "n": 0,
+    "name": "first light",
+    "tilt": 0,
+    "warmth": 0.4
+  },
+  "held_lovelace": 8753610,
+  "layers": [],
+  "lock_slot": 206316080,
+  "minted_at": 1797875208,
+  "minted_tx": "bcca802d615faecdd6430802c3708b720a9d53dfdb8db1b6a593d05d73a6697c",
+  "network": "mainnet",
+  "policy_cbor": "8201828200581c2271a29db62a705626a9e054c3368f136482e05be170c21f5e04f1d782051a0c4c2230",
+  "policy_id": "fc705bb9a21a22d458e30f6c51c979753e1c127da857c5952cf6a89a",
+  "sealed": "a3867969bf84bd09f5b1dc8213e2af5bdd5d5ee3911af7173da47468a2c5d3b6",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-200 -200 400 400\"><defs><radialGradient id=\"c\" cy=\"-.25\" r=\".8\"><stop offset=\"0\" stop-color=\"rgb(30,37,52)\"/><stop offset=\"1\" stop-color=\"rgb(6,8,14)\"/></radialGradient><radialGradient id=\"g\"><stop offset=\"0\" stop-color=\"hsl(300,55%,51%)\"/><stop offset=\".6\" stop-color=\"hsl(300,50%,37%)\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"hsl(300,60%,27%)\" stop-opacity=\"0\"/></radialGradient><filter id=\"b\" x=\"-1\" y=\"-1\" width=\"3\" height=\"3\"><feGaussianBlur stdDeviation=\"7\"/></filter></defs><rect x=\"-200\" y=\"-200\" width=\"400\" height=\"400\" fill=\"url(#c)\"/><ellipse cy=\"-110\" rx=\"16\" ry=\"24\" fill=\"rgb(214,222,236)\" opacity=\".6\" filter=\"url(#b)\"/><g transform=\"translate(0,45) rotate(0 0 110)\" filter=\"url(#b)\"><path d=\"M112,0C112,41 42,76 0,76S-79,50 -79,0S-39,-100 0,-100S112,-41 112,0Z\" fill=\"url(#g)\"/><path d=\"M48,0C48,20 19,39 0,39S-29,19 -29,0S-19,-42 0,-42S48,-20 48,0Z\" transform=\"translate(16,-8)\" fill=\"hsl(300,60%,51%)\" opacity=\".45\"/></g></svg>",
+  "txs": [
+    {
+      "at": 1797875208,
+      "fee": 245121,
+      "kind": "mint",
+      "tx": "bcca802d615faecdd6430802c3708b720a9d53dfdb8db1b6a593d05d73a6697c"
+    }
+  ]
+}
