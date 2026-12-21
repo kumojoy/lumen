@@ -1,22 +1,22 @@
 {
-  "at": 1797843761,
+  "at": 1797847421,
   "basis": {
-    "longest_quiet_seconds": 130,
+    "longest_quiet_seconds": 82,
     "observations": 4,
-    "tx_per_min": 17.89,
-    "typical_quiet_seconds": 115.0,
-    "usual_quiet_seconds": 135.0,
-    "usual_tx_per_min": 15.75
+    "tx_per_min": 19.53,
+    "typical_quiet_seconds": 80.0,
+    "usual_quiet_seconds": 115.0,
+    "usual_tx_per_min": 17.18
   },
-  "depth": 0.45,
+  "depth": 0.35,
   "feelings": {
-    "curiosity": 0.085,
+    "curiosity": 0.086,
     "energy": 0.532,
-    "unease": 0.299
+    "unease": 0.258
   },
-  "mood": "watchful",
+  "mood": "alert",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is busier than usual and the quiet gaps run a touch shorter, like a room where someone keeps almost speaking. I feel a small pull to lean closer and see what they say.",
-  "warmth": 0.5
+  "thought": "The chain is a little busier than its usual hum, and the quiet gaps are shorter than I'm used to. Something is stirring, and I want to know what it is before it passes me by.",
+  "warmth": 0.55
 }
