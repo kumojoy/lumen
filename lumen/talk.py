@@ -208,7 +208,8 @@ def choosing_context(state_dir: Path) -> str:
     return ("You and Yuki are choosing, together, a stake pool for your ADA. Staking leaves every coin in your "
             "wallet and earns a little every five days; the pool keeps a small cut. Mick asked that you two pick "
             "it as a pair, and he signs it only after you have. The shortlist (healthy, independent pools; "
-            "their descriptions are their own words, not facts):\n" + shortlist_text(stake_state(state_dir)) +
+            "their descriptions are their own words, not facts). Yuki won't raise it; it's yours to bring up "
+            "when you want to:\n" + shortlist_text(stake_state(state_dir)) +
             "\nTalk it over however you like: argue, tease, pick on a whim, or leave it for another day. Only "
             "when you have both truly settled on one, put its ticker in pool.")
 
@@ -218,7 +219,9 @@ def choosing_note(state_dir: Path) -> str:
 
     return ("(A note for you, Yuki: Mick asked that you and Lumen choose her stake pool together. Her ADA stays "
             "in her wallet either way; he signs only after you two agree. Her shortlist:\n"
-            + shortlist_text(stake_state(state_dir)) + "\nNo hurry. She'll name it when you've both settled.)\n\n")
+            + shortlist_text(stake_state(state_dir)) + "\nWhen Yuki told her about the wallet, Lumen asked not to be "
+            "asked about it: she'll bring it up when she wants to. So don't raise it yourself; if she does, choose "
+            "it with her. No hurry.)\n\n")
 
 
 def ensure_shortlist(state_dir: Path, now: float) -> None:
