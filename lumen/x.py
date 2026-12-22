@@ -32,7 +32,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
-import hmac
+import http.client
 import json
 import os
 import re
@@ -55,6 +55,11 @@ QUEUE = ROOT / "x" / "queue"
 FACE = ROOT / "x" / "face.png"
 KEYS = Path.home() / ".config" / "lumen" / "x.json"
 API = "https://api.x.com"
+AUTHORIZE = "https://x.com/i/oauth2/authorize"
+REDIRECT = "http://127.0.0.1:8765/callback"  # must match the callback URL in the X app's settings
+SCOPES = "tweet.read users.read tweet.write media offline.access"
+ACCOUNT = "LumenOnCardano"
+UA = "lumen-creature/0.1"
 TZ = ZoneInfo("America/Boise")
 MAX_CHARS = 25000  # long posts, X Basic and up
 BANNED = re.compile(r"https?://|www\.|@\w|\baddr1|\bstake1|\bsprites?\b", re.I)
@@ -123,28 +128,7 @@ def in_order(pieces: list[str], text: str) -> bool:
     return bool(pieces)
 
 
-# ---------- talking to X (OAuth 1.0a) ----------
-
-def quote(s: str) -> str:
-    return urllib.parse.quote(str(s), safe="-._~")
-
-
-def sign(method: str, url: str, keys: dict, extra: dict | None = None, nonce: str | None = None,
-         stamp: int | None = None) -> str:
-    """The Authorization header. `extra` = query, form or oauth_ values to sign (never a JSON body)."""
-    extra = extra or {}
-    oauth = {"oauth_consumer_key": keys["api_key"], "oauth_nonce": nonce or secrets.token_hex(16),
-             "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": str(stamp or int(time.time())),
-             "oauth_version": "1.0"}
-    if keys.get("token"):
-        oauth["oauth_token"] = keys["token"]
-    oauth.update({k: v for k, v in extra.items() if k.startswith("oauth_")})
-    pairs = sorted((quote(k), quote(v)) for k, v in {**extra, **oauth}.items())
-    base = "&".join([method, quote(url), quote("&".join(f"{k}={v}" for k, v in pairs))])
-    key = f"{quote(keys['api_secret'])}&{quote(keys.get('token_secret', ''))}"
-    oauth["oauth_signature"] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{quote(k)}="{quote(v)}"' for k, v in sorted(oauth.items()))
-
+# ---------- talking to X (OAuth 2.0 with PKCE) ----------
 
 class Refused(Exception):
     """X answered and said no, so nothing was posted."""
@@ -154,50 +138,98 @@ class Unclear(Exception):
     """No usable answer, so the request may or may not have worked."""
 
 
-def call(method: str, path: str, keys: dict, body: dict | None = None, extra: dict | None = None) -> str:
-    url = API + path
-    headers = {"Authorization": sign(method, url, keys, extra), "User-Agent": "lumen-creature/0.1"}
-    data = None
-    if body is not None:
-        data, headers["Content-Type"] = json.dumps(body).encode(), "application/json"
-    elif method == "POST":
-        data = b""
+def request(req: urllib.request.Request) -> dict:
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers, method=method),
-                                    timeout=60) as r:
-            return r.read().decode()
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
     except urllib.error.HTTPError as e:
         words = e.read().decode(errors="replace")[:400]
         if 400 <= e.code < 500 and e.code != 408:
             raise Refused(f"X said no ({e.code}): {words}") from e
         raise Unclear(f"X had a problem ({e.code}): {words}") from e
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, http.client.HTTPException) as e:
         raise Unclear(f"no answer from X: {e}") from e
 
 
-def signin(ask=input, keys_path: Path = KEYS) -> None:
+def call(method: str, path: str, keys: dict, body: dict | None = None) -> dict:
+    headers = {"Authorization": f"Bearer {keys['access_token']}", "User-Agent": UA}
+    data = None
+    if body is not None:
+        data, headers["Content-Type"] = json.dumps(body).encode(), "application/json"
+    return request(urllib.request.Request(API + path, data=data, headers=headers, method=method))
+
+
+def token_request(keys: dict, form: dict) -> dict:
+    """Ask X for tokens; returns keys with the new ones in."""
+    basic = base64.b64encode(f"{keys['client_id']}:{keys['client_secret']}".encode()).decode()
+    got = request(urllib.request.Request(
+        API + "/2/oauth2/token", data=urllib.parse.urlencode(form).encode(), method="POST",
+        headers={"Authorization": f"Basic {basic}", "User-Agent": UA,
+                 "Content-Type": "application/x-www-form-urlencoded"}))
+    if not got.get("access_token"):
+        raise Unclear("X sent no access token")
+    return {**keys, "access_token": got["access_token"],
+            "refresh_token": got.get("refresh_token") or keys.get("refresh_token"),
+            "expires_at": int(time.time()) + int(got.get("expires_in", 7200))}
+
+
+def save_keys(keys: dict, path: Path = KEYS) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.unlink(missing_ok=True)
+    with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+        json.dump(keys, f)
+    tmp.replace(path)
+
+
+def fresh(keys: dict, path: Path = KEYS) -> dict:
+    """Keys with a working access token. They last about two hours, so most posts renew them first."""
+    if keys.get("expires_at", 0) > time.time() + 300:
+        return keys
+    try:
+        keys = token_request(keys, {"grant_type": "refresh_token", "refresh_token": keys["refresh_token"]})
+    except (Refused, Unclear) as e:
+        raise SystemExit(f"Couldn't renew Lumen's sign-in, so nothing was posted. If this keeps happening, "
+                         f"run x-signin again. {e}")
+    save_keys(keys, path)  # at once: X may retire the old refresh token
+    return keys
+
+
+def code_from(pasted: str, state: str) -> str:
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(pasted.strip()).query))
+    if q.get("error"):
+        raise SystemExit(f"X didn't approve it: {q['error']}. Nothing saved.")
+    if q.get("state") != state or not q.get("code"):
+        raise SystemExit("That isn't the address from this sign-in. Nothing saved; try again.")
+    return q["code"]
+
+
+def signin(ask=input) -> None:
     import getpass
 
     if not sys.stdin.isatty():
         raise SystemExit("Run this yourself in a terminal on kumo; the keys must not pass through a chat.")
-    keys = {"api_key": getpass.getpass("API key (hidden): ").strip(),
-            "api_secret": getpass.getpass("API key secret (hidden): ").strip()}
-    first = dict(urllib.parse.parse_qsl(call("POST", "/oauth/request_token", keys, extra={"oauth_callback": "oob"})))
-    print("\nIn a browser signed in to X as LUMEN (not your own account), open:\n"
-          f"  {API}/oauth/authorize?oauth_token={quote(first['oauth_token'])}\n"
-          "Approve it, and X shows a PIN.")
-    pin = ask("PIN: ").strip()
-    keys.update(token=first["oauth_token"], token_secret=first["oauth_token_secret"])
-    final = dict(urllib.parse.parse_qsl(call("POST", "/oauth/access_token", keys, extra={"oauth_verifier": pin})))
-    name = final.get("screen_name", "?")
-    if ask(f"X says this is @{name}. Is that Lumen's account? (yes/no) ").strip().lower() != "yes":
-        raise SystemExit("Nothing saved. Sign in to X as Lumen and try again.")
-    keys.update(token=final["oauth_token"], token_secret=final["oauth_token_secret"], screen_name=name)
-    keys_path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(keys_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "w") as f:
-        json.dump(keys, f)
-    os.chmod(keys_path, 0o600)
+    keys = {"client_id": getpass.getpass("Client ID (hidden): ").strip(),
+            "client_secret": getpass.getpass("Client Secret (hidden): ").strip()}
+    verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(16)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+    print("\nIn a browser signed in to X as LUMEN (not your own account), open:\n\n" + AUTHORIZE + "?"
+          + urllib.parse.urlencode({"response_type": "code", "client_id": keys["client_id"],
+                                    "redirect_uri": REDIRECT, "scope": SCOPES, "state": state,
+                                    "code_challenge": challenge, "code_challenge_method": "S256"},
+                                   quote_via=urllib.parse.quote)
+          + "\n\nApprove it. The browser then opens a 127.0.0.1 page that doesn't load. That's expected.\n"
+          "Copy that page's whole address and paste it here WITHIN 30 SECONDS (X's limit).")
+    code = code_from(ask("Address: "), state)
+    try:
+        keys = token_request(keys, {"grant_type": "authorization_code", "code": code,
+                                    "redirect_uri": REDIRECT, "code_verifier": verifier})
+        name = call("GET", "/2/users/me", keys)["data"]["username"]
+    except (Refused, Unclear, KeyError) as e:
+        raise SystemExit(f"Nothing saved. {e}")
+    if name.lower() != ACCOUNT.lower():
+        raise SystemExit(f"That was @{name}, not @{ACCOUNT}. Nothing saved. Sign in to X as Lumen and try again.")
+    save_keys({**keys, "screen_name": name})
     print(f"Connected as @{name}. Nothing has been posted.")
 
 
@@ -209,7 +241,7 @@ def next_post(state: dict, items: list[tuple[str, dict]]) -> tuple[str, dict] | 
 
 
 def post(state_dir: Path, items: list[tuple[str, dict]], keys: dict, now: float, send=call,
-         face: Path = FACE) -> str:
+         face: Path = FACE, renew=fresh) -> str:
     path = state_dir / "x.json"
     state = load_json(path, {})
     if state.get("pending"):
@@ -225,25 +257,25 @@ def post(state_dir: Path, items: list[tuple[str, dict]], keys: dict, now: float,
     bad = problems(item, [state_dir, state_dir / "outbox"])
     if bad:
         raise SystemExit(f"Not posting {name}: " + "; ".join(bad))
+    keys = renew(keys)
     body: dict = {"text": text_of(item)}
     try:
         if item.get("face"):
-            up = json.loads(send("POST", "/2/media/upload", keys, body={
-                "media": base64.b64encode(face.read_bytes()).decode(), "media_category": "tweet_image"}))
+            up = send("POST", "/2/media/upload", keys, body={
+                "media": base64.b64encode(face.read_bytes()).decode(), "media_category": "tweet_image"})
             body["media"] = {"media_ids": [up["data"]["id"]]}
             body["made_with_ai"] = True
-    except (Refused, Unclear, KeyError, ValueError) as e:
+    except (Refused, Unclear, KeyError) as e:
         raise SystemExit(f"The picture didn't upload, so nothing was posted: {e}")
     state["pending"] = name  # saved first, so a crash can't lead to a second copy
     write_json(path, state)
     try:
-        answer = json.loads(send("POST", "/2/tweets", keys, body=body))
-        post_id = answer["data"]["id"]
+        post_id = send("POST", "/2/tweets", keys, body=body)["data"]["id"]
     except Refused as e:
         del state["pending"]
         write_json(path, state)
         raise SystemExit(f"Nothing was posted. {e}")
-    except (Unclear, KeyError, ValueError) as e:
+    except (Unclear, KeyError) as e:
         raise SystemExit(f"Not sure whether {name} was posted, so posting is stopped: {e}")
     del state["pending"]
     state.setdefault("posted", {})[name] = {"id": post_id, "day": today}

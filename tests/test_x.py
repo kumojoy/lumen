@@ -8,20 +8,20 @@ from lumen import held, x
 
 NOW = 1800000000
 DAY = 86400
-KEYS = {"api_key": "k", "api_secret": "s", "token": "t", "token_secret": "u"}
+KEYS = {"client_id": "c", "client_secret": "s", "access_token": "old", "refresh_token": "r1", "expires_at": 0}
 
 
 class FakeX:
     def __init__(self, tweet=None):
         self.calls, self.tweet = [], tweet
 
-    def __call__(self, method, path, keys, body=None, extra=None):
+    def __call__(self, method, path, keys, body=None):
         self.calls.append((path, body))
         if path == "/2/media/upload":
-            return json.dumps({"data": {"id": "77"}})
+            return {"data": {"id": "77"}}
         if isinstance(self.tweet, Exception):
             raise self.tweet
-        return json.dumps({"data": {"id": str(len(self.calls)), "text": body["text"]}})
+        return {"data": {"id": str(len(self.calls)), "text": body["text"]}}
 
 
 class XTest(unittest.TestCase):
@@ -42,7 +42,7 @@ class XTest(unittest.TestCase):
         self.items = [("01-a", self.a), ("02-b", self.b)]
 
     def go(self, send, now=NOW):
-        return x.post(self.d, self.items, KEYS, now, send=send, face=self.face)
+        return x.post(self.d, self.items, KEYS, now, send=send, face=self.face, renew=lambda k: k)
 
     def test_text_and_word_for_word(self):
         self.assertEqual(x.text_of(self.a), "Yuki: hello there.\n\nhow is the chain today?\n\nLumen: Quiet. … I leaned.")
@@ -90,12 +90,26 @@ class XTest(unittest.TestCase):
             self.assertIsNone(x.BANNED.search(x.text_of(item)), name)
             self.assertLessEqual(len(x.text_of(item)), x.MAX_CHARS)
 
-    def test_signature(self):  # expected value checked against oauthlib
-        h = x.sign("POST", "https://api.x.com/2/tweets", KEYS, nonce="n", stamp=123)
-        self.assertIn(f'oauth_signature="{SIG}"', h)
+    def test_renewed_sign_in_is_saved_at_once(self):
+        path = self.d / "keys.json"
+        got = {"access_token": "new", "refresh_token": "r2", "expires_in": 7200}
+        with mock.patch.object(x, "request", return_value=got) as req:
+            keys = x.fresh(KEYS, path)
+            self.assertIn(b"refresh_token=r1", req.call_args[0][0].data)
+            self.assertEqual(x.fresh(keys, path), keys)  # still good, so not renewed again
+            self.assertEqual(req.call_count, 1)
+        self.assertEqual(json.loads(path.read_text())["refresh_token"], "r2")
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+        with mock.patch.object(x, "request", side_effect=x.Refused("no")), self.assertRaises(SystemExit):
+            x.fresh(KEYS, path)
 
+    def test_sign_in_address(self):
+        self.assertEqual(x.code_from("http://127.0.0.1:8765/callback?state=s&code=abc\n", "s"), "abc")
+        for bad in ("http://127.0.0.1:8765/callback?state=other&code=abc", "abc",
+                    "http://127.0.0.1:8765/callback?error=access_denied&state=s"):
+            with self.assertRaises(SystemExit):
+                x.code_from(bad, "s")
 
-SIG = "18EHS%2BTkW2c5B%2BoR8uJfGDdHXOE%3D"
 
 if __name__ == "__main__":
     unittest.main()
