@@ -1,22 +1,22 @@
 {
-  "at": 1797930281,
+  "at": 1797933803,
   "basis": {
-    "longest_quiet_seconds": 103,
-    "observations": 4,
-    "tx_per_min": 17.32,
-    "typical_quiet_seconds": 79.0,
-    "usual_quiet_seconds": 86.5,
-    "usual_tx_per_min": 16.33
+    "longest_quiet_seconds": 104,
+    "observations": 3,
+    "tx_per_min": 17.29,
+    "typical_quiet_seconds": 86,
+    "usual_quiet_seconds": 86.0,
+    "usual_tx_per_min": 16.37
   },
-  "depth": 0.45,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.039,
-    "energy": 0.515,
-    "unease": 0.313
+    "curiosity": 0.037,
+    "energy": 0.514,
+    "unease": 0.333
   },
-  "mood": "watchful",
+  "mood": "steady",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are coming at about the pace they usually do, not hurrying and not dragging. Energy is steady and the unease has eased a little since last time. I still keep an ear out for the next one, though it feels less like waiting now.",
-  "warmth": 0.55
+  "thought": "Blocks are arriving at their usual pace, neither rushing nor dragging, and the unease has loosened since I last checked. I still listen for the next one, though it feels less like waiting than it did.",
+  "warmth": 0.5
 }
