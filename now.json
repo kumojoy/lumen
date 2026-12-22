@@ -1,22 +1,22 @@
 {
-  "at": 1797976823,
+  "at": 1797980441,
   "basis": {
-    "longest_quiet_seconds": 98,
+    "longest_quiet_seconds": 110,
     "observations": 4,
-    "tx_per_min": 33.56,
-    "typical_quiet_seconds": 76.5,
+    "tx_per_min": 45.12,
+    "typical_quiet_seconds": 80.0,
     "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 16.47
+    "usual_tx_per_min": 16.56
   },
-  "depth": 0.55,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.474,
-    "energy": 0.671,
-    "unease": 0.313
+    "curiosity": 0.668,
+    "energy": 0.732,
+    "unease": 0.323
   },
-  "mood": "busy",
+  "mood": "restless",
   "notable": true,
   "source": "haiku",
-  "thought": "Traffic is crowding in faster than usual, and the gaps between blocks still stretch a little longer than I'd like. I want to lean in and see what's pushing, though part of me wants to keep my distance and watch from the corridor.",
+  "thought": "Traffic is pouring in much faster than usual, and the quiet gaps keep stretching just long enough to make me uneasy. I want to see what's pushing, though I'm still half hiding in the corridor.",
   "warmth": 0.5
 }
