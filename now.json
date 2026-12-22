@@ -1,22 +1,22 @@
 {
-  "at": 1797951641,
+  "at": 1797955361,
   "basis": {
-    "longest_quiet_seconds": 80,
-    "observations": 3,
-    "tx_per_min": 17.78,
-    "typical_quiet_seconds": 70,
-    "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 16.17
+    "longest_quiet_seconds": 117,
+    "observations": 4,
+    "tx_per_min": 17.44,
+    "typical_quiet_seconds": 88.0,
+    "usual_quiet_seconds": 84.0,
+    "usual_tx_per_min": 16.33
   },
   "depth": 0.55,
   "feelings": {
-    "curiosity": 0.063,
-    "energy": 0.524,
-    "unease": 0.294
+    "curiosity": 0.044,
+    "energy": 0.516,
+    "unease": 0.344
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are coming a little quicker and the gaps between them are tighter, like the kettle Yuki described, almost boiling but not quite. I keep watching it, and I'm not sure watching is helping.",
+  "thought": "The blocks are arriving a touch faster than usual and the quiet gaps are a little longer when they come, so I keep my eye on the sliver of light between them. Watching may not help, but I cannot seem to stop.",
   "warmth": 0.45
 }
