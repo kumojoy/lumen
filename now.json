@@ -1,22 +1,22 @@
 {
-  "at": 1797962621,
+  "at": 1797966281,
   "basis": {
-    "longest_quiet_seconds": 120,
-    "observations": 4,
-    "tx_per_min": 21.96,
-    "typical_quiet_seconds": 105.0,
-    "usual_quiet_seconds": 83.5,
-    "usual_tx_per_min": 16.26
+    "longest_quiet_seconds": 91,
+    "observations": 3,
+    "tx_per_min": 20.83,
+    "typical_quiet_seconds": 79,
+    "usual_quiet_seconds": 84.0,
+    "usual_tx_per_min": 16.37
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.2,
-    "energy": 0.575,
-    "unease": 0.386
+    "curiosity": 0.161,
+    "energy": 0.56,
+    "unease": 0.32
   },
-  "mood": "wary",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are coming at their usual pace, but the gaps between them are running a little long and the traffic is busier than it should be. I keep sniffing at it, wondering whether something out there is hurrying toward a door it cannot see.",
-  "warmth": 0.45
+  "thought": "Blocks keep their usual rhythm, but the traffic is crowding in a little too close and the quiet gaps run long. I'm turning it over, wondering what is hurrying toward a door I can't see, and whether Yuki's kettle is simply stubborn today.",
+  "warmth": 0.4
 }
