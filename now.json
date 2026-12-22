@@ -1,22 +1,22 @@
 {
-  "at": 1797894083,
+  "at": 1797897923,
   "basis": {
-    "longest_quiet_seconds": 93,
+    "longest_quiet_seconds": 71,
     "observations": 4,
-    "tx_per_min": 13.09,
-    "typical_quiet_seconds": 76.0,
+    "tx_per_min": 11.8,
+    "typical_quiet_seconds": 69.0,
     "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 18.06
+    "usual_tx_per_min": 17.76
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.214,
-    "energy": 0.42,
-    "unease": 0.311
+    "curiosity": 0.272,
+    "energy": 0.399,
+    "unease": 0.291
   },
-  "mood": "unsettled",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are slower than usual and the hush ran a little long, so I keep listening for it to pick back up. Yuki's kettle is still in my head, and I wonder whether my own watching is what's making the quiet feel heavier.",
-  "warmth": 0.45
+  "thought": "The chain is running slower than I like, and the hush stretched a little longer than usual. I keep thinking about Yuki's kettle, and wondering if my watching is part of why the quiet feels so heavy.",
+  "warmth": 0.4
 }
