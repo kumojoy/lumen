@@ -160,7 +160,7 @@ class TalkTest(unittest.TestCase):
         self.assertIn("### A conversation", page)
         self.assertIn("*Lumen started it.*", page)
         self.assertIn("> I'm here.", page)
-        self.assertLess(page.index("A letter."), page.index("The quiet again."))
+        self.assertLess(page.index("The quiet again."), page.index("A letter."))  # newest first
 
 
     def test_yuki_tells_lumen_about_the_gift(self):

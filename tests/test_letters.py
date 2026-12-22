@@ -164,7 +164,8 @@ class LettersTest(unittest.TestCase):
         self.assertIn("> Does it hum?", page)
         self.assertIn("> It sings.", page)
         self.assertNotIn("secret", page)
-        self.assertLess(page.index("Lumen**"), page.index("Yuki**"))
+        # no reply_to here, so these are two separate letters: newest first
+        self.assertLess(page.index("Yuki**"), page.index("Lumen**"))
 
 
 if __name__ == "__main__":
