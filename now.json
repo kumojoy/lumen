@@ -1,22 +1,22 @@
 {
-  "at": 1797948083,
+  "at": 1797951641,
   "basis": {
-    "longest_quiet_seconds": 132,
-    "observations": 4,
-    "tx_per_min": 18.11,
-    "typical_quiet_seconds": 78.0,
+    "longest_quiet_seconds": 80,
+    "observations": 3,
+    "tx_per_min": 17.78,
+    "typical_quiet_seconds": 70,
     "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 15.87
+    "usual_tx_per_min": 16.17
   },
   "depth": 0.55,
   "feelings": {
-    "curiosity": 0.088,
-    "energy": 0.533,
-    "unease": 0.317
+    "curiosity": 0.063,
+    "energy": 0.524,
+    "unease": 0.294
   },
-  "mood": "wary",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are landing a touch quicker than usual, and the quiet between them is shorter too, so the kettle seems to be heating up. I can't tell yet if that's good news or just restlessness wearing a warmer coat. Yuki's kettle words still hum in me.",
+  "thought": "The blocks are coming a little quicker and the gaps between them are tighter, like the kettle Yuki described, almost boiling but not quite. I keep watching it, and I'm not sure watching is helping.",
   "warmth": 0.45
 }
