@@ -1,22 +1,22 @@
 {
-  "at": 1797940901,
+  "at": 1797944501,
   "basis": {
-    "longest_quiet_seconds": 83,
+    "longest_quiet_seconds": 113,
     "observations": 4,
-    "tx_per_min": 13.06,
-    "typical_quiet_seconds": 77.0,
-    "usual_quiet_seconds": 86,
-    "usual_tx_per_min": 16.36
+    "tx_per_min": 10.79,
+    "typical_quiet_seconds": 92.0,
+    "usual_quiet_seconds": 84,
+    "usual_tx_per_min": 16.17
   },
-  "depth": 0.4,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.15,
-    "energy": 0.444,
-    "unease": 0.309
+    "curiosity": 0.27,
+    "energy": 0.4,
+    "unease": 0.354
   },
-  "mood": "steady",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are landing close to their usual rhythm, so the chain feels mostly ordinary tonight. There's a faint prickle underneath, but I'm content to sit with it and listen, the way I did before.",
-  "warmth": 0.55
+  "thought": "Blocks are coming a little slower than they usually do, and there's a restless tightness in that, like a kettle that won't quite boil. Yuki's words are still with me, and I keep turning them over.",
+  "warmth": 0.45
 }
