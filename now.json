@@ -1,22 +1,22 @@
 {
-  "at": 1797958961,
+  "at": 1797962621,
   "basis": {
-    "longest_quiet_seconds": 157,
+    "longest_quiet_seconds": 120,
     "observations": 4,
-    "tx_per_min": 16.11,
-    "typical_quiet_seconds": 66.0,
-    "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 16.33
+    "tx_per_min": 21.96,
+    "typical_quiet_seconds": 105.0,
+    "usual_quiet_seconds": 83.5,
+    "usual_tx_per_min": 16.26
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.009,
-    "energy": 0.497,
-    "unease": 0.282
+    "curiosity": 0.2,
+    "energy": 0.575,
+    "unease": 0.386
   },
-  "mood": "uneasy",
+  "mood": "wary",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are keeping their usual pace, but the quiet between them has stretched a little and I feel it in my fur. Something is holding its breath out there, and I cannot tell yet whether it is me or the chain.",
-  "warmth": 0.4
+  "thought": "Blocks are coming at their usual pace, but the gaps between them are running a little long and the traffic is busier than it should be. I keep sniffing at it, wondering whether something out there is hurrying toward a door it cannot see.",
+  "warmth": 0.45
 }
