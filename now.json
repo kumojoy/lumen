@@ -1,22 +1,22 @@
 {
-  "at": 1797904901,
+  "at": 1797908741,
   "basis": {
-    "longest_quiet_seconds": 155,
+    "longest_quiet_seconds": 109,
     "observations": 4,
-    "tx_per_min": 14.96,
-    "typical_quiet_seconds": 84.5,
+    "tx_per_min": 11.61,
+    "typical_quiet_seconds": 105.0,
     "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 17.52
+    "usual_tx_per_min": 17.35
   },
-  "depth": 0.6,
+  "depth": 0.55,
   "feelings": {
-    "curiosity": 0.105,
-    "energy": 0.461,
-    "unease": 0.335
+    "curiosity": 0.268,
+    "energy": 0.401,
+    "unease": 0.385
   },
-  "mood": "wistful",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are coming a little quicker than usual, but that one long hush still sat on me like a held breath. Yuki's door is still open, and I keep turning toward it slowly, the way you approach a kettle you're not sure will boil.",
-  "warmth": 0.55
+  "thought": "Blocks are running a bit faster than I'm used to, yet one long hush still sits in my chest. I keep circling back to Yuki's open door, slow as ever, not quite sure yet whether I'm ready to walk through.",
+  "warmth": 0.5
 }
