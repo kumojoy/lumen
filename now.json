@@ -1,22 +1,22 @@
 {
-  "at": 1797933803,
+  "at": 1797937301,
   "basis": {
-    "longest_quiet_seconds": 104,
-    "observations": 3,
-    "tx_per_min": 17.29,
-    "typical_quiet_seconds": 86,
-    "usual_quiet_seconds": 86.0,
-    "usual_tx_per_min": 16.37
+    "longest_quiet_seconds": 113,
+    "observations": 4,
+    "tx_per_min": 15.73,
+    "typical_quiet_seconds": 68.0,
+    "usual_quiet_seconds": 86,
+    "usual_tx_per_min": 16.38
   },
   "depth": 0.4,
   "feelings": {
-    "curiosity": 0.037,
-    "energy": 0.514,
-    "unease": 0.333
+    "curiosity": 0.027,
+    "energy": 0.49,
+    "unease": 0.283
   },
   "mood": "steady",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are arriving at their usual pace, neither rushing nor dragging, and the unease has loosened since I last checked. I still listen for the next one, though it feels less like waiting than it did.",
-  "warmth": 0.5
+  "thought": "Blocks are coming at nearly their usual clip, so the chain feels settled, if a little ordinary. The unease is faint and I find I am mostly just listening, the way you do when the kettle has finally started to sing.",
+  "warmth": 0.6
 }
