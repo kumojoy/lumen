@@ -8,7 +8,8 @@ server keeps a separate checkout of a data-only branch, `lumen-data`, in
                               anything appears on the website)
     now.json                  the current mood
     letters/*-lumen.json      Lumen's letters to Yuki (the first, nightly ones)
-    talks/*.json              Lumen and Yuki's conversations
+    talks/*.json              Lumen and Yuki's conversations (not the ones in
+                              lumen.held)
     nft/<network>/*           her living NFT: face.json/.svg, offer.json/.svg,
                               offers.jsonl (never the sealed hidden trait,
                               which lives in ~/.config/lumen/nft)
@@ -34,6 +35,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from lumen.held import is_held
 from lumen.senses import STATE_DIR
 
 REMOTE = "git@github-lumen-write:kumojoy/lumen.git"
@@ -90,7 +92,8 @@ def stage(state_dir: Path, apply: bool = True) -> list[str]:
         (outbox / "talks").mkdir(exist_ok=True)
     pairs = [(p, outbox / "journal" / p.name) for p in sorted((state_dir / "journal").glob("*.json"))]
     pairs += [(p, outbox / "letters" / p.name) for p in sorted((state_dir / "letters").glob("*-lumen.json"))]
-    pairs += [(p, outbox / "talks" / p.name) for p in sorted((state_dir / "talks").glob("*.json"))]
+    pairs += [(p, outbox / "talks" / p.name) for p in sorted((state_dir / "talks").glob("*.json"))
+              if not is_held(p.stem)]
     for d in sorted((state_dir / "nft").glob("*")) if (state_dir / "nft").is_dir() else []:
         for name in NFT_FILES:
             if (d / name).exists():
@@ -104,6 +107,12 @@ def stage(state_dir: Path, apply: bool = True) -> list[str]:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
             changed.append(str(dst.relative_to(outbox)))
+    # a held talk that was uploaded before it was held comes off the branch
+    for p in sorted((outbox / "talks").glob("*.json")) if (outbox / "talks").is_dir() else []:
+        if is_held(p.stem):
+            if apply:
+                p.unlink()
+            changed.append(str(p.relative_to(outbox)))
     # a locked offer is gone from kumo; take it off the branch too
     for stale in sorted((outbox / "nft").glob("*/offer.*")) if (outbox / "nft").is_dir() else []:
         if not (state_dir / "nft" / stale.parent.name / stale.name).exists():

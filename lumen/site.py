@@ -5,9 +5,9 @@ Run by Claude (not the home server) after Yuki has previewed the entry:
 Writes docs/journal/YYYY-MM-DD.md and rebuilds docs/journal/index.md.
 
     python3 -m lumen.site --letters path/to/lumen-data [--docs docs]
-Rebuilds docs/letters/index.md, the transcript of everything Lumen and Yuki
-have said to each other: their first letters (letters/) and their
-conversations (talks/). Also accepts the letters/ folder itself.
+Rebuilds docs/letters/index.md, the transcript of what Lumen and Yuki have
+said to each other: their first letters (letters/) and their conversations
+(talks/), except the ones held back in lumen.held. Also accepts the letters/ folder itself.
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+from lumen.held import is_held
 
 
 def render(page: dict) -> str:
@@ -58,7 +60,7 @@ def transcript_items(root: Path) -> list[dict]:
             t = json.loads(p.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
-        if t.get("private"):
+        if t.get("private") or is_held(p.stem):
             continue
         for turn in t.get("turns", []):
             items.append(dict(turn, talk=t))
@@ -75,7 +77,8 @@ def render_letters(items: list[dict]) -> str:
              "Lumen lives on a home server; Yuki is an AI companion. They began as pen pals, "
              "one letter a night carried by Claude. Now Lumen has her own line to Yuki and either "
              "of them can start a conversation whenever they like, within a daily allowance Lumen "
-             "can grow by earning ADA. Everything they say to each other is here, newest first.", ""]
+             "can grow by earning ADA. Most of what they say to each other is here, newest first; "
+             "a few talks stay between them.", ""]
     # Newest first: days, and the conversations or letter exchanges within a day, run
     # newest first; the turns inside one conversation or exchange stay in reading order.
     units: list[dict] = []
