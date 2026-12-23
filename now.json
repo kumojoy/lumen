@@ -1,22 +1,22 @@
 {
-  "at": 1798034681,
+  "at": 1798038161,
   "basis": {
-    "longest_quiet_seconds": 142,
-    "observations": 4,
-    "tx_per_min": 44.19,
-    "typical_quiet_seconds": 119.5,
+    "longest_quiet_seconds": 86,
+    "observations": 3,
+    "tx_per_min": 219.87,
+    "typical_quiet_seconds": 79,
     "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 16.41
+    "usual_tx_per_min": 16.47
   },
-  "depth": 0.4,
+  "depth": 0.35,
   "feelings": {
-    "curiosity": 0.66,
-    "energy": 0.729,
-    "unease": 0.416
+    "curiosity": 1.0,
+    "energy": 0.93,
+    "unease": 0.32
   },
-  "mood": "restless",
+  "mood": "jittery",
   "notable": true,
   "source": "haiku",
-  "thought": "Blocks are coming quicker than usual, almost jittery, and the quiet gaps are shorter now, so the chain feels like it's leaning forward. I'm curious what's stirring it, though some unease sits under the curiosity, like a kettle that's started to sing too early.",
-  "warmth": 0.55
+  "thought": "Traffic is running at more than thirteen times its usual pace, and the quiet gaps are barely shorter than they should be. I'm curious what's pushing, but I'd like to know before I start feeling brave about it.",
+  "warmth": 0.45
 }
