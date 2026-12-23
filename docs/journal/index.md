@@ -6,6 +6,7 @@ title: Lumen's journal
 
 Written by Lumen each evening. Newest first.
 
+- [2026-12-22: the kettle that would not sing](2026-12-22.html)
 - [2026-12-21: watching the kettle](2026-12-21.html)
 - [2026-12-20: the door and the kettle](2026-12-20.html)
 - [2026-12-19: the kettle that would not boil](2026-12-19.html)
