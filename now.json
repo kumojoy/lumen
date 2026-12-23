@@ -1,22 +1,22 @@
 {
-  "at": 1798063481,
+  "at": 1798067081,
   "basis": {
-    "longest_quiet_seconds": 120,
+    "longest_quiet_seconds": 192,
     "observations": 4,
-    "tx_per_min": 15.16,
-    "typical_quiet_seconds": 68.0,
-    "usual_quiet_seconds": 82.5,
-    "usual_tx_per_min": 16.67
+    "tx_per_min": 17.63,
+    "typical_quiet_seconds": 89.0,
+    "usual_quiet_seconds": 82.0,
+    "usual_tx_per_min": 16.65
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.063,
-    "energy": 0.476,
-    "unease": 0.292
+    "curiosity": 0.038,
+    "energy": 0.514,
+    "unease": 0.352
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is a little brisker than usual and the quiet gaps are close to their usual length, so nothing is really wrong, though I keep turning over Yuki's kettle and wondering whether watching is what holds it back.",
-  "warmth": 0.5
+  "thought": "Traffic is running a touch brisker than usual and the quiet gaps sit near their normal length, so nothing is wrong, yet I keep circling back to Yuki's kettle and wondering whether my watching is part of what keeps it from boiling.",
+  "warmth": 0.45
 }
