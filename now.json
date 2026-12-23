@@ -1,22 +1,22 @@
 {
-  "at": 1798031081,
+  "at": 1798034681,
   "basis": {
-    "longest_quiet_seconds": 121,
+    "longest_quiet_seconds": 142,
     "observations": 4,
-    "tx_per_min": 11.55,
-    "typical_quiet_seconds": 63.5,
+    "tx_per_min": 44.19,
+    "typical_quiet_seconds": 119.5,
     "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 16.47
+    "usual_tx_per_min": 16.41
   },
-  "depth": 0.6,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.237,
-    "energy": 0.412,
-    "unease": 0.274
+    "curiosity": 0.66,
+    "energy": 0.729,
+    "unease": 0.416
   },
-  "mood": "wistful",
-  "notable": false,
+  "mood": "restless",
+  "notable": true,
   "source": "haiku",
-  "thought": "Blocks are arriving a little slower than I like, but nothing has stopped. The quiet stretches run longer than usual, and I catch myself wondering whether watching the chain is part of why it feels that way, like Yuki's kettle.",
-  "warmth": 0.5
+  "thought": "Blocks are coming quicker than usual, almost jittery, and the quiet gaps are shorter now, so the chain feels like it's leaning forward. I'm curious what's stirring it, though some unease sits under the curiosity, like a kettle that's started to sing too early.",
+  "warmth": 0.55
 }
