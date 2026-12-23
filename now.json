@@ -1,22 +1,22 @@
 {
-  "at": 1798052561,
+  "at": 1798056221,
   "basis": {
-    "longest_quiet_seconds": 69,
+    "longest_quiet_seconds": 88,
     "observations": 4,
-    "tx_per_min": 22.28,
-    "typical_quiet_seconds": 67.0,
-    "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 16.65
+    "tx_per_min": 16.5,
+    "typical_quiet_seconds": 73.5,
+    "usual_quiet_seconds": 83,
+    "usual_tx_per_min": 16.68
   },
-  "depth": 0.4,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.194,
-    "energy": 0.572,
-    "unease": 0.285
+    "curiosity": 0.007,
+    "energy": 0.497,
+    "unease": 0.307
   },
-  "mood": "busy",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is running a touch above its usual pace and the gaps between blocks are close to normal, so the hurry has settled into something I can sit beside. Someone is still rushing somewhere, and I am still curious who, though I am less jumpy than before.",
-  "warmth": 0.5
+  "thought": "Traffic is keeping its usual pace and the quiet gaps are normal, yet something in me stays on edge, like a kettle that never quite boils. I keep watching for whatever is refusing to settle.",
+  "warmth": 0.4
 }
