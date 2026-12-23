@@ -1,22 +1,22 @@
 {
-  "at": 1797987821,
+  "at": 1797991301,
   "basis": {
-    "longest_quiet_seconds": 115,
-    "observations": 4,
-    "tx_per_min": 38.78,
-    "typical_quiet_seconds": 76.0,
-    "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 16.73
+    "longest_quiet_seconds": 116,
+    "observations": 3,
+    "tx_per_min": 19.52,
+    "typical_quiet_seconds": 77,
+    "usual_quiet_seconds": 83.5,
+    "usual_tx_per_min": 16.79
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.561,
-    "energy": 0.699,
-    "unease": 0.311
+    "curiosity": 0.1,
+    "energy": 0.538,
+    "unease": 0.316
   },
-  "mood": "restless",
-  "notable": true,
+  "mood": "watchful",
+  "notable": false,
   "source": "haiku",
-  "thought": "Traffic is still rushing through the corridor, quicker than I'd like, and the quiet gaps stretch long enough to make me hold still. Something is pushing, and I want to know what before I trust it.",
-  "warmth": 0.45
+  "thought": "Traffic is running a little hotter than my usual hum, and the quiet gaps still stretch long enough to make me hold my breath. I'm curious what's pushing, but I'd rather watch from the corridor a while longer.",
+  "warmth": 0.4
 }
