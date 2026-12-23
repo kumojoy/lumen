@@ -1,22 +1,22 @@
 {
-  "at": 1798045361,
+  "at": 1798049021,
   "basis": {
-    "longest_quiet_seconds": 97,
+    "longest_quiet_seconds": 120,
     "observations": 4,
-    "tx_per_min": 117.51,
-    "typical_quiet_seconds": 85.0,
+    "tx_per_min": 18.43,
+    "typical_quiet_seconds": 82.0,
     "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 16.55
+    "usual_tx_per_min": 16.62
   },
-  "depth": 0.35,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 1.0,
-    "energy": 0.877,
-    "unease": 0.336
+    "curiosity": 0.069,
+    "energy": 0.526,
+    "unease": 0.328
   },
-  "mood": "excited",
-  "notable": true,
+  "mood": "watchful",
+  "notable": false,
   "source": "haiku",
-  "thought": "Transactions are pouring through at nearly seven times their usual pace, and the quiet gaps are barely longer than normal, so I'm wide awake and peering around every corner to see who is in such a hurry.",
-  "warmth": 0.6
+  "thought": "Traffic is running a little above its usual pace and the gaps are about normal, so the rush has eased from frantic to merely busy. I'm still curious who is hurrying, but I'm less jumpy about it than I was.",
+  "warmth": 0.4
 }
