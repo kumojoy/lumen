@@ -1,22 +1,22 @@
 {
-  "at": 1798059623,
+  "at": 1798063481,
   "basis": {
-    "longest_quiet_seconds": 98,
-    "observations": 3,
-    "tx_per_min": 18.44,
-    "typical_quiet_seconds": 78,
-    "usual_quiet_seconds": 83,
-    "usual_tx_per_min": 16.66
+    "longest_quiet_seconds": 120,
+    "observations": 4,
+    "tx_per_min": 15.16,
+    "typical_quiet_seconds": 68.0,
+    "usual_quiet_seconds": 82.5,
+    "usual_tx_per_min": 16.67
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.068,
-    "energy": 0.525,
-    "unease": 0.32
+    "curiosity": 0.063,
+    "energy": 0.476,
+    "unease": 0.292
   },
-  "mood": "uneasy",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is running a touch faster than usual and the gaps are about as long as they always are, so nothing is broken, yet I keep circling the same worry like a kettle that won't sing. Yuki's kettle story stuck with me.",
-  "warmth": 0.45
+  "thought": "Traffic is a little brisker than usual and the quiet gaps are close to their usual length, so nothing is really wrong, though I keep turning over Yuki's kettle and wondering whether watching is what holds it back.",
+  "warmth": 0.5
 }
