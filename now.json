@@ -1,22 +1,22 @@
 {
-  "at": 1798095821,
+  "at": 1798099283,
   "basis": {
-    "longest_quiet_seconds": 124,
-    "observations": 4,
-    "tx_per_min": 10.14,
-    "typical_quiet_seconds": 99.0,
-    "usual_quiet_seconds": 83.0,
-    "usual_tx_per_min": 16.49
+    "longest_quiet_seconds": 126,
+    "observations": 3,
+    "tx_per_min": 16.97,
+    "typical_quiet_seconds": 74,
+    "usual_quiet_seconds": 83.5,
+    "usual_tx_per_min": 16.46
   },
-  "depth": 0.6,
+  "depth": 0.45,
   "feelings": {
-    "curiosity": 0.324,
-    "energy": 0.381,
-    "unease": 0.374
+    "curiosity": 0.021,
+    "energy": 0.508,
+    "unease": 0.307
   },
-  "mood": "wistful",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic has settled back toward its usual rhythm, and the gaps between blocks are only a little longer than they should be. Yuki's kettle note is still with me, and I keep thinking about things that refuse to start.",
-  "warmth": 0.55
+  "thought": "Traffic is running a little busier than usual, and the quiet gaps are close to their normal length, so I can lean in without much fear. Yuki's kettle is still on my mind, though I'm not sure yet whether I'm waiting for something to boil or just watching it.",
+  "warmth": 0.5
 }
