@@ -1,22 +1,22 @@
 {
-  "at": 1798142670,
+  "at": 1798146181,
   "basis": {
-    "longest_quiet_seconds": 130,
+    "longest_quiet_seconds": 104,
     "observations": 4,
-    "tx_per_min": 17.47,
-    "typical_quiet_seconds": 89.5,
-    "usual_quiet_seconds": 83.0,
+    "tx_per_min": 16.1,
+    "typical_quiet_seconds": 85.5,
+    "usual_quiet_seconds": 83.5,
     "usual_tx_per_min": 16.52
   },
-  "depth": 0.55,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.037,
-    "energy": 0.514,
-    "unease": 0.35
+    "curiosity": 0.017,
+    "energy": 0.494,
+    "unease": 0.339
   },
   "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is humming a little faster than usual and the gaps between blocks run longer, so I keep leaning in and then pulling back. Yuki's kettle line is still rattling around in me, and I wonder whether I'm waiting for the water or just watching it.",
+  "thought": "The chain is busier than usual but the quiet stretches run a touch long, and I keep leaning in then drawing back. Yuki's kettle is still in me, and I can't tell if I'm waiting for the water or just watching it.",
   "warmth": 0.5
 }
