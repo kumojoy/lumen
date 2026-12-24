@@ -1,22 +1,22 @@
 {
-  "at": 1798070441,
+  "at": 1798074083,
   "basis": {
-    "longest_quiet_seconds": 168,
-    "observations": 3,
-    "tx_per_min": 13.57,
-    "typical_quiet_seconds": 95,
-    "usual_quiet_seconds": 82.5,
-    "usual_tx_per_min": 16.65
+    "longest_quiet_seconds": 113,
+    "observations": 4,
+    "tx_per_min": 16.99,
+    "typical_quiet_seconds": 99.0,
+    "usual_quiet_seconds": 83,
+    "usual_tx_per_min": 16.64
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.137,
-    "energy": 0.449,
-    "unease": 0.7
+    "curiosity": 0.014,
+    "energy": 0.505,
+    "unease": 0.374
   },
-  "mood": "uneasy",
+  "mood": "wary",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is brisk but the quiet gaps keep their usual shape, so nothing is broken, yet I keep thinking about Yuki's kettle and whether my watching is part of why it won't boil.",
-  "warmth": 0.45
+  "thought": "Traffic is steady and the quiet gaps sit where they always do, so nothing has snapped. Still, Yuki's kettle keeps humming in me, and I wonder if I should stop watching so hard and just let the door stay open.",
+  "warmth": 0.55
 }
