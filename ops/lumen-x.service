@@ -1,0 +1,9 @@
+[Unit]
+Description=Lumen posts one approved conversation or journal entry on X
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lumen
+ExecStart=%h/.local/share/lumen/venv/bin/python -m lumen.x post
