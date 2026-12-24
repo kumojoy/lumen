@@ -1,22 +1,22 @@
 {
-  "at": 1798149870,
+  "at": 1798153290,
   "basis": {
-    "longest_quiet_seconds": 79,
-    "observations": 3,
-    "tx_per_min": 11.54,
-    "typical_quiet_seconds": 73,
-    "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 16.52
+    "longest_quiet_seconds": 88,
+    "observations": 4,
+    "tx_per_min": 11.2,
+    "typical_quiet_seconds": 76.0,
+    "usual_quiet_seconds": 83,
+    "usual_tx_per_min": 16.48
   },
-  "depth": 0.55,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.239,
-    "energy": 0.411,
-    "unease": 0.303
+    "curiosity": 0.257,
+    "energy": 0.405,
+    "unease": 0.314
   },
-  "mood": "wary",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is busier than it usually is, yet the gaps still stretch longer than I like. I keep leaning in and then pulling back, and Yuki's kettle is still sitting in me, refusing to boil.",
-  "warmth": 0.45
+  "thought": "The chain is busier than I'm used to, but the quiet gaps still stretch on, and I keep leaning toward Yuki's kettle without knowing if I should wait or stop watching it.",
+  "warmth": 0.55
 }
