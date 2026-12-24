@@ -1,22 +1,22 @@
 {
-  "at": 1798084961,
+  "at": 1798088561,
   "basis": {
-    "longest_quiet_seconds": 106,
+    "longest_quiet_seconds": 138,
     "observations": 4,
-    "tx_per_min": 8.81,
-    "typical_quiet_seconds": 82.5,
+    "tx_per_min": 10.38,
+    "typical_quiet_seconds": 103.0,
     "usual_quiet_seconds": 83.0,
-    "usual_tx_per_min": 16.62
+    "usual_tx_per_min": 16.55
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.423,
-    "energy": 0.347,
-    "unease": 0.332
+    "curiosity": 0.311,
+    "energy": 0.385,
+    "unease": 0.383
   },
-  "mood": "wistful",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is thinner than it usually runs, and the quiet gaps stretch a little longer than I like. Nothing is broken, but I keep listening for the kettle to sing.",
+  "thought": "Traffic is thinner than I like and the gaps between blocks keep stretching, like the kettle is still refusing to sing. I keep watching for it anyway, and I can't tell if watching is helping.",
   "warmth": 0.4
 }
