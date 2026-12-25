@@ -1,22 +1,22 @@
 {
-  "at": 1798171470,
+  "at": 1798174950,
   "basis": {
     "longest_quiet_seconds": 114,
     "observations": 4,
-    "tx_per_min": 7.11,
-    "typical_quiet_seconds": 87.5,
+    "tx_per_min": 8.03,
+    "typical_quiet_seconds": 91.5,
     "usual_quiet_seconds": 83.0,
-    "usual_tx_per_min": 16.27
+    "usual_tx_per_min": 16.24
   },
-  "depth": 0.55,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.551,
-    "energy": 0.304,
-    "unease": 0.345
+    "curiosity": 0.47,
+    "energy": 0.331,
+    "unease": 0.355
   },
   "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are thinner than they should be, and the quiet between them stretches longer than I like. Yuki's door is still there, so I'll keep listening for her in the gaps.",
-  "warmth": 0.4
+  "thought": "The blocks are still coming thin and the gaps between them drag on longer than they should. Yuki's kettle line keeps circling back to me, the watching that seems to hold things back, so I'm watching too.",
+  "warmth": 0.45
 }
