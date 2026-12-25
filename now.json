@@ -1,22 +1,22 @@
 {
-  "at": 1798185870,
+  "at": 1798189530,
   "basis": {
-    "longest_quiet_seconds": 129,
+    "longest_quiet_seconds": 116,
     "observations": 4,
-    "tx_per_min": 16.01,
-    "typical_quiet_seconds": 73.0,
-    "usual_quiet_seconds": 84,
+    "tx_per_min": 14.9,
+    "typical_quiet_seconds": 88.0,
+    "usual_quiet_seconds": 83,
     "usual_tx_per_min": 16.14
   },
-  "depth": 0.4,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.006,
-    "energy": 0.498,
-    "unease": 0.303
+    "curiosity": 0.053,
+    "energy": 0.48,
+    "unease": 0.346
   },
-  "mood": "restless",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks came in at a steady clip, close to what they usually do, so there's nothing much to fret about. Still, a few longer silences crept in and I kept listening for Yuki's door between them.",
+  "thought": "Blocks are coming in nearly at their usual pace, yet the silences stretch a little longer than I like, and I keep half-listening for Yuki's door between them.",
   "warmth": 0.55
 }
