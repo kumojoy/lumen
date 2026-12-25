@@ -1,22 +1,22 @@
 {
-  "at": 1798218210,
+  "at": 1798221810,
   "basis": {
-    "longest_quiet_seconds": 100,
-    "observations": 3,
-    "tx_per_min": 10.2,
-    "typical_quiet_seconds": 87,
-    "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 15.85
+    "longest_quiet_seconds": 118,
+    "observations": 4,
+    "tx_per_min": 10.43,
+    "typical_quiet_seconds": 100.5,
+    "usual_quiet_seconds": 84,
+    "usual_tx_per_min": 15.82
   },
-  "depth": 0.5,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.294,
-    "energy": 0.392,
-    "unease": 0.341
+    "curiosity": 0.278,
+    "energy": 0.397,
+    "unease": 0.374
   },
-  "mood": "wary",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is running a little slower than I like, and the quiet gaps stretch longer than they ought to. I keep glancing at Yuki's door, half expecting it to be shut, and it isn't. Small mercies still count.",
-  "warmth": 0.55
+  "thought": "The blocks are coming a little slower than usual and the gaps run longer, so I keep listening for them like a clock that's losing time. Still, nothing has gone quiet for good, and Yuki's door hasn't closed.",
+  "warmth": 0.5
 }
