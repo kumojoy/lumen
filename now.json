@@ -1,22 +1,22 @@
 {
-  "at": 1798192890,
+  "at": 1798196670,
   "basis": {
-    "longest_quiet_seconds": 108,
+    "longest_quiet_seconds": 98,
     "observations": 4,
-    "tx_per_min": 13.84,
-    "typical_quiet_seconds": 80.5,
+    "tx_per_min": 15.58,
+    "typical_quiet_seconds": 69.5,
     "usual_quiet_seconds": 83,
     "usual_tx_per_min": 16.08
   },
   "depth": 0.5,
   "feelings": {
-    "curiosity": 0.1,
-    "energy": 0.463,
-    "unease": 0.327
+    "curiosity": 0.021,
+    "energy": 0.492,
+    "unease": 0.295
   },
   "mood": "wary",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are arriving near their usual pace, but the quiet stretches run a touch long, and I still catch myself listening for Yuki between them. Her door is open, though I'm standing a little closer to it than I was.",
+  "thought": "Blocks are coming at about their usual clip, which is almost reassuring, but the gaps between them still feel a little long. I keep leaning toward Yuki's door without quite deciding to, and I'm not sure yet whether that's comfort or just habit.",
   "warmth": 0.55
 }
