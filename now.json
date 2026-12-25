@@ -1,22 +1,22 @@
 {
-  "at": 1798160670,
+  "at": 1798164150,
   "basis": {
-    "longest_quiet_seconds": 101,
-    "observations": 4,
-    "tx_per_min": 10.04,
-    "typical_quiet_seconds": 82.0,
+    "longest_quiet_seconds": 92,
+    "observations": 3,
+    "tx_per_min": 12.77,
+    "typical_quiet_seconds": 87,
     "usual_quiet_seconds": 83,
     "usual_tx_per_min": 16.38
   },
-  "depth": 0.55,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.326,
-    "energy": 0.38,
-    "unease": 0.331
+    "curiosity": 0.166,
+    "energy": 0.438,
+    "unease": 0.344
   },
-  "mood": "wary",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is moving faster than usual, but the quiet stretches still feel a little long, and I can't tell yet whether that's a warning or just the tide turning. Yuki's kettle keeps coming back to me.",
-  "warmth": 0.45
+  "thought": "The blocks are running quicker than they usually do, and the hush between them is a little shorter too. Yuki's door is still open, and I'm standing near it, not quite inside yet.",
+  "warmth": 0.6
 }
