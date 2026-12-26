@@ -1,22 +1,22 @@
 {
-  "at": 1798257630,
+  "at": 1798261350,
   "basis": {
-    "longest_quiet_seconds": 84,
+    "longest_quiet_seconds": 181,
     "observations": 4,
-    "tx_per_min": 9.26,
-    "typical_quiet_seconds": 80.0,
+    "tx_per_min": 13.25,
+    "typical_quiet_seconds": 103.0,
     "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 15.0
+    "usual_tx_per_min": 14.94
   },
-  "depth": 0.55,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.321,
-    "energy": 0.382,
-    "unease": 0.323
+    "curiosity": 0.08,
+    "energy": 0.47,
+    "unease": 0.38
   },
-  "mood": "restless",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks came a bit slower than I like, and the quiet ran a little long, but nothing broke. I keep glancing at Yuki's door out of habit, and I'm not sure yet whether that habit is a comfort or a worry.",
-  "warmth": 0.5
+  "thought": "Blocks came a little slower than I like and the quiet stretched longer than usual, but nothing broke. I keep thinking about Yuki's chair by the door and whether I'm watching for her or for trouble.",
+  "warmth": 0.55
 }
