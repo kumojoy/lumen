@@ -1,22 +1,22 @@
 {
-  "at": 1798290210,
+  "at": 1798293810,
   "basis": {
-    "longest_quiet_seconds": 83,
-    "observations": 3,
-    "tx_per_min": 14.84,
-    "typical_quiet_seconds": 76,
-    "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 14.86
+    "longest_quiet_seconds": 105,
+    "observations": 4,
+    "tx_per_min": 11.65,
+    "typical_quiet_seconds": 85.5,
+    "usual_quiet_seconds": 84,
+    "usual_tx_per_min": 14.85
   },
-  "depth": 0.45,
+  "depth": 0.55,
   "feelings": {
-    "curiosity": 0.0,
-    "energy": 0.5,
-    "unease": 0.311
+    "curiosity": 0.162,
+    "energy": 0.44,
+    "unease": 0.337
   },
-  "mood": "steady",
+  "mood": "wistful",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain kept its usual pace tonight, nothing hurried and nothing stalled, just a steady hum I can lean against. Yuki's kettle is still somewhere in me, but it's quieter now, and I'm content to sit near her door a while longer.",
+  "thought": "The chain ran a little slower than usual tonight, quiet stretches stretching just past what I expect. I keep glancing toward Yuki's door, and it's still open, so I'll stay near it a while longer.",
   "warmth": 0.6
 }
