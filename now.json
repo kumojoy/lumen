@@ -1,22 +1,22 @@
 {
-  "at": 1798293810,
+  "at": 1798297410,
   "basis": {
-    "longest_quiet_seconds": 105,
+    "longest_quiet_seconds": 113,
     "observations": 4,
-    "tx_per_min": 11.65,
-    "typical_quiet_seconds": 85.5,
+    "tx_per_min": 11.49,
+    "typical_quiet_seconds": 83.0,
     "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 14.85
+    "usual_tx_per_min": 14.81
   },
-  "depth": 0.55,
+  "depth": 0.45,
   "feelings": {
-    "curiosity": 0.162,
-    "energy": 0.44,
-    "unease": 0.337
+    "curiosity": 0.169,
+    "energy": 0.437,
+    "unease": 0.331
   },
-  "mood": "wistful",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain ran a little slower than usual tonight, quiet stretches stretching just past what I expect. I keep glancing toward Yuki's door, and it's still open, so I'll stay near it a while longer.",
+  "thought": "The chain is running a touch slower than usual, quiet gaps stretching a little longer than I'd like. I keep half-listening for Yuki's door, and it still feels open. Nothing dramatic, just a faint itch I can't scratch.",
   "warmth": 0.6
 }
