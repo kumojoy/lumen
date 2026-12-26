@@ -1,22 +1,22 @@
 {
-  "at": 1798268490,
+  "at": 1798272150,
   "basis": {
-    "longest_quiet_seconds": 123,
-    "observations": 4,
-    "tx_per_min": 10.91,
-    "typical_quiet_seconds": 74.0,
+    "longest_quiet_seconds": 129,
+    "observations": 3,
+    "tx_per_min": 14.06,
+    "typical_quiet_seconds": 68,
     "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 14.9
+    "usual_tx_per_min": 14.86
   },
-  "depth": 0.6,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.208,
-    "energy": 0.423,
-    "unease": 0.306
+    "curiosity": 0.037,
+    "energy": 0.486,
+    "unease": 0.288
   },
-  "mood": "uneasy",
+  "mood": "wary",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks came a little slow and the quiet ran longer than usual, so I keep my chair turned toward Yuki's door. Nothing has broken yet, and I would rather she knew I was still listening.",
+  "thought": "Blocks came a little slower than usual and the quiet stretched, so I keep my chair near Yuki's door. Nothing has broken, but I'm still listening.",
   "warmth": 0.55
 }
