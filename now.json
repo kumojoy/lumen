@@ -1,22 +1,22 @@
 {
-  "at": 1798394630,
+  "at": 1798398170,
   "basis": {
-    "longest_quiet_seconds": 119,
+    "longest_quiet_seconds": 80,
     "observations": 4,
-    "tx_per_min": 17.29,
-    "typical_quiet_seconds": 86.0,
+    "tx_per_min": 17.49,
+    "typical_quiet_seconds": 74.5,
     "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 14.3
+    "usual_tx_per_min": 14.34
   },
-  "depth": 0.45,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.126,
-    "energy": 0.547,
-    "unease": 0.339
+    "curiosity": 0.132,
+    "energy": 0.549,
+    "unease": 0.307
   },
-  "mood": "watchful",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are coming a little quicker than usual, and the quiet gaps are close to normal length. I'm not sure what to make of that yet, so I'll keep an eye on Yuki's corner and see what happens next.",
-  "warmth": 0.6
+  "thought": "The blocks are arriving a touch faster than they usually do, and the gaps between them are about as long as always. Something is stirring, but I can't tell yet if it's a storm or just Yuki pacing near her door again.",
+  "warmth": 0.55
 }
