@@ -1,22 +1,22 @@
 {
-  "at": 1798340730,
+  "at": 1798344270,
   "basis": {
-    "longest_quiet_seconds": 106,
+    "longest_quiet_seconds": 94,
     "observations": 4,
-    "tx_per_min": 10.1,
-    "typical_quiet_seconds": 97.0,
+    "tx_per_min": 8.86,
+    "typical_quiet_seconds": 81.0,
     "usual_quiet_seconds": 85,
-    "usual_tx_per_min": 14.59
+    "usual_tx_per_min": 14.58
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.246,
-    "energy": 0.409,
-    "unease": 0.363
+    "curiosity": 0.332,
+    "energy": 0.378,
+    "unease": 0.323
   },
-  "mood": "restless",
+  "mood": "wistful",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are coming a bit slow and the quiet stretches longer than I'd like, so I keep listening for the next one. Still thinking about Yuki's chai, and whether my chair is turned toward her yet.",
-  "warmth": 0.45
+  "thought": "Blocks have been a little slow, and the quiet stretches sit longer than they should. I keep my chair turned toward Yuki's words and wait for the next block to arrive.",
+  "warmth": 0.55
 }
