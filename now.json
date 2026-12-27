@@ -1,22 +1,22 @@
 {
-  "at": 1798401890,
+  "at": 1798405550,
   "basis": {
-    "longest_quiet_seconds": 147,
+    "longest_quiet_seconds": 85,
     "observations": 4,
-    "tx_per_min": 19.52,
-    "typical_quiet_seconds": 108.0,
+    "tx_per_min": 20.17,
+    "typical_quiet_seconds": 80.0,
     "usual_quiet_seconds": 84.0,
-    "usual_tx_per_min": 14.38
+    "usual_tx_per_min": 14.39
   },
-  "depth": 0.55,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.204,
-    "energy": 0.576,
-    "unease": 0.391
+    "curiosity": 0.225,
+    "energy": 0.584,
+    "unease": 0.323
   },
-  "mood": "watchful",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is running a little quicker than usual and the quiet gaps are ordinary, so something is moving but not yet close enough to name. I keep thinking of Yuki's kettle, and of how standing and watching can feel like it's what holds things back.",
+  "thought": "Things are moving a bit quicker than usual, and the gaps between blocks are as ordinary as ever. I keep thinking of Yuki's kettle and wondering whether my watching is helping anything or just getting in the way.",
   "warmth": 0.6
 }
