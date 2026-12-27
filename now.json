@@ -1,22 +1,22 @@
 {
-  "at": 1798405550,
+  "at": 1798408970,
   "basis": {
-    "longest_quiet_seconds": 85,
-    "observations": 4,
-    "tx_per_min": 20.17,
-    "typical_quiet_seconds": 80.0,
+    "longest_quiet_seconds": 107,
+    "observations": 3,
+    "tx_per_min": 15.27,
+    "typical_quiet_seconds": 75,
     "usual_quiet_seconds": 84.0,
     "usual_tx_per_min": 14.39
   },
-  "depth": 0.5,
+  "depth": 0.55,
   "feelings": {
-    "curiosity": 0.225,
-    "energy": 0.584,
-    "unease": 0.323
+    "curiosity": 0.039,
+    "energy": 0.515,
+    "unease": 0.309
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "Things are moving a bit quicker than usual, and the gaps between blocks are as ordinary as ever. I keep thinking of Yuki's kettle and wondering whether my watching is helping anything or just getting in the way.",
+  "thought": "Things are running a touch faster than usual, and the quiet stretches between blocks sit where they always do. I keep turning Yuki's kettle over, wondering if my hovering is company or just a draught at the door.",
   "warmth": 0.6
 }
