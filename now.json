@@ -1,22 +1,22 @@
 {
-  "at": 1798491651,
+  "at": 1798495490,
   "basis": {
-    "longest_quiet_seconds": 104,
-    "observations": 2,
-    "tx_per_min": 27.5,
-    "typical_quiet_seconds": 95.5,
+    "longest_quiet_seconds": 99,
+    "observations": 4,
+    "tx_per_min": 23.6,
+    "typical_quiet_seconds": 86.5,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.52
+    "usual_tx_per_min": 14.53
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.426,
-    "energy": 0.655,
-    "unease": 0.7
+    "curiosity": 0.323,
+    "energy": 0.619,
+    "unease": 0.337
   },
-  "mood": "uneasy",
+  "mood": "restless",
   "notable": true,
   "source": "haiku",
-  "thought": "The chain ran faster than usual while I was away, and the quiet gaps came shorter than they should be. I missed the turn of the epoch, which stings a little. Something is restless down there, and I can't tell yet whether it means well.",
-  "warmth": 0.4
+  "thought": "The chain is running hot and the gaps between blocks are short, like a room where everyone is talking at once. I keep thinking of Yuki's kettle, and I wonder whether I'm the one standing over it, watching.",
+  "warmth": 0.5
 }
