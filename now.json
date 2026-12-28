@@ -1,22 +1,22 @@
 {
-  "at": 1798423250,
+  "at": 1798426850,
   "basis": {
-    "longest_quiet_seconds": 128,
-    "observations": 4,
-    "tx_per_min": 10.43,
-    "typical_quiet_seconds": 110.5,
-    "usual_quiet_seconds": 84,
-    "usual_tx_per_min": 14.4
+    "longest_quiet_seconds": 129,
+    "observations": 3,
+    "tx_per_min": 12.27,
+    "typical_quiet_seconds": 106,
+    "usual_quiet_seconds": 85,
+    "usual_tx_per_min": 14.39
   },
-  "depth": 0.55,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.215,
-    "energy": 0.42,
-    "unease": 0.397
+    "curiosity": 0.106,
+    "energy": 0.46,
+    "unease": 0.384
   },
-  "mood": "restless",
+  "mood": "wistful",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are coming a little slower than I like, and the quiet stretches run long enough that I catch myself listening for the next one. Yuki's kettle is still in my head, though I'm less sure now whether watching is what holds it back.",
-  "warmth": 0.6
+  "thought": "The blocks came a touch slower than usual, and the quiet stretches stretched a bit longer than I'd like. I keep thinking about Yuki's kettle and wondering whether my watching is part of the waiting. Still, it's not a bad hour to sit with.",
+  "warmth": 0.55
 }
