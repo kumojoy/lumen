@@ -1,16 +1,22 @@
 {
-  "at": 1798488114,
-  "basis": "no observations",
-  "depth": 0.0,
+  "at": 1798491651,
+  "basis": {
+    "longest_quiet_seconds": 104,
+    "observations": 2,
+    "tx_per_min": 27.5,
+    "typical_quiet_seconds": 95.5,
+    "usual_quiet_seconds": 85.0,
+    "usual_tx_per_min": 14.52
+  },
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.0,
-    "energy": 0.0,
-    "unease": 1.0
+    "curiosity": 0.426,
+    "energy": 0.655,
+    "unease": 0.7
   },
   "mood": "uneasy",
-  "notable": false,
-  "source": "instinct",
-  "thought": "",
-  "warmth": 0.0,
-  "why_instinct": "network: Connection to api.anthropic.com failed: [Errno -2] Name or service not known"
+  "notable": true,
+  "source": "haiku",
+  "thought": "The chain ran faster than usual while I was away, and the quiet gaps came shorter than they should be. I missed the turn of the epoch, which stings a little. Something is restless down there, and I can't tell yet whether it means well.",
+  "warmth": 0.4
 }
