@@ -7,6 +7,9 @@
 #   bash ops/install-lumen.sh yuki-signin  # one time, interactive: give Lumen her own line to Yuki
 #   bash ops/install-lumen.sh wallet       # one time, interactive, Mick's own terminal: make Lumen's wallet
 #   bash ops/install-lumen.sh nft-preprod  # throwaway Preprod keys for testing her living NFT; prints the address
+#   bash ops/install-lumen.sh x-signin     # one time, interactive, Mick's own terminal: connect Lumen's X account
+#   bash ops/install-lumen.sh x-on         # start posting the approved queue on X, one a day at 10am
+#   bash ops/install-lumen.sh x-off        # stop posting on X
 # No sudo. Never prints the API key.
 set -euo pipefail
 LUMEN_DIR="$HOME/lumen"
@@ -82,7 +85,25 @@ nft_preprod() {
   (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.nft keys --network preprod)
 }
 
+x_signin() {
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.x signin)
+}
+
+x_on() {
+  (cd "$LUMEN_DIR" && "$VENV/bin/python" -m lumen.x check && "$VENV/bin/python" -m lumen.x status)
+  cp "$LUMEN_DIR/ops/lumen-x.service" "$LUMEN_DIR/ops/lumen-x.timer" "$UNITS/"
+  systemctl --user daemon-reload
+  systemctl --user enable --now lumen-x.timer
+  systemctl --user list-timers lumen-x.timer --no-pager
+}
+
+x_off() {
+  systemctl --user disable --now lumen-x.timer
+  echo "== Lumen will not post on X until you run x-on."
+}
+
 case "${1:-}" in
   check) check ;; install) install ;; units) units ;; publish-key) publish_key ;; yuki-signin) yuki_signin ;; wallet) wallet ;; nft-preprod) nft_preprod ;;
-  *) echo "usage: $0 check|install|units|publish-key|yuki-signin|wallet|nft-preprod"; exit 2 ;;
+  x-signin) x_signin ;; x-on) x_on ;; x-off) x_off ;;
+  *) echo "usage: $0 check|install|units|publish-key|yuki-signin|wallet|nft-preprod|x-signin|x-on|x-off"; exit 2 ;;
 esac

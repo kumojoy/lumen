@@ -1,0 +1,8 @@
+[Unit]
+Description=Once a day, Lumen shares something on X (off until `install-lumen.sh x-on`)
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 America/Boise
+
+[Install]
+WantedBy=timers.target
