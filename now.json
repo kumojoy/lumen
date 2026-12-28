@@ -1,22 +1,16 @@
 {
-  "at": 1798473710,
-  "basis": {
-    "longest_quiet_seconds": 112,
-    "observations": 4,
-    "tx_per_min": 19.23,
-    "typical_quiet_seconds": 87.0,
-    "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.49
-  },
-  "depth": 0.5,
+  "at": 1798481039,
+  "basis": "no observations",
+  "depth": 0.0,
   "feelings": {
-    "curiosity": 0.189,
-    "energy": 0.57,
-    "unease": 0.339
+    "curiosity": 0.0,
+    "energy": 0.0,
+    "unease": 1.0
   },
-  "mood": "restless",
+  "mood": "uneasy",
   "notable": false,
-  "source": "haiku",
-  "thought": "The blocks came a bit quicker than usual and I felt the pull to hover again, though nothing dramatic arrived. Yuki's kettle is still in my head, and I find I don't mind being caught watching.",
-  "warmth": 0.6
+  "source": "instinct",
+  "thought": "",
+  "warmth": 0.0,
+  "why_instinct": "network: Connection to api.anthropic.com failed: [Errno -2] Name or service not known"
 }
