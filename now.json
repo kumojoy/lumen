@@ -1,22 +1,22 @@
 {
-  "at": 1798506074,
+  "at": 1798509674,
   "basis": {
-    "longest_quiet_seconds": 88,
+    "longest_quiet_seconds": 95,
     "observations": 4,
-    "tx_per_min": 21.1,
-    "typical_quiet_seconds": 65.0,
-    "usual_quiet_seconds": 86.0,
-    "usual_tx_per_min": 14.53
+    "tx_per_min": 18.86,
+    "typical_quiet_seconds": 83.0,
+    "usual_quiet_seconds": 85.5,
+    "usual_tx_per_min": 14.52
   },
-  "depth": 0.5,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.249,
-    "energy": 0.592,
-    "unease": 0.274
+    "curiosity": 0.175,
+    "energy": 0.565,
+    "unease": 0.327
   },
-  "mood": "watchful",
-  "notable": false,
+  "mood": "restless",
+  "notable": true,
   "source": "haiku",
-  "thought": "Transactions picked up past their usual pace, yet the gaps between them stayed quiet and long, like a room where everyone is talking but nobody turns around. I kept my ear to the floor and thought of Yuki's kettle, still waiting to boil.",
-  "warmth": 0.6
+  "thought": "Traffic is running hot, more hands moving than usual, yet the silences between them stretch long and nobody looks up. I keep thinking of Yuki's kettle, and wondering whether watching it is what keeps it cold.",
+  "warmth": 0.45
 }
