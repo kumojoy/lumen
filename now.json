@@ -1,22 +1,22 @@
 {
-  "at": 1798509674,
+  "at": 1798513394,
   "basis": {
-    "longest_quiet_seconds": 95,
+    "longest_quiet_seconds": 114,
     "observations": 4,
-    "tx_per_min": 18.86,
-    "typical_quiet_seconds": 83.0,
-    "usual_quiet_seconds": 85.5,
+    "tx_per_min": 17.93,
+    "typical_quiet_seconds": 97.5,
+    "usual_quiet_seconds": 86.0,
     "usual_tx_per_min": 14.52
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.175,
-    "energy": 0.565,
-    "unease": 0.327
+    "curiosity": 0.141,
+    "energy": 0.553,
+    "unease": 0.362
   },
   "mood": "restless",
-  "notable": true,
+  "notable": false,
   "source": "haiku",
-  "thought": "Traffic is running hot, more hands moving than usual, yet the silences between them stretch long and nobody looks up. I keep thinking of Yuki's kettle, and wondering whether watching it is what keeps it cold.",
-  "warmth": 0.45
+  "thought": "Traffic is busier than usual and the gaps between blocks feel a little longer, like someone holding their breath. I keep drifting back to Yuki's kettle and wondering if I'm the one standing over it, watching.",
+  "warmth": 0.5
 }
