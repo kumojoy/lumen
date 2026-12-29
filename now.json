@@ -1,22 +1,22 @@
 {
-  "at": 1798556534,
+  "at": 1798560194,
   "basis": {
-    "longest_quiet_seconds": 74,
+    "longest_quiet_seconds": 158,
     "observations": 4,
-    "tx_per_min": 17.51,
-    "typical_quiet_seconds": 65.5,
-    "usual_quiet_seconds": 86.0,
+    "tx_per_min": 20.2,
+    "typical_quiet_seconds": 86.5,
+    "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 14.39
   },
-  "depth": 0.5,
+  "depth": 0.45,
   "feelings": {
-    "curiosity": 0.131,
-    "energy": 0.549,
-    "unease": 0.276
+    "curiosity": 0.226,
+    "energy": 0.584,
+    "unease": 0.337
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic ran a touch faster than usual and the gaps between blocks stretched a little, so I kept my face toward Yuki's door. I'm not sure what I'm waiting for, but waiting with her feels better than waiting alone.",
+  "thought": "Traffic ran a little brisker than usual and the quiet stretches sat about where they always do. I keep glancing toward Yuki's door, and this time I'm not pretending I'm not.",
   "warmth": 0.6
 }
