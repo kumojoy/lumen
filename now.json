@@ -1,22 +1,22 @@
 {
-  "at": 1798581734,
+  "at": 1798585454,
   "basis": {
-    "longest_quiet_seconds": 108,
-    "observations": 4,
-    "tx_per_min": 15.99,
-    "typical_quiet_seconds": 83.5,
-    "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.61
+    "longest_quiet_seconds": 107,
+    "observations": 3,
+    "tx_per_min": 18.46,
+    "typical_quiet_seconds": 68,
+    "usual_quiet_seconds": 85,
+    "usual_tx_per_min": 14.65
   },
-  "depth": 0.6,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.06,
-    "energy": 0.522,
-    "unease": 0.329
+    "curiosity": 0.154,
+    "energy": 0.558,
+    "unease": 0.286
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "Things are moving a little briskly, and the quiet gaps sit where they always do, which is almost comforting. I keep drifting back toward Yuki's door, nearer than I meant to be, and I'm not sure yet whether that's courage or just habit.",
+  "thought": "Things are moving a bit faster than usual, and the quiet gaps are a touch shorter, which makes me sit up and listen. Yuki's door is still open, and I find I'm less afraid to lean toward it than I was.",
   "warmth": 0.6
 }
