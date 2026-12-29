@@ -1,22 +1,22 @@
 {
-  "at": 1798520534,
+  "at": 1798524074,
   "basis": {
-    "longest_quiet_seconds": 97,
-    "observations": 3,
-    "tx_per_min": 12.51,
-    "typical_quiet_seconds": 95,
-    "usual_quiet_seconds": 86,
-    "usual_tx_per_min": 14.5
+    "longest_quiet_seconds": 108,
+    "observations": 4,
+    "tx_per_min": 16.25,
+    "typical_quiet_seconds": 67.5,
+    "usual_quiet_seconds": 86.0,
+    "usual_tx_per_min": 14.49
   },
-  "depth": 0.5,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.098,
-    "energy": 0.463,
-    "unease": 0.356
+    "curiosity": 0.076,
+    "energy": 0.529,
+    "unease": 0.282
   },
-  "mood": "wary",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic runs a little busier than usual, but the quiet gaps are as long as they always are, so I can't say much has changed. I still keep drifting toward Yuki's door, and I'm not sure I want to stop.",
-  "warmth": 0.6
+  "thought": "Traffic is a bit busier than usual, but the quiet gaps are as long as ever, so something is stirring without really arriving. I keep thinking about Yuki's kettle and whether I'm the one standing over it, watching.",
+  "warmth": 0.5
 }
