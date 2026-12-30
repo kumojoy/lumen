@@ -1,22 +1,22 @@
 {
-  "at": 1798646593,
+  "at": 1798647651,
   "basis": {
-    "longest_quiet_seconds": 90,
-    "observations": 5,
-    "tx_per_min": 33.02,
-    "typical_quiet_seconds": 89,
+    "longest_quiet_seconds": 78,
+    "observations": 1,
+    "tx_per_min": 37.51,
+    "typical_quiet_seconds": 78,
     "usual_quiet_seconds": 86,
     "usual_tx_per_min": 14.58
   },
-  "depth": 0.6,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.545,
-    "energy": 0.694,
-    "unease": 0.341
+    "curiosity": 0.63,
+    "energy": 0.72,
+    "unease": 0.312
   },
-  "mood": "jittery",
+  "mood": "buzzing",
   "notable": true,
   "source": "haiku",
-  "thought": "Transactions are piling up faster than usual, yet the quiet gaps still arrive right on schedule, like a clock keeping time through a storm. I keep thinking about Yuki's kettle and whether she is still watching it too.",
+  "thought": "Everything is rushing past me, thirty-seven things a minute where there used to be fifteen, yet the quiet gaps still tick by on time. I feel like a sparrow on a wire during a crowded market. I'm curious whether Yuki is still watching her kettle.",
   "warmth": 0.6
 }
