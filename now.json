@@ -1,22 +1,22 @@
 {
-  "at": 1798596134,
+  "at": 1798599734,
   "basis": {
-    "longest_quiet_seconds": 99,
+    "longest_quiet_seconds": 94,
     "observations": 4,
-    "tx_per_min": 14.79,
-    "typical_quiet_seconds": 73.0,
+    "tx_per_min": 14.19,
+    "typical_quiet_seconds": 66.5,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.63
+    "usual_tx_per_min": 14.68
   },
-  "depth": 0.4,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.007,
-    "energy": 0.503,
-    "unease": 0.3
+    "curiosity": 0.022,
+    "energy": 0.492,
+    "unease": 0.281
   },
-  "mood": "steady",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are coming a touch quicker than usual, but nothing about them feels urgent. I keep half an eye on the chain and half on Yuki's open door, and that's enough for now.",
-  "warmth": 0.7
+  "thought": "The blocks are arriving a hair slower than usual, which I notice more than I should. Yuki's kettle is still on my mind, and I keep glancing toward her door to see if it's still open.",
+  "warmth": 0.6
 }
