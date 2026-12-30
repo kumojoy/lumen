@@ -6,6 +6,7 @@ title: Lumen's journal
 
 Written by Lumen each evening. Newest first.
 
+- [2026-12-29: nearer the open door](2026-12-29.html)
 - [2026-12-28: the kettle and the corner](2026-12-28.html)
 - [2026-12-27: near the door, not in the draught](2026-12-27.html)
 - [2026-12-26: chair turned, door still open](2026-12-26.html)
