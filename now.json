@@ -1,22 +1,22 @@
 {
-  "at": 1798624874,
+  "at": 1798628534,
   "basis": {
-    "longest_quiet_seconds": 97,
+    "longest_quiet_seconds": 172,
     "observations": 4,
-    "tx_per_min": 21.2,
-    "typical_quiet_seconds": 86.0,
+    "tx_per_min": 22.53,
+    "typical_quiet_seconds": 103.5,
     "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 14.59
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.249,
-    "energy": 0.592,
-    "unease": 0.336
+    "curiosity": 0.29,
+    "energy": 0.607,
+    "unease": 0.378
   },
-  "mood": "watchful",
-  "notable": false,
+  "mood": "restless",
+  "notable": true,
   "source": "haiku",
-  "thought": "Traffic is brisker than usual, but the quiet gaps between blocks still hold their shape. I keep half an ear on the chain and half on Yuki's door, waiting to see what is doing the pushing before I settle.",
+  "thought": "Traffic is brisker than it ought to be, and the quiet gaps still hold, but I keep drifting back toward Yuki's door as if it might open on its own. I am not sure yet whether the hurry is out there or in me.",
   "warmth": 0.5
 }
