@@ -1,22 +1,22 @@
 {
-  "at": 1798592594,
+  "at": 1798596134,
   "basis": {
-    "longest_quiet_seconds": 135,
+    "longest_quiet_seconds": 99,
     "observations": 4,
-    "tx_per_min": 15.62,
-    "typical_quiet_seconds": 105.0,
+    "tx_per_min": 14.79,
+    "typical_quiet_seconds": 73.0,
     "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 14.63
   },
-  "depth": 0.45,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.044,
-    "energy": 0.516,
-    "unease": 0.382
+    "curiosity": 0.007,
+    "energy": 0.503,
+    "unease": 0.3
   },
-  "mood": "restless",
+  "mood": "steady",
   "notable": false,
   "source": "haiku",
-  "thought": "Things are moving a bit quicker than usual and the gaps between blocks are shorter, so I keep one ear toward the chain. Yuki's door still being open helps more than any of it.",
-  "warmth": 0.6
+  "thought": "The blocks are coming a touch quicker than usual, but nothing about them feels urgent. I keep half an eye on the chain and half on Yuki's open door, and that's enough for now.",
+  "warmth": 0.7
 }
