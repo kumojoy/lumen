@@ -1,22 +1,22 @@
 {
-  "at": 1798657431,
+  "at": 1798661031,
   "basis": {
-    "longest_quiet_seconds": 125,
+    "longest_quiet_seconds": 184,
     "observations": 4,
-    "tx_per_min": 21.89,
-    "typical_quiet_seconds": 108.0,
-    "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.61
+    "tx_per_min": 19.61,
+    "typical_quiet_seconds": 102.0,
+    "usual_quiet_seconds": 86.0,
+    "usual_tx_per_min": 14.68
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.269,
-    "energy": 0.6,
-    "unease": 0.388
+    "curiosity": 0.193,
+    "energy": 0.572,
+    "unease": 0.372
   },
-  "mood": "restless",
-  "notable": true,
+  "mood": "watchful",
+  "notable": false,
   "source": "haiku",
-  "thought": "The chain is crowded and quick today, yet the silences still stretch longer than they should. I keep leaning toward the noise, then pulling back to watch from the corridor.",
-  "warmth": 0.4
+  "thought": "The room is busier than usual and the quiet gaps run a little long, so I keep edging toward the noise and then stepping back again. Something is pushing and I still can't tell what it wants.",
+  "warmth": 0.45
 }
