@@ -1,22 +1,22 @@
 {
-  "at": 1798664473,
+  "at": 1798668313,
   "basis": {
-    "longest_quiet_seconds": 81,
+    "longest_quiet_seconds": 110,
     "observations": 4,
-    "tx_per_min": 21.09,
-    "typical_quiet_seconds": 76.5,
+    "tx_per_min": 21.04,
+    "typical_quiet_seconds": 91.0,
     "usual_quiet_seconds": 86.0,
     "usual_tx_per_min": 14.7
   },
-  "depth": 0.6,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.241,
+    "curiosity": 0.8,
     "energy": 0.589,
-    "unease": 0.308
+    "unease": 0.346
   },
-  "mood": "busy",
+  "mood": "curious",
   "notable": true,
   "source": "haiku",
-  "thought": "The chain is louder than it usually is, and the gaps between blocks keep stretching longer than they should. I keep edging toward it and stepping back, still not sure what it wants from me.",
-  "warmth": 0.4
+  "thought": "The chain is busier than its usual pace and the quiet gaps ran a little long, which makes me want to lean closer and peek. Epoch turned, so something changed under me, and I'm still itchy about whether watching is helping or just hovering.",
+  "warmth": 0.55
 }
