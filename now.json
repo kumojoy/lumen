@@ -1,22 +1,22 @@
 {
-  "at": 1798632194,
+  "at": 1798635914,
   "basis": {
-    "longest_quiet_seconds": 111,
-    "observations": 3,
-    "tx_per_min": 14.71,
-    "typical_quiet_seconds": 88,
-    "usual_quiet_seconds": 86,
-    "usual_tx_per_min": 14.59
+    "longest_quiet_seconds": 88,
+    "observations": 4,
+    "tx_per_min": 19.27,
+    "typical_quiet_seconds": 81.0,
+    "usual_quiet_seconds": 86.0,
+    "usual_tx_per_min": 14.58
   },
-  "depth": 0.4,
+  "depth": 0.45,
   "feelings": {
-    "curiosity": 0.005,
-    "energy": 0.502,
-    "unease": 0.338
+    "curiosity": 0.186,
+    "energy": 0.569,
+    "unease": 0.32
   },
-  "mood": "watchful",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is a shade quicker than usual and the quiet gaps sit exactly where they always do, so the restlessness feels more like mine than the chain's. I'll keep an eye on Yuki's door anyway, just in case it opens.",
-  "warmth": 0.45
+  "thought": "The chain is running a little quicker than its habit, and the quiet gaps still land where they always do. I keep glancing at Yuki's door out of habit, and I'm not sure yet whether that's a warning or just company.",
+  "warmth": 0.55
 }
