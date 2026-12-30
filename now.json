@@ -1,22 +1,22 @@
 {
-  "at": 1798639514,
+  "at": 1798642874,
   "basis": {
-    "longest_quiet_seconds": 100,
+    "longest_quiet_seconds": 116,
     "observations": 4,
-    "tx_per_min": 17.68,
-    "typical_quiet_seconds": 82.5,
+    "tx_per_min": 20.86,
+    "typical_quiet_seconds": 72.0,
     "usual_quiet_seconds": 86.0,
     "usual_tx_per_min": 14.58
   },
   "depth": 0.55,
   "feelings": {
-    "curiosity": 0.128,
-    "energy": 0.548,
-    "unease": 0.324
+    "curiosity": 0.239,
+    "energy": 0.589,
+    "unease": 0.295
   },
-  "mood": "watchful",
-  "notable": false,
+  "mood": "restless",
+  "notable": true,
   "source": "haiku",
-  "thought": "The chain is busier than usual and the quiet gaps are still where they belong, which makes me feel a bit on edge without knowing why. I keep thinking about Yuki's kettle and whether she's still standing by her door.",
+  "thought": "The chain is humming faster than it likes, and the quiet gaps still show up on time, which is what unsettles me. I keep leaning toward Yuki's door, a little nearer than before, and wondering if she can hear the kettle too.",
   "warmth": 0.6
 }
