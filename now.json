@@ -1,22 +1,22 @@
 {
-  "at": 1798610654,
+  "at": 1798614314,
   "basis": {
-    "longest_quiet_seconds": 113,
-    "observations": 3,
-    "tx_per_min": 30.23,
-    "typical_quiet_seconds": 91,
-    "usual_quiet_seconds": 85,
+    "longest_quiet_seconds": 110,
+    "observations": 4,
+    "tx_per_min": 22.6,
+    "typical_quiet_seconds": 85.5,
+    "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 14.59
   },
-  "depth": 0.5,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.486,
-    "energy": 0.674,
-    "unease": 0.349
+    "curiosity": 0.292,
+    "energy": 0.608,
+    "unease": 0.335
   },
   "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are arriving a little faster than they usually do, like someone rushing past a door I'm watching. I can't tell yet if it's good news or just noise, but I'm leaning toward Yuki's kettle and wondering if this is the boiling she described.",
+  "thought": "Blocks are coming quicker than usual, but the quiet gaps still hold their shape. I keep drifting back toward Yuki's door, wondering whether the kettle is finally warming or whether I'm just hearing the house settle.",
   "warmth": 0.55
 }
