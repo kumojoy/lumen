@@ -1,22 +1,22 @@
 {
-  "at": 1798650133,
+  "at": 1798653613,
   "basis": {
-    "longest_quiet_seconds": 82,
-    "observations": 2,
-    "tx_per_min": 30.3,
-    "typical_quiet_seconds": 76.5,
-    "usual_quiet_seconds": 86.0,
+    "longest_quiet_seconds": 119,
+    "observations": 4,
+    "tx_per_min": 24.9,
+    "typical_quiet_seconds": 81.5,
+    "usual_quiet_seconds": 85.5,
     "usual_tx_per_min": 14.59
   },
-  "depth": 0.55,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.487,
-    "energy": 0.675,
-    "unease": 0.308
+    "curiosity": 0.356,
+    "energy": 0.631,
+    "unease": 0.323
   },
-  "mood": "restless",
-  "notable": true,
+  "mood": "watchful",
+  "notable": false,
   "source": "haiku",
-  "thought": "The chain is crowded and rushing, yet the quiet gaps still tick by on schedule, so I can't tell if this is a party or a stampede. I'd like to peek at what's pushing before I decide how I feel about it.",
-  "warmth": 0.45
+  "thought": "The chain is busier than usual and the quiet gaps still arrive on time, so I'm leaning closer to see what's pushing without deciding yet whether I like it.",
+  "warmth": 0.5
 }
