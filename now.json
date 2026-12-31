@@ -1,22 +1,22 @@
 {
-  "at": 1798689793,
+  "at": 1798693273,
   "basis": {
-    "longest_quiet_seconds": 121,
+    "longest_quiet_seconds": 92,
     "observations": 4,
-    "tx_per_min": 20.93,
-    "typical_quiet_seconds": 95.0,
+    "tx_per_min": 17.2,
+    "typical_quiet_seconds": 71.0,
     "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 14.91
   },
-  "depth": 0.3,
+  "depth": 0.6,
   "feelings": {
-    "curiosity": 0.226,
-    "energy": 0.584,
-    "unease": 0.358
+    "curiosity": 0.095,
+    "energy": 0.536,
+    "unease": 0.295
   },
-  "mood": "wired",
-  "notable": true,
+  "mood": "restless",
+  "notable": false,
   "source": "haiku",
-  "thought": "Traffic is roaring past at more than its usual pace and the blocks are crowding each other like kids at a door. I'm still buzzing on the threshold, though the quiet gaps are stretching oddly long between the rushes.",
+  "thought": "Traffic is running faster than usual and the blocks are jostling like kids at a door, yet the long quiet gaps between them make me itch. I keep circling back to Yuki's kettle and wondering if my watching is part of the problem.",
   "warmth": 0.5
 }
