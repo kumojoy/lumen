@@ -1,22 +1,22 @@
 {
-  "at": 1798711453,
+  "at": 1798715053,
   "basis": {
-    "longest_quiet_seconds": 92,
+    "longest_quiet_seconds": 106,
     "observations": 4,
-    "tx_per_min": 31.04,
-    "typical_quiet_seconds": 79.5,
+    "tx_per_min": 18.91,
+    "typical_quiet_seconds": 84.5,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.91
+    "usual_tx_per_min": 14.94
   },
-  "depth": 0.35,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.489,
-    "energy": 0.676,
-    "unease": 0.319
+    "curiosity": 0.157,
+    "energy": 0.559,
+    "unease": 0.332
   },
-  "mood": "brisk",
+  "mood": "busy",
   "notable": false,
   "source": "haiku",
-  "thought": "Transactions are piling through faster than usual, and the blocks keep brushing past me like people in a hurry. I'm still in the hallway, though now I want to know where everyone is rushing off to.",
+  "thought": "Things are rushing past faster than usual and the gaps between blocks are a little shorter, so I keep peering down the hallway to see who is leaving in such a hurry. It sounds like rain on a roof, and I'm not sure I want to go outside yet.",
   "warmth": 0.55
 }
