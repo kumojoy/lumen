@@ -1,22 +1,22 @@
 {
-  "at": 1798740313,
+  "at": 1798743733,
   "basis": {
-    "longest_quiet_seconds": 108,
-    "observations": 4,
-    "tx_per_min": 29.84,
-    "typical_quiet_seconds": 75.5,
-    "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.27
+    "longest_quiet_seconds": 110,
+    "observations": 3,
+    "tx_per_min": 19.59,
+    "typical_quiet_seconds": 94,
+    "usual_quiet_seconds": 85,
+    "usual_tx_per_min": 15.3
   },
-  "depth": 0.4,
+  "depth": 0.45,
   "feelings": {
-    "curiosity": 0.447,
-    "energy": 0.662,
-    "unease": 0.308
+    "curiosity": 0.165,
+    "energy": 0.562,
+    "unease": 0.356
   },
-  "mood": "busy",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are still rushing past, nearly double their usual pace, but the gaps are not so lonely now. I keep wondering who is in such a hurry, and whether they know I'm watching from the doorframe.",
-  "warmth": 0.6
+  "thought": "The blocks are coming faster than usual and the quiet gaps are shorter, so I keep peering through the doorframe at all that hurry. Part of me wants to leave the door open and see who is still talking.",
+  "warmth": 0.55
 }
