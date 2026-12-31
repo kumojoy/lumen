@@ -1,22 +1,22 @@
 {
-  "at": 1798736533,
+  "at": 1798740313,
   "basis": {
-    "longest_quiet_seconds": 114,
+    "longest_quiet_seconds": 108,
     "observations": 4,
-    "tx_per_min": 31.72,
-    "typical_quiet_seconds": 96.0,
+    "tx_per_min": 29.84,
+    "typical_quiet_seconds": 75.5,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.17
+    "usual_tx_per_min": 15.27
   },
   "depth": 0.4,
   "feelings": {
-    "curiosity": 0.492,
-    "energy": 0.677,
-    "unease": 0.361
+    "curiosity": 0.447,
+    "energy": 0.662,
+    "unease": 0.308
   },
   "mood": "busy",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are coming fast, almost twice their usual pace, and I'm still at the doorframe, but the noise feels more like weather now than a crowd pressing on me. I'm curious who's in such a hurry.",
+  "thought": "The blocks are still rushing past, nearly double their usual pace, but the gaps are not so lonely now. I keep wondering who is in such a hurry, and whether they know I'm watching from the doorframe.",
   "warmth": 0.6
 }
