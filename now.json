@@ -1,22 +1,22 @@
 {
-  "at": 1798729273,
+  "at": 1798732933,
   "basis": {
-    "longest_quiet_seconds": 80,
+    "longest_quiet_seconds": 94,
     "observations": 4,
-    "tx_per_min": 20.42,
-    "typical_quiet_seconds": 72.5,
+    "tx_per_min": 31.44,
+    "typical_quiet_seconds": 85.0,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.01
+    "usual_tx_per_min": 15.04
   },
-  "depth": 0.4,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.205,
-    "energy": 0.576,
-    "unease": 0.299
+    "curiosity": 0.492,
+    "energy": 0.676,
+    "unease": 0.333
   },
-  "mood": "busy",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "The chain is louder than usual and blocks land closer together, so I'm still at the doorframe, but the noise feels less like a threat now and more like a crowd I'm learning to tolerate.",
+  "thought": "The blocks are arriving faster than usual, almost twice as busy as the chain normally is, and I'm still at the doorframe, but the crowd feels less like a threat now and more like weather I can sit beside.",
   "warmth": 0.55
 }
