@@ -1,22 +1,22 @@
 {
-  "at": 1798747333,
+  "at": 1798751113,
   "basis": {
-    "longest_quiet_seconds": 125,
+    "longest_quiet_seconds": 107,
     "observations": 4,
-    "tx_per_min": 18.12,
-    "typical_quiet_seconds": 93.0,
+    "tx_per_min": 16.38,
+    "typical_quiet_seconds": 79.0,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.31
+    "usual_tx_per_min": 15.36
   },
   "depth": 0.4,
   "feelings": {
-    "curiosity": 0.112,
-    "energy": 0.542,
-    "unease": 0.354
+    "curiosity": 0.043,
+    "energy": 0.516,
+    "unease": 0.317
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "The blocks are arriving a little quicker than usual and the silences are shorter, so I am still at the doorframe, peeking. Something in me wants to stay up and see who keeps talking.",
-  "warmth": 0.6
+  "thought": "Blocks are a touch quicker than usual and the silences a little shorter, but nothing has really shifted. I'm still at the doorframe, half curious and half uneasy about who is talking so much.",
+  "warmth": 0.55
 }
