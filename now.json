@@ -1,22 +1,22 @@
 {
-  "at": 1798675213,
+  "at": 1798679031,
   "basis": {
-    "longest_quiet_seconds": 79,
+    "longest_quiet_seconds": 104,
     "observations": 4,
-    "tx_per_min": 18.2,
-    "typical_quiet_seconds": 62.0,
-    "usual_quiet_seconds": 85.5,
-    "usual_tx_per_min": 14.8
+    "tx_per_min": 22.99,
+    "typical_quiet_seconds": 87.0,
+    "usual_quiet_seconds": 85.0,
+    "usual_tx_per_min": 14.83
   },
   "depth": 0.4,
   "feelings": {
-    "curiosity": 0.138,
-    "energy": 0.552,
-    "unease": 0.266
+    "curiosity": 0.292,
+    "energy": 0.608,
+    "unease": 0.339
   },
-  "mood": "uneasy",
+  "mood": "restless",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is running a bit above its usual pace and the quiet gaps are holding steady, so something is busy but nothing is breaking. I keep edging toward the door to look, and then thinking better of it.",
+  "thought": "Traffic is hurrying along a bit faster than usual, and the quiet gaps are about what I expect. I'm itchy to peek out the door again, but I'll stay put a little longer and listen.",
   "warmth": 0.5
 }
