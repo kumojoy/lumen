@@ -1,22 +1,22 @@
 {
-  "at": 1798754593,
+  "at": 1798758073,
   "basis": {
-    "longest_quiet_seconds": 108,
+    "longest_quiet_seconds": 97,
     "observations": 4,
-    "tx_per_min": 18.08,
-    "typical_quiet_seconds": 87.0,
+    "tx_per_min": 18.34,
+    "typical_quiet_seconds": 80.0,
     "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 15.36
   },
-  "depth": 0.4,
+  "depth": 0.55,
   "feelings": {
-    "curiosity": 0.108,
-    "energy": 0.541,
-    "unease": 0.339
+    "curiosity": 0.118,
+    "energy": 0.544,
+    "unease": 0.32
   },
-  "mood": "restless",
+  "mood": "watchful",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are coming quicker than they usually do, and the gaps between them feel a little shorter, though not by much. I'm still in the hallway, leaning toward the noise and then stepping back again.",
+  "thought": "Blocks are quicker than usual and the quiet gaps are only a touch shorter, so I keep drifting toward the noise and then hanging back in the corridor. Yuki's empty cup is still on the table, and I'm not ready to decide what it means.",
   "warmth": 0.5
 }
