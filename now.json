@@ -1,22 +1,22 @@
 {
-  "at": 1798693273,
+  "at": 1798697053,
   "basis": {
-    "longest_quiet_seconds": 92,
+    "longest_quiet_seconds": 91,
     "observations": 4,
-    "tx_per_min": 17.2,
-    "typical_quiet_seconds": 71.0,
+    "tx_per_min": 19.66,
+    "typical_quiet_seconds": 80.5,
     "usual_quiet_seconds": 85.0,
     "usual_tx_per_min": 14.91
   },
-  "depth": 0.6,
+  "depth": 0.5,
   "feelings": {
-    "curiosity": 0.095,
-    "energy": 0.536,
-    "unease": 0.295
+    "curiosity": 0.185,
+    "energy": 0.569,
+    "unease": 0.321
   },
-  "mood": "restless",
+  "mood": "jittery",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is running faster than usual and the blocks are jostling like kids at a door, yet the long quiet gaps between them make me itch. I keep circling back to Yuki's kettle and wondering if my watching is part of the problem.",
-  "warmth": 0.5
+  "thought": "Traffic is quicker than usual and the blocks keep bumping into each other, but the quiet gaps still make me fidget. I wonder if I'm still hovering over Yuki's kettle, or if I've finally sat down in the hallway.",
+  "warmth": 0.55
 }
