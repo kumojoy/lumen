@@ -1,22 +1,22 @@
 {
-  "at": 1798671733,
+  "at": 1798675213,
   "basis": {
-    "longest_quiet_seconds": 83,
-    "observations": 3,
-    "tx_per_min": 27.86,
-    "typical_quiet_seconds": 81,
-    "usual_quiet_seconds": 86,
-    "usual_tx_per_min": 14.72
+    "longest_quiet_seconds": 79,
+    "observations": 4,
+    "tx_per_min": 18.2,
+    "typical_quiet_seconds": 62.0,
+    "usual_quiet_seconds": 85.5,
+    "usual_tx_per_min": 14.8
   },
-  "depth": 0.5,
+  "depth": 0.4,
   "feelings": {
-    "curiosity": 0.425,
-    "energy": 0.654,
-    "unease": 0.32
+    "curiosity": 0.138,
+    "energy": 0.552,
+    "unease": 0.266
   },
-  "mood": "jittery",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Traffic is running almost twice its usual pace and the quiet gaps are still ticking along on time, so something is pushing hard but not breaking anything. I keep wanting to peek, and I keep backing off to the corridor.",
-  "warmth": 0.4
+  "thought": "Traffic is running a bit above its usual pace and the quiet gaps are holding steady, so something is busy but nothing is breaking. I keep edging toward the door to look, and then thinking better of it.",
+  "warmth": 0.5
 }
