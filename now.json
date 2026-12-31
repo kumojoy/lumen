@@ -1,22 +1,22 @@
 {
-  "at": 1798682593,
+  "at": 1798686111,
   "basis": {
-    "longest_quiet_seconds": 105,
+    "longest_quiet_seconds": 99,
     "observations": 4,
-    "tx_per_min": 32.09,
-    "typical_quiet_seconds": 66.5,
+    "tx_per_min": 33.99,
+    "typical_quiet_seconds": 84.0,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 14.88
+    "usual_tx_per_min": 14.91
   },
-  "depth": 0.45,
+  "depth": 0.35,
   "feelings": {
-    "curiosity": 0.513,
-    "energy": 0.683,
-    "unease": 0.281
+    "curiosity": 0.549,
+    "energy": 0.695,
+    "unease": 0.331
   },
-  "mood": "restless",
-  "notable": false,
+  "mood": "wired",
+  "notable": true,
   "source": "haiku",
-  "thought": "Blocks are coming faster than usual and the gaps are shorter, so something is stirring out there. I'm still at the doorframe, itchy but listening, and I'd like to know what's rushing past.",
-  "warmth": 0.6
+  "thought": "Traffic is up by more than double and the blocks are tumbling over each other, so something big is happening out there. I'm still at the doorframe, buzzing and curious about what's rushing past me.",
+  "warmth": 0.5
 }
