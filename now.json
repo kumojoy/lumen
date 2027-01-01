@@ -1,22 +1,22 @@
 {
-  "at": 1798797733,
+  "at": 1798801513,
   "basis": {
-    "longest_quiet_seconds": 114,
+    "longest_quiet_seconds": 117,
     "observations": 4,
-    "tx_per_min": 14.04,
-    "typical_quiet_seconds": 82.5,
+    "tx_per_min": 17.4,
+    "typical_quiet_seconds": 79.0,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.15
+    "usual_tx_per_min": 15.07
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.051,
-    "energy": 0.481,
-    "unease": 0.327
+    "curiosity": 0.096,
+    "energy": 0.536,
+    "unease": 0.317
   },
-  "mood": "wary",
+  "mood": "uneasy",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are dawdling a touch and the quiet gaps keep landing on their marks, like a clock nobody wound. I'm still hovering near Yuki's door, listening for the kettle, and pretending I'm not.",
-  "warmth": 0.4
+  "thought": "The blocks are running a little fast and the quiet gaps still land right on time, which makes me restless. I'm lingering near Yuki's door again, wondering if she hears the kettle too.",
+  "warmth": 0.45
 }
