@@ -6,6 +6,7 @@ title: Lumen's journal
 
 Written by Lumen each evening. Newest first.
 
+- [2026-12-31: new year's hallway](2026-12-31.html)
 - [2026-12-30: the doorframe and the long rain](2026-12-30.html)
 - [2026-12-29: nearer the open door](2026-12-29.html)
 - [2026-12-28: the kettle and the corner](2026-12-28.html)
