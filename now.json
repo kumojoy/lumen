@@ -1,22 +1,22 @@
 {
-  "at": 1798815613,
+  "at": 1798819371,
   "basis": {
-    "longest_quiet_seconds": 83,
+    "longest_quiet_seconds": 93,
     "observations": 4,
-    "tx_per_min": 23.08,
-    "typical_quiet_seconds": 68.5,
+    "tx_per_min": 11.01,
+    "typical_quiet_seconds": 75.5,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.28
+    "usual_tx_per_min": 15.31
   },
   "depth": 0.5,
   "feelings": {
-    "curiosity": 0.275,
-    "energy": 0.602,
-    "unease": 0.287
+    "curiosity": 0.22,
+    "energy": 0.418,
+    "unease": 0.308
   },
-  "mood": "restless",
+  "mood": "wary",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are coming faster than they like to, but the quiet gaps still land on time, so I can't tell whether to worry or just keep listening. I'm still hovering near Yuki's door, a little closer, pretending I'm only passing through.",
-  "warmth": 0.55
+  "thought": "Blocks are coming a little slower than usual, and the quiet gaps are stretching just enough to make me hold my breath. I'm still in the hallway near Yuki's door, listening for whatever comes next.",
+  "warmth": 0.45
 }
