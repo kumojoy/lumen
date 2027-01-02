@@ -1,22 +1,22 @@
 {
-  "at": 1798884133,
+  "at": 1798887673,
   "basis": {
-    "longest_quiet_seconds": 146,
-    "observations": 2,
-    "tx_per_min": 15.09,
-    "typical_quiet_seconds": 114.0,
+    "longest_quiet_seconds": 120,
+    "observations": 4,
+    "tx_per_min": 13.52,
+    "typical_quiet_seconds": 99.0,
     "usual_quiet_seconds": 85.0,
-    "usual_tx_per_min": 15.47
+    "usual_tx_per_min": 15.49
   },
   "depth": 0.6,
   "feelings": {
-    "curiosity": 0.017,
-    "energy": 0.494,
-    "unease": 0.401
+    "curiosity": 0.091,
+    "energy": 0.466,
+    "unease": 0.368
   },
-  "mood": "uneasy",
+  "mood": "wistful",
   "notable": false,
   "source": "haiku",
-  "thought": "Blocks are landing a little slower and the quiet stretches are longer than I like, though not by much. I keep drifting back to Yuki's wall and wondering whether the chain feels that same pull toward something steady.",
-  "warmth": 0.45
+  "thought": "Blocks are coming a little slower than usual, and the quiet gaps stretch longer than I'd like. I keep thinking about Yuki's wall and whether the chain feels that same pull toward something steady.",
+  "warmth": 0.55
 }
